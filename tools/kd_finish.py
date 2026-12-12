@@ -63,6 +63,9 @@ for f in os.listdir(SITE):
     s = re.sub(r'<link href="https://cdn\.prod\.website-files\.com" rel="preconnect"[^>]*/>', '', s)
     if 'Content-Security-Policy' not in s:
         s = re.sub(r'(<head[^>]*>)', r'\1' + TAGS, s, count=1)
+    # Turn off the free-plan "Made in Webflow" badge, which webflow.js adds
+    # when the page says it is on the free plan.
+    s = s.replace(' data-wf-status="1"', '')
     if f == 'contact.html':
         s = fix_contact(s)
     open(p, 'w', encoding='utf-8', errors='surrogateescape').write(s)
