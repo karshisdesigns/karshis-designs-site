@@ -1,0 +1,33 @@
+name: Copy live site
+on:
+  push:
+    paths: [".github/workflows/copy-site.yml", "copy-request.txt"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: copy-site
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download a static copy of https://karshisdesigns.webflow.io/
+        run: |
+          rm -rf mirror && mkdir mirror && cd mirror
+          wget --mirror --page-requisites --convert-links --adjust-extension \
+            --span-hosts --no-parent -e robots=off --tries=3 --wait=0.2 \
+            --domains=karshisdesigns.webflow.io,cdn.prod.website-files.com,assets-global.website-files.com,uploads-ssl.webflow.com,d3e54v103j8qbb.cloudfront.net,fonts.googleapis.com,fonts.gstatic.com,ajax.googleapis.com \
+            https://karshisdesigns.webflow.io/ || true
+          cd ..
+          echo "Pages:" && find mirror -name '*.html' | wc -l
+          echo "Files:" && find mirror -type f | wc -l
+          du -sh mirror
+      - name: Save the copy in this private folder
+        run: |
+          date -u > mirror/COPIED_AT.txt
+          git config user.name "site-copy-bot"
+          git config user.email "site-copy-bot@users.noreply.github.com"
+          git add mirror
+          git commit -m "Static copy of https://karshisdesigns.webflow.io/" || echo "nothing changed"
+          git push
