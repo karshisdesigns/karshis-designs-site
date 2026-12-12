@@ -1,5 +1,5 @@
 /* Karshis Designs 2026 redesign. Renders project lists, detail panel, process steps, route + skyline drawing. */
-/* v8 (Dec 12 2026): hero slider opens on a live Little ORD slide (iframe of the public Little ORD page, so it stays current). */
+/* v9 (Dec 12 2026): Live badge moved top-right so it clears the model panel. v8: hero slider opens on a live Little ORD slide (iframe of the public Little ORD page, so it stays current). */
 (function(){
   var ROOT=document.querySelector('.kd2'); if(!ROOT) return;
   var DATA_URL=ROOT.getAttribute('data-kd')||'https://cdn.prod.website-files.com/62852c54dc476336828848c9/6ab12d47727f5865c68a4388_kd-projects-v4.json';
@@ -87,7 +87,7 @@
           '.kd2 .kd2-live-poster{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:var(--blue-deep,#0a0f3d);color:#fff}'+
           '.kd2 .kd2-live-poster b{font-family:var(--display,inherit);font-size:28px;line-height:1}'+
           '.kd2 .kd2-live-poster small{font-family:var(--mono,monospace);font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.7}'+
-          '.kd2 .kd2-live-badge{position:absolute;top:12px;left:12px;z-index:3;display:inline-flex;align-items:center;gap:6px;background:var(--blue-deep,#0a0f3d);color:#fff;font-family:var(--mono,monospace);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:999px}'+
+          '.kd2 .kd2-live-badge{position:absolute;top:12px;right:12px;z-index:3;display:inline-flex;align-items:center;gap:6px;background:var(--blue-deep,#0a0f3d);color:#fff;font-family:var(--mono,monospace);font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:999px}'+
           '.kd2 .kd2-live-badge i{width:7px;height:7px;border-radius:999px;background:var(--yellow,#ffd23f);animation:kd2pulse 1.6s ease-in-out infinite}'+
           '@keyframes kd2pulse{0%,100%{opacity:1}50%{opacity:.25}}'+
           '.kd2 .kd2-sl-live .kd2-sl-cap{z-index:3}'+
