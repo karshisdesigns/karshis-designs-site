@@ -1,0 +1,2028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Karshis Designs | Studio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #06061a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: 'Press Start 2P', monospace;
+      overflow: hidden;
+      color: #fff;
+    }
+    .screen-wrap {
+      position: relative;
+      border: 3px solid #1a1a4a;
+      border-radius: 8px;
+      box-shadow: 0 0 80px rgba(30,50,255,0.12), 0 0 200px rgba(30,50,255,0.05), inset 0 0 30px rgba(0,0,0,0.3);
+      background: #000;
+      padding: 4px;
+    }
+    .crt {
+      position: relative;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .crt::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(0deg,transparent,transparent 1px,rgba(0,0,0,0.03) 1px,rgba(0,0,0,0.03) 2px);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .crt::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center,transparent 60%,rgba(0,0,0,0.2) 100%);
+      pointer-events: none;
+      z-index: 3;
+    }
+    canvas {
+      display: block;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      width: 960px;
+      height: 600px;
+    }
+    .ui-bar {
+      margin-top: 14px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 960px;
+    }
+    .ui-bar button {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 8px;
+      background: #0c0c2a;
+      border: 2px solid #1a1a4a;
+      color: #4466aa;
+      padding: 10px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.12s;
+      text-transform: uppercase;
+    }
+    .ui-bar button:hover {
+      background: #141450;
+      border-color: #3355ff;
+      color: #88aaff;
+      box-shadow: 0 0 12px rgba(50,80,255,0.2);
+    }
+    .ui-bar button.active {
+      background: #1a1a60;
+      border-color: #3355ff;
+      color: #fff;
+      box-shadow: 0 0 16px rgba(50,80,255,0.3);
+    }
+    .status {
+      margin-top: 10px;
+      font-size: 8px;
+      color: #334488;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .status .dot {
+      width: 6px; height: 6px;
+      background: #22cc66;
+      border-radius: 50%;
+      animation: pulse 1s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 0.6; } 50% { opacity: 1; }
+    }
+
+    /* ─── VIBE CODING TRIGGER BUTTON ─── */
+    .vibe-dropdown {
+      max-width: 740px;
+      margin: 28px auto 16px;
+      text-align: center;
+    }
+    .vibe-toggle {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 8px;
+      color: #4466aa;
+      background: rgba(10,10,30,0.6);
+      border: 1px solid #1a1a4a;
+      border-radius: 6px;
+      padding: 12px 20px;
+      cursor: pointer;
+      transition: all 0.2s;
+      letter-spacing: 1px;
+    }
+    .vibe-toggle:hover {
+      color: #88aaff;
+      border-color: #3355ff;
+      box-shadow: 0 0 12px rgba(50,80,255,0.15);
+    }
+    .vibe-toggle .vibe-arrow {
+      display: inline-block;
+      transition: transform 0.3s;
+    }
+    .vibe-toggle.open .vibe-arrow {
+      transform: rotate(90deg);
+    }
+    /* ─── RETRO POPUP OVERLAY ─── */
+    .vibe-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0,0,0,0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      transition: background 0.4s;
+    }
+    .vibe-overlay.active {
+      background: rgba(0,0,0,0.88);
+      pointer-events: auto;
+    }
+    .vibe-popup {
+      max-width: 700px;
+      width: 92%;
+      transform: scale(0) rotate(-5deg);
+      opacity: 0;
+      transition: transform 0.5s cubic-bezier(0.34,1.56,0.64,1), opacity 0.3s;
+      position: relative;
+    }
+    .vibe-overlay.active .vibe-popup {
+      transform: scale(1) rotate(0deg);
+      opacity: 1;
+    }
+    .vibe-popup .popup-close {
+      position: absolute;
+      top: -12px;
+      right: -12px;
+      width: 32px;
+      height: 32px;
+      background: #1a1a4a;
+      border: 2px solid #3355ff;
+      border-radius: 50%;
+      color: #88aaff;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      transition: all 0.2s;
+    }
+    .vibe-popup .popup-close:hover {
+      background: #3355ff;
+      color: #fff;
+    }
+    /* CRT scanlines on popup */
+    .vibe-popup::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 8px;
+      background: repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.04) 2px,rgba(0,0,0,0.04) 4px);
+      pointer-events: none;
+      z-index: 5;
+    }
+    /* Glowing top border animation */
+    .vibe-popup::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      border-radius: 8px 8px 0 0;
+      background: linear-gradient(90deg, transparent, #3366ff, #0ff, #3366ff, transparent);
+      background-size: 200% 100%;
+      animation: popup-glow 3s linear infinite;
+      z-index: 6;
+    }
+    @keyframes popup-glow {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .vibe-about {
+      max-width: 740px;
+      margin: 28px auto 16px;
+      padding: 20px 28px;
+      background: linear-gradient(135deg, rgba(10,10,30,0.9), rgba(14,14,40,0.85));
+      border: 1px solid #1a1a4a;
+      border-radius: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+    .vibe-about::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #3366ff, #0ff, #3366ff, transparent);
+      opacity: 0.3;
+    }
+    .vibe-about h3 {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 10px;
+      color: #6699ff;
+      margin-bottom: 14px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+    .vibe-about p {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 13px;
+      line-height: 1.7;
+      color: #8899bb;
+      margin-bottom: 12px;
+    }
+    .vibe-about p:last-child {
+      margin-bottom: 0;
+    }
+    .vibe-about em {
+      color: #aabbdd;
+      font-style: normal;
+    }
+    .vibe-about .vibe-tag {
+      display: inline-block;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 7px;
+      color: #40c8b8;
+      background: rgba(64,200,184,0.08);
+      border: 1px solid rgba(64,200,184,0.2);
+      border-radius: 4px;
+      padding: 4px 8px;
+      margin: 8px 4px 0 0;
+      letter-spacing: 1px;
+    }
+
+    /* ─── DAY/NIGHT TOGGLE ─── */
+    .dn-toggle {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      justify-content: center;
+    }
+    .dn-toggle .dn-label {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 6px;
+      color: #334488;
+      text-transform: uppercase;
+    }
+    .dn-toggle .dn-switch {
+      position: relative;
+      width: 36px;
+      height: 18px;
+      background: #0c0c2a;
+      border: 2px solid #1a1a4a;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .dn-toggle .dn-switch::after {
+      content: '';
+      position: absolute;
+      top: 2px; left: 2px;
+      width: 10px; height: 10px;
+      background: #ffcc44;
+      border-radius: 50%;
+      transition: all 0.3s;
+      box-shadow: 0 0 6px rgba(255,204,68,0.4);
+    }
+    .dn-toggle .dn-switch.night {
+      background: #0a0a1e;
+      border-color: #1a1a3a;
+    }
+    .dn-toggle .dn-switch.night::after {
+      left: 20px;
+      background: #aabbdd;
+      box-shadow: 0 0 6px rgba(170,187,221,0.3);
+    }
+
+    /* ─── RETRO VIBE BANNER ─── */
+    .vibe-banner {
+      position: relative;
+      margin-bottom: 12px;
+      padding: 8px 20px 6px;
+      text-align: center;
+    }
+    /* Rainbow arc swoosh behind text — compact */
+    .vibe-banner .rainbow-arcs {
+      position: absolute;
+      left: 50%; top: 50%;
+      transform: translate(-50%, -50%) skewX(-8deg);
+      width: 340px; height: 60px;
+      z-index: 0;
+      overflow: hidden;
+      opacity: 0.5;
+    }
+    .vibe-banner .rainbow-arcs .arc {
+      position: absolute;
+      border-radius: 50%;
+      border-style: solid;
+      border-bottom: none;
+      left: 50%; transform: translateX(-50%);
+      bottom: 0;
+      animation: arc-pulse 3s ease-in-out infinite alternate;
+    }
+    .arc-1 { width: 300px; height: 150px; border-width: 3px; border-color: #e84040 transparent transparent transparent; }
+    .arc-2 { width: 260px; height: 130px; border-width: 3px; border-color: #e87830 transparent transparent transparent; }
+    .arc-3 { width: 220px; height: 110px; border-width: 3px; border-color: #e8c830 transparent transparent transparent; }
+    .arc-4 { width: 180px; height: 90px; border-width: 3px; border-color: #f0e8d0 transparent transparent transparent; }
+    .arc-5 { width: 140px; height: 70px; border-width: 3px; border-color: #40c8b8 transparent transparent transparent; }
+    .arc-6 { width: 100px; height: 50px; border-width: 3px; border-color: #3088c8 transparent transparent transparent; }
+    @keyframes arc-pulse {
+      0% { opacity: 0.4; } 100% { opacity: 0.9; }
+    }
+    /* Main retro text — italic/slanted */
+    .vibe-banner .vibe-text {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 14px;
+      letter-spacing: 8px;
+      text-transform: uppercase;
+      position: relative;
+      z-index: 2;
+      transform: skewX(-8deg);
+      background: linear-gradient(90deg, #40c8b8, #f0e8d0, #e8c830, #e87830, #e84040, #40c8b8);
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: vibe-shift 6s linear infinite;
+      filter: drop-shadow(1px 1px 0px rgba(0,0,0,0.5)) drop-shadow(0 0 12px rgba(64,200,184,0.15));
+      line-height: 1.4;
+    }
+    @keyframes vibe-shift {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+    /* Retro stripe line under text */
+    .vibe-stripe {
+      position: relative;
+      z-index: 2;
+      margin: 5px auto 0;
+      width: 220px;
+      height: 4px;
+      display: flex;
+      border-radius: 2px;
+      overflow: hidden;
+      transform: skewX(-8deg);
+    }
+    .vibe-stripe span {
+      flex: 1;
+      display: block;
+    }
+    /* Subtle CRT flicker on banner */
+    .vibe-banner::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
+      pointer-events: none;
+      z-index: 3;
+    }
+  </style>
+
+<style id="kd-responsive">
+@media(max-width:1000px){html,body{overflow-x:hidden!important}body{overflow-y:auto!important;justify-content:flex-start!important;min-height:100vh;padding:12px 0 28px!important}canvas{width:94vw!important;height:auto!important;max-width:960px}.vibe-text{font-size:clamp(7px,3vw,14px)!important;letter-spacing:clamp(2px,1.6vw,8px)!important}.ui-bar{max-width:94vw!important}.vibe-dropdown,.vibe-about{max-width:94vw!important}.vibe-popup{width:94%!important}}
+</style>
+</head>
+<body>
+<div class="vibe-banner">
+  <div class="rainbow-arcs">
+    <div class="arc arc-1"></div>
+    <div class="arc arc-2"></div>
+    <div class="arc arc-3"></div>
+    <div class="arc arc-4"></div>
+    <div class="arc arc-5"></div>
+    <div class="arc arc-6"></div>
+  </div>
+  <div class="vibe-text">karshis designs studio</div>
+  <div class="vibe-stripe">
+    <span style="background:#e84040"></span>
+    <span style="background:#e87830"></span>
+    <span style="background:#e8c830"></span>
+    <span style="background:#f0e8d0"></span>
+    <span style="background:#40c8b8"></span>
+    <span style="background:#3088c8"></span>
+  </div>
+</div>
+<div class="screen-wrap">
+  <div class="crt">
+    <canvas id="cv" width="480" height="300"></canvas>
+  </div>
+</div>
+<div class="ui-bar">
+  <button id="b-draft">Drafting</button>
+  <button id="b-cad">Revit / BIM</button>
+  <button id="b-print">3D Print</button>
+  <button id="b-mural">Murals</button>
+  <button id="b-lounge">Lounge</button>
+  <button id="b-coffee">Espresso</button>
+</div>
+<div class="status">
+  <div class="dot"></div>
+  <span id="stat">WELCOME TO MY STUDIO</span>
+</div>
+<div class="dn-toggle">
+  <span class="dn-label" id="dn-day-label">day</span>
+  <div class="dn-switch" id="dn-switch"></div>
+  <span class="dn-label" id="dn-night-label">night</span>
+</div>
+
+<div class="vibe-dropdown">
+  <button class="vibe-toggle" id="vibe-toggle">Want to learn more about how this was made? <span class="vibe-arrow">▸</span></button>
+</div>
+<div class="vibe-overlay" id="vibe-overlay">
+  <div class="vibe-popup">
+    <button class="popup-close" id="popup-close">✕</button>
+    <div class="vibe-about">
+      <h3>What is vibe coding?</h3>
+      <p>This entire interactive studio was built through <em>vibe coding</em> — a collaborative process where a designer directs AI to bring creative ideas to life through code. No traditional programming experience required. Just vision, iteration, and conversation.</p>
+      <p>As an architect, I think spatially, visually, and experientially. Vibe coding lets me take those instincts and translate them directly into interactive digital experiences — pixel art, animations, real-time Chicago skylines, responsive UI — without needing to write a single line of code from scratch myself.</p>
+      <p>This matters because <em>the barrier between creative vision and technical execution is disappearing</em>. Architects, designers, and other spatial thinkers can now build digital products, interactive portfolios, immersive web experiences, and tools that used to require a full dev team. If you're looking for someone who can bridge design thinking with AI-driven development, let's talk.</p>
+      <span class="vibe-tag">architecture</span>
+      <span class="vibe-tag">vibe coding</span>
+      <span class="vibe-tag">ai + design</span>
+      <span class="vibe-tag">interactive media</span>
+      <span class="vibe-tag">creative tech</span>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── CONSTANTS ───
+const cv=document.getElementById('cv');
+const cx=cv.getContext('2d');
+const W=cv.width, H=cv.height;
+const FLOOR_LEFT=20, FLOOR_RIGHT=460, FLOOR_TOP=208, FLOOR_BOT=270;
+
+// ─── UTILITY ───
+function R(x,y,w,h,c){cx.fillStyle=c;cx.fillRect(x,y,w,h);}
+function px(x,y,c){cx.fillStyle=c;cx.fillRect(x,y,1,1);}
+function txt(s,x,y,c,sz){cx.font=`${sz}px 'Press Start 2P'`;cx.fillStyle=c;cx.fillText(s,x,y);}
+function drawLine(x1,y1,x2,y2,c,w=1){cx.strokeStyle=c;cx.lineWidth=w;cx.beginPath();cx.moveTo(x1,y1);cx.lineTo(x2,y2);cx.stroke();}
+
+// ─── FRAME & TIME ───
+let frame=0;
+let timeOverride=null; // null=auto, 'day', 'night'
+
+// Character position — now 2D!
+let charX=200, charY=240;
+let targetX=200, targetY=240;
+let station=null, working=false, workT=0, facing=1;
+let hasEspresso=false; // carrying espresso cup
+let espressoTimer=0; // frames since picking up espresso
+let trainX=-220, trainWait=0, trainDir=1;
+const trainColors=['#cc3344','#3366cc','#44aa55','#cc8833','#8844cc','#cc6633','#2299aa'];
+let trainColor=trainColors[0];
+let moodHue=0;
+
+// Umbra position state — walks slowly like an old dog
+let umbraX=10, umbraTargetX=10, umbraAtBed=true;
+let umbraIdleTimer=0;
+const UMBRA_IDLE_DELAY=420; // ~7 sec before Umbra wanders
+let umbraWandering=false;
+
+// 3D printer always running — prints accumulate on shelf
+let printProgress=0;   // 0-100 current print
+let shelfPrints=0;     // completed prints on shelf (max 5)
+let printPickingUp=false; // animation: picking up print
+let printPickT=0;      // animation timer for pickup
+let printPlaceY=0;     // Y offset for pickup animation
+
+// Room lights state — NOW FLOOR LAMPS
+let lights=[
+  {x:290, y:215, on:false, hue:280}, // floor lamp between printer & murals
+];
+
+// Curved walk path
+let walkPath=[];
+let walkIdx=0;
+
+// Idle roaming state
+let idleTimer=0;
+let idleRoaming=false;
+const IDLE_DELAY=300; // ~5 sec at 60fps before starting to roam
+
+// Snow particles
+let snow=[];
+for(let i=0;i<120;i++) snow.push({x:Math.random()*W,y:Math.random()*300,s:0.5+Math.random()*1.5,d:Math.random()*0.5-0.25});
+
+// Station data — now with X and Y positions!
+const SD={
+  draft:  {x:52,  y:216, msg:"SKETCHING NEW CONCEPTS...",          face:1},
+  cad:    {x:120, y:216, msg:"REVIT BIM MODELING FOR CLIENT...",    face:1},
+  print:  {x:225, y:212, msg:"3D PRINTING ARCHITECTURAL MODEL...",  face:-1},
+  mural:  {x:295, y:224, msg:"PAINTING A MURAL...",                 face:1},
+  lounge: {x:442, y:252, msg:"CHILLING ON THE COUCH...",            face:-1},
+  coffee: {x:450, y:215, msg:"PULLING AN ESPRESSO SHOT...",         face:-1},
+};
+
+// ─── CHICAGO TIME ───
+function getChicagoHour(){
+  if(timeOverride==='day') return {h:12,m:0};
+  if(timeOverride==='night') return {h:1,m:0};
+  const d=new Date();
+  const utc=d.getTime()+d.getTimezoneOffset()*60000;
+  const chi=new Date(utc-5*3600000);
+  return {h:chi.getHours(),m:chi.getMinutes()};
+}
+function getSkyColors(){
+  const {h}=getChicagoHour();
+  if(h>=22||h<5) return {top:'#050510',mid:'#080818',bot:'#0a0a22',cloud:'#111128',starA:0.6};
+  if(h>=5&&h<7) return {top:'#0e0820',mid:'#1a1040',bot:'#2a1850',cloud:'#1a1040',starA:0.2};
+  if(h>=7&&h<9) return {top:'#1a1838',mid:'#2a2850',bot:'#3a3868',cloud:'#252548',starA:0};
+  if(h>=9&&h<16) return {top:'#1e2040',mid:'#2a2c55',bot:'#3a3c6a',cloud:'#282a50',starA:0};
+  if(h>=16&&h<18) return {top:'#1a1535',mid:'#28204a',bot:'#352a5a',cloud:'#221a3a',starA:0.1};
+  if(h>=18&&h<20) return {top:'#0e0a20',mid:'#151030',bot:'#1a1240',cloud:'#151030',starA:0.3};
+  return {top:'#080812',mid:'#0a0a1e',bot:'#0e0e28',cloud:'#0e0e28',starA:0.5};
+}
+
+// ─── PERSPECTIVE SCALE ───
+// Objects closer to bottom of screen (higher Y) appear slightly larger
+function depthScale(y) {
+  return 0.85 + ((y - FLOOR_TOP) / (FLOOR_BOT - FLOOR_TOP)) * 0.35;
+}
+
+// ─── DRAW: SKY ───
+function drawSky(){
+  const sky=getSkyColors();
+  for(let y=0;y<90;y++){
+    R(0,y,W,1,y<30?sky.top:y<60?sky.mid:sky.bot);
+  }
+  if(sky.starA>0){
+    [[20,8],[55,15],[90,5],[130,20],[170,10],[250,6],[300,14],[350,8],[400,12],[460,10],[38,25],[280,25],[380,18]].forEach(([sx,sy])=>{
+      if(Math.sin(frame*0.02+sx)>0) px(sx,sy,`rgba(255,255,255,${sky.starA*(.5+Math.sin(frame*.015+sy)*.3)})`);
+    });
+  }
+  for(let ci=0;ci<5;ci++){
+    const cx2=((ci*110+frame*0.03)%560)-40;
+    R(cx2,15+ci*12,40+ci*5,6+ci*2,sky.cloud);
+    R(cx2+5,12+ci*12,25,4,sky.cloud);
+  }
+  snow.forEach(s=>{
+    s.y+=s.s*0.3; s.x+=-0.08+Math.sin(frame*0.01+s.x)*0.12;
+    if(s.y>88){s.y=-2;s.x=Math.random()*W;}
+    if(s.x<0) s.x=W;
+    if(s.y>=0&&s.y<88) px(Math.floor(s.x),Math.floor(s.y),'rgba(220,225,255,0.6)');
+  });
+}
+
+// ─── DRAW: SKYLINE (CHICAGO) ───
+function drawSkyline(){
+  const c1='#181e3a',c2='#151a30',edge='#2a3358',wOn='#ffdd66',wOff='#1c2244';
+  function bld(bx,by,bw,bh,col){
+    R(bx,by,bw,bh,col||c1);
+    R(bx,by,1,bh,'#2a3560');R(bx,by,bw,1,'#304066');R(bx+bw-1,by,1,bh,'#0c0e1a');
+    for(let wy=by+3;wy<by+bh-2;wy+=4)
+      for(let wx=bx+2;wx<bx+bw-2;wx+=3)
+        px(wx,wy,Math.sin(wx*13.7+wy*7.3+frame*0.003)>0.55?wOn:wOff);
+  }
+  const cf='#141a2e';
+  bld(0,55,10,35,cf);bld(12,50,8,40,cf);bld(22,52,10,38,cf);
+  bld(420,50,12,40,cf);bld(434,54,10,36,cf);bld(446,48,14,42,cf);bld(462,52,18,38,cf);
+  bld(34,28,14,62);R(36,24,10,4,c1);R(36,24,10,1,edge);R(38,22,6,2,frame%60<30?'#ffffff':'#ddddff');
+  bld(52,38,8,52);bld(60,30,12,60);bld(72,22,12,68);bld(84,30,12,60);bld(96,38,8,52);
+  R(52,38,52,1,edge);R(60,30,36,1,edge);R(72,22,12,1,edge);
+  R(76,10,1,12,'#2a3358');R(80,10,1,12,'#2a3358');
+  if(frame%40<20){px(76,9,'#ff4444');px(80,9,'#ff4444');}
+  bld(108,50,10,40);bld(120,46,8,44);
+  bld(132,32,16,58);R(134,30,12,2,c1);R(136,28,8,2,c1);R(138,26,4,2,c1);
+  bld(152,34,14,56);R(155,30,8,4,c1);R(157,27,4,3,c1);R(158,24,2,3,c1);
+  bld(170,20,16,70);
+  bld(190,48,10,42);bld(202,44,8,46);
+  bld(214,32,14,58);
+  for(let ay=36;ay<85;ay+=4){const aw=Math.sin(ay*0.4)*2;R(213+aw,ay,1,1,'#3a4568');R(228-aw,ay,1,1,'#3a4568');}
+  bld(232,36,10,54);bld(242,30,8,60);bld(250,40,6,50);
+  bld(262,42,16,48,c2);R(264,40,12,2,c2);R(266,38,8,2,c2);
+  bld(282,50,10,40);
+  bld(296,42,14,48);bld(300,32,10,58);bld(303,24,6,66);R(305,18,2,6,c1);
+  if(frame%50<25) px(305,17,'#ff4444');
+  const wrig='#1e2548';
+  bld(316,44,14,46,wrig);R(320,36,6,8,wrig);R(322,32,2,4,wrig);
+  px(323,31,frame%80<40?'#ffffcc':'#1e2548');
+  bld(334,50,10,40);bld(346,46,8,44);
+  R(358,72,22,18,c1);R(360,58,18,32,c1);R(362,42,14,48,c1);R(364,30,10,52,c1);R(366,22,6,60,c1);
+  R(358,72,1,18,'#2a3560');R(360,58,1,14,'#2a3560');R(362,42,1,16,'#2a3560');R(364,30,1,12,'#2a3560');R(366,22,1,8,'#2a3560');
+  for(let hx=0;hx<5;hx++){const hy1=28+hx*10;const w=Math.floor(4+hx*1.5);const cx2=369-w/2;px(Math.floor(cx2),hy1,'#3a4568');px(Math.floor(cx2+w),hy1,'#3a4568');px(Math.floor(cx2+w/2),hy1+5,'#3a4568');}
+  R(368,12,1,10,'#2a3358');R(371,12,1,10,'#2a3358');
+  if(frame%36<18){px(368,11,'#ff4444');px(371,11,'#ff4444');}
+  for(let wy=26;wy<80;wy+=4){const w=Math.floor(3+((80-wy)/80)*8);const cx2=369-w/2;for(let wx=cx2;wx<cx2+w;wx+=3)px(Math.floor(wx),wy,Math.sin(wx*13.7+wy*7.3+frame*0.003)>0.55?wOn:wOff);}
+  bld(384,48,12,42);bld(398,52,10,38);bld(410,56,8,34);
+  cx.fillStyle='rgba(30,40,80,0.15)';cx.fillRect(0,60,W,22);
+  R(0,82,W,2,'#1a2040');R(0,86,W,1,'#1a2040');
+  for(let tx=10;tx<W;tx+=25) R(tx,82,2,8,'#141830');
+  R(0,81,W,1,'rgba(200,210,230,0.2)');
+}
+
+// ─── DRAW: TRAIN ───
+function drawTrain(){
+  if(trainWait<=1800) return;
+  const cx1=trainX, cy1=70;
+  cx.fillStyle=trainColor;
+  for(let car=0;car<7;car++){
+    const x=cx1+car*35;
+    R(x,cy1,32,16,trainColor);
+    R(x+2,cy1+1,6,6,'#111122');
+    R(x+10,cy1+1,6,6,'#111122');
+    if(car<6) drawLine(x+34,cy1,x+34,cy1+16,'#444',0.5);
+  }
+}
+
+// ─── DRAW: ROOM ───
+function drawRoom(){
+  R(0,88,W,100,'#0e0e2a');
+  for(let wy=90;wy<188;wy+=3)
+    for(let wx=0;wx<W;wx+=5){
+      const v=Math.sin(wx*0.7+wy*1.1)*0.3;
+      if(v>0.1) px(wx,wy,`rgba(16,16,48,${v})`);
+    }
+  // Baseboard trim — dark wood molding
+  R(0,184,W,4,'#1a120a');
+  R(0,184,W,1,'#2a1c12'); // highlight edge
+  R(0,187,W,1,'#0e0a06'); // shadow edge
+  R(0,88,W,2,'#161640');
+  // Classic dark hardwood floor — wide planks, natural wood grain
+  R(0,188,W,112,'#1a120c');
+  const plankW=32; // wide planks
+  for(let fy=188;fy<300;fy+=8){
+    const rowIdx=Math.floor((fy-188)/8);
+    const rowOff=(rowIdx%3)*11; // stagger thirds
+    for(let fx=-16+rowOff;fx<W;fx+=plankW){
+      // Natural wood color variation per plank
+      const seed=Math.sin(fx*0.23+fy*0.67)*0.5+0.5;
+      const r=Math.floor(28+seed*16);
+      const g=Math.floor(18+seed*10);
+      const b=Math.floor(10+seed*8);
+      R(fx,fy,plankW-1,7,`rgb(${r},${g},${b})`);
+      // Curved wood grain lines (natural looking)
+      for(let gy=0;gy<7;gy+=2){
+        const wave=Math.sin(fx*0.08+gy*0.8+seed*6)*0.5;
+        const gAlpha=0.08+Math.abs(wave)*0.06;
+        cx.strokeStyle=`rgba(44,30,18,${gAlpha})`;cx.lineWidth=0.5;
+        cx.beginPath();
+        cx.moveTo(fx+1,fy+gy);
+        cx.bezierCurveTo(fx+plankW*0.3,fy+gy+wave*2,fx+plankW*0.7,fy+gy-wave*2,fx+plankW-2,fy+gy+wave);
+        cx.stroke();
+      }
+      // Occasional knot detail
+      if(seed>0.82){
+        cx.fillStyle=`rgba(20,12,6,0.25)`;
+        cx.beginPath();cx.arc(fx+plankW*0.4,fy+3,1.5,0,Math.PI*2);cx.fill();
+      }
+      // Top edge highlight
+      R(fx,fy,plankW-1,1,`rgba(60,44,30,0.12)`);
+      // Gap between planks
+      R(fx+plankW-1,fy,1,7,'#0e0a06');
+    }
+    R(0,fy+7,W,1,'#0e0a06');
+  }
+  // Subtle warm ambient reflection
+  cx.fillStyle='rgba(255,220,160,0.02)';
+  cx.fillRect(0,188,W,30);
+  moodHue=(moodHue+0.3)%360;
+  R(0,88,W,1,`hsl(${moodHue},70%,30%)`);
+  cx.fillStyle=`hsla(${moodHue},80%,40%,0.06)`; cx.fillRect(0,89,W,30);
+  R(0,187,W,1,`hsl(${(moodHue+120)%360},70%,25%)`);
+  cx.fillStyle=`hsla(${(moodHue+120)%360},80%,35%,0.04)`; cx.fillRect(0,170,W,18);
+}
+
+// ─── DRAW: WINDOWS ───
+function drawWindows(){
+  const sky=getSkyColors();
+  [{x:80,w:36},{x:195,w:40},{x:350,w:36}].forEach(({x:wx,w:ww},wi)=>{
+    R(wx-2,93,ww+4,56,'#161640');
+    R(wx,95,ww,26,sky.bot);
+    // Small skyline silhouette in upper half
+    for(let b=0;b<4;b++){
+      const bx2=wx+3+b*Math.floor(ww/4);
+      const bh=6+Math.sin(b*2+wi)*4;
+      R(bx2,121-bh,Math.floor(ww/6),bh,'#0a0e1a');
+    }
+    // Trees in lower half
+    R(wx,121,ww,26,'#0a1210');
+    const treeSeeds=[0.3,0.55,0.8];
+    treeSeeds.forEach((ts,ti)=>{
+      const tx=wx+Math.floor(ww*ts);
+      R(tx,126,2,10,'#1a0e08');
+      cx.fillStyle='#0e2a12';cx.beginPath();cx.arc(tx+1,124,4+ti,0,Math.PI*2);cx.fill();
+      cx.fillStyle='#123a18';cx.beginPath();cx.arc(tx,122,3,0,Math.PI*2);cx.fill();
+    });
+    // Snow in windows
+    for(let si=0;si<6;si++){
+      const sx2=wx+Math.random()*ww;
+      const sy2=95+Math.random()*50;
+      px(Math.floor(sx2),Math.floor(sy2),'rgba(220,225,255,0.4)');
+    }
+    // Window dividers
+    R(wx-2,120,ww+4,2,'#161640'); R(wx+Math.floor(ww/2)-1,95,2,52,'#161640');
+    // Sill
+    R(wx-3,147,ww+6,3,'#161640');
+    R(wx-2,146,ww+4,2,'rgba(200,210,230,0.2)');
+  });
+  // Small potted plant on middle windowsill
+  R(222,140,5,7,'#774422'); R(220,135,4,6,'#22884a'); R(225,133,3,8,'#1a6638');
+
+  // Hanging plant in window 3 — macramé planter with trailing pothos
+  // Macramé hanger strings
+  cx.strokeStyle='#c4a870';cx.lineWidth=0.8;
+  cx.beginPath();cx.moveTo(366,93);cx.lineTo(363,108);cx.stroke();
+  cx.beginPath();cx.moveTo(370,93);cx.lineTo(373,108);cx.stroke();
+  cx.beginPath();cx.moveTo(368,93);cx.lineTo(368,105);cx.stroke();
+  // Cross knots
+  cx.beginPath();cx.moveTo(363,100);cx.lineTo(373,100);cx.stroke();
+  cx.beginPath();cx.moveTo(364,104);cx.lineTo(372,104);cx.stroke();
+  // Terracotta pot
+  R(363,108,10,7,'#b85c38');
+  R(364,109,8,5,'#a04e2c');
+  R(363,108,10,2,'#c4683e');
+  // Trailing vines
+  cx.strokeStyle='#22884a';cx.lineWidth=1;
+  // Vine 1 — trails down left
+  cx.beginPath();cx.moveTo(364,115);cx.quadraticCurveTo(358,122,356,132);cx.stroke();
+  cx.fillStyle='#2a9954';
+  cx.beginPath();cx.ellipse(360,120,2,1.5,0.3,0,Math.PI*2);cx.fill();
+  cx.beginPath();cx.ellipse(357,126,2,1.5,-0.2,0,Math.PI*2);cx.fill();
+  cx.beginPath();cx.ellipse(356,131,1.5,1,0.4,0,Math.PI*2);cx.fill();
+  // Vine 2 — trails down right
+  cx.strokeStyle='#1a7a3e';cx.lineWidth=1;
+  cx.beginPath();cx.moveTo(372,115);cx.quadraticCurveTo(376,124,378,134);cx.stroke();
+  cx.fillStyle='#22884a';
+  cx.beginPath();cx.ellipse(375,121,2,1.5,-0.3,0,Math.PI*2);cx.fill();
+  cx.beginPath();cx.ellipse(377,128,2,1.5,0.2,0,Math.PI*2);cx.fill();
+  cx.beginPath();cx.ellipse(378,133,1.5,1,-0.4,0,Math.PI*2);cx.fill();
+  // Top foliage poking out of pot
+  cx.fillStyle='#2a9954';
+  cx.beginPath();cx.ellipse(366,107,3,2.5,0,0,Math.PI*2);cx.fill();
+  cx.fillStyle='#22884a';
+  cx.beginPath();cx.ellipse(370,106,3,2,0,0,Math.PI*2);cx.fill();
+  cx.fillStyle='#1a7a3e';
+  cx.beginPath();cx.ellipse(368,105,2,2,0,0,Math.PI*2);cx.fill();
+}
+
+// ─── DRAW: WALL ART ───
+function drawWallArt(){
+  // Family photo — Alex & parents at graduation
+  R(15,94,24,20,'#2a2a3e'); R(16,95,22,18,'#1a1828');
+  R(19,98,4,8,'#d4a06a'); R(24,97,4,8,'#c49060'); R(29,98,4,8,'#d4a06a'); // 3 people
+  R(20,106,14,3,'#334466'); // dark suits/clothing
+  R(17,109,20,3,'#3a5a38'); // grass/outdoor bg
+  // Family photo — Alex & Umbra at the park
+  R(135,94,24,20,'#2a2a3e'); R(136,95,22,18,'#1a2818');
+  R(140,98,5,7,'#d4a06a'); // Alex standing
+  R(141,105,3,4,'#2244dd'); // blue shirt
+  R(148,102,8,5,'#0e0e14'); // Umbra sitting
+  cx.fillStyle='#0e0e14';cx.beginPath();cx.ellipse(152,100,3,2.5,0,0,Math.PI*2);cx.fill(); // Umbra head
+  px(150,100,'#334'); px(153,100,'#334'); // eyes
+  R(137,109,20,3,'#2a5a28'); // park grass
+  // Dark "A&M" poster — clear of windows (between win 1 & 2)
+  R(120,115,24,18,'#0a0a20'); R(121,116,22,16,'#5a1a2e'); txt('A&M',123,121,'#fff',4);
+  // Chicago skyline mini art print
+  R(39,96,20,16,'#0a0a20'); R(40,97,18,14,'#0e1828');
+  R(42,104,3,7,'#1a2040');R(46,102,2,9,'#1a2040');R(49,100,4,11,'#1a2040');R(54,103,3,8,'#1a2040');
+  R(40,108,18,3,'#1a3050');
+  // Color block art
+  R(155,96,20,16,'#0a0a20');
+  R(156,97,8,6,'#ff4488'); R(164,97,8,6,'#aa44ff');
+  R(156,103,8,6,'#44aaff'); R(164,103,8,6,'#22cc66');
+  // KARSHIS DESIGNS neon sign — centered between windows 2 & 3, steady glow
+  cx.fillStyle='rgba(51,85,255,0.25)'; cx.fillRect(246,94,96,28);
+  txt('KARSHIS',250,98,'#6699ff',7);
+  txt('DESIGNS',256,109,'#5588ee',5);
+  R(252,117,72,2,'#3366ff');
+  // Steady subtle glow (no blinking)
+  cx.fillStyle='rgba(80,120,255,0.04)';
+  cx.fillRect(244,92,100,32);
+
+  // Photo frames (family & Umbra)
+  // Family photo 1
+  R(42,115,18,14,'#2a2a3e'); R(43,116,16,12,'#1a1230');
+  R(45,118,5,4,'#d4a06a'); R(51,118,3,4,'#d4a06a'); R(55,118,3,4,'#c4906a');
+  R(44,124,14,3,'#3a6a28');
+  // Family photo 2 (with Umbra!)
+  R(158,115,18,14,'#2a2a3e'); R(159,116,16,12,'#1a1828');
+  R(162,119,4,5,'#d4a06a'); R(168,119,4,5,'#d4a06a');
+  R(165,123,5,3,'#0e0e14'); R(164,122,3,2,'#0e0e14');
+  px(164,122,'#222');
+  R(160,125,14,2,'#2a5a38');
+  // Umbra portrait — right of window 2, left of sign
+  R(238,115,16,12,'#2a2a3e'); R(239,116,14,10,'#1a1828');
+  cx.fillStyle='#0e0e14';cx.beginPath();cx.ellipse(246,122,5,4,0,0,Math.PI*2);cx.fill();
+  px(243,121,'#334'); px(248,121,'#334');
+  R(240,125,12,2,'#3a1a1a');
+
+  // ─── BOOKSHELVES (right wall, ABOVE TV) — light maple wood ───
+  // Top shelf at y:108
+  R(396,108,56,3,'#8a7050'); R(396,107,56,1,'#a0885e');
+  R(398,98,5,10,'#6699cc'); R(404,96,4,12,'#ee8855'); R(409,99,6,9,'#66cc99');
+  R(416,97,3,11,'#dd6677'); R(420,98,5,10,'#8899aa'); R(426,96,4,12,'#7799dd');
+  R(431,99,5,9,'#ccaa66'); R(437,97,3,11,'#ee88bb'); R(441,98,4,10,'#66aa77');
+  R(446,96,4,12,'#9a7a5a');
+  // Bottom shelf at y:134 (above TV at y:155)
+  R(396,134,56,3,'#8a7050'); R(396,133,56,1,'#a0885e');
+  R(399,122,4,12,'#dd8855'); R(404,120,5,14,'#6677aa'); R(410,123,3,11,'#ee7788');
+  R(414,121,6,13,'#77aa66'); R(421,122,4,12,'#bb88cc'); R(426,120,5,14,'#eebb66');
+  R(432,123,3,11,'#66aadd'); R(436,121,5,13,'#cc6688'); R(442,122,4,12,'#88cc88');
+  R(447,120,3,14,'#aaa');
+  // Bookends
+  R(397,98,2,10,'#999'); R(449,120,2,14,'#999');
+  // Shelf brackets
+  R(406,111,2,23,'#6a5a44'); R(436,111,2,23,'#6a5a44');
+
+  // Paint splatters near mural area
+  px(295,178,'#ff3366'); px(296,180,'#ff3366'); R(293,182,2,1,'#ff3366');
+  px(358,180,'#0000dd'); R(360,178,2,2,'#0000dd');
+  px(300,183,'#ffcc22'); px(297,176,'#8844cc');
+  R(355,182,3,1,'#22cc88'); px(362,176,'#ffcc22');
+  R(315,190,2,3,'#ff3366'); R(325,189,3,2,'#0000dd');
+  R(340,191,2,2,'#ffcc22'); R(332,190,1,3,'#8844cc');
+  px(318,192,'#22cc88'); px(345,191,'#ff6644');
+}
+
+// ─── DRAW: DRAFTING TABLE + CHAIR ───
+function drawDrafting(){
+  // Compact desk (~40px wide), short legs (~16px tall)
+  R(28,200,40,2,'#2a2a3e');
+  R(29,198,38,2,'#3a3a55');
+  cx.strokeStyle='#3a3a55';cx.lineWidth=1.5;
+  cx.beginPath();cx.moveTo(32,202);cx.lineTo(30,218);cx.stroke();
+  cx.beginPath();cx.moveTo(64,202);cx.lineTo(66,218);cx.stroke();
+  // Drawing surface (tilted)
+  R(33,192,26,6,'#d8d0c0');
+  for(let i=0;i<4;i++) R(35,193+i,22,1,'#8888bb');
+  R(38,193,8,3,'#7788bb'); R(50,194,6,3,'#7788bb');
+  R(58,193,6,1,'#ffcc22'); px(64,193,'#444');
+  // Architect desk lamp (Anglepoise/Luxo style, clamp-mounted)
+  R(30,200,4,2,'#3a3a55'); // clamp on desk edge
+  cx.strokeStyle='#4a4a60';cx.lineWidth=1.5;
+  cx.beginPath();cx.moveTo(32,200);cx.lineTo(30,188);cx.stroke(); // lower arm
+  cx.fillStyle='#555570';cx.beginPath();cx.arc(30,188,1.5,0,Math.PI*2);cx.fill(); // joint
+  cx.strokeStyle='#4a4a60';
+  cx.beginPath();cx.moveTo(30,188);cx.lineTo(24,178);cx.stroke(); // upper arm
+  cx.fillStyle='#555570';cx.beginPath();cx.arc(24,178,1.5,0,Math.PI*2);cx.fill(); // joint
+  // Shade (cone)
+  cx.fillStyle='#3a3a55';
+  cx.beginPath();cx.moveTo(24,178);cx.lineTo(18,182);cx.lineTo(30,182);cx.closePath();cx.fill();
+  R(19,182,11,1,'#4a4a65');
+  // Spring detail
+  cx.strokeStyle='rgba(100,100,130,0.3)';cx.lineWidth=0.5;
+  cx.beginPath();cx.moveTo(33,198);cx.lineTo(28,186);cx.stroke();
+  if(station==='draft'){
+    px(24,180,'#ffdd44'); px(23,180,'#ffcc33'); px(25,180,'#ffcc33');
+    cx.fillStyle='rgba(255,220,120,0.06)';
+    cx.beginPath();cx.moveTo(24,182);cx.lineTo(14,200);cx.lineTo(34,200);cx.fill();
+  } else {
+    px(24,180,'#1a1a30');
+  }
+  // Shorter chair
+  R(52,204,16,3,'#1a1a3a');
+  cx.beginPath();cx.moveTo(52,204);cx.quadraticCurveTo(50,198,54,194);cx.lineTo(66,194);cx.quadraticCurveTo(70,198,68,204);cx.fillStyle='#222244';cx.fill();
+  R(59,207,2,8,'#2a2a3e');
+  R(54,215,14,2,'#333');
+  R(52,216,4,1,'#2a2a3e');R(63,216,4,1,'#2a2a3e');
+  R(28,172,40,7,'rgba(0,0,0,0.3)'); txt('DRAFTING',32,173,'#6688cc',4);
+}
+
+// ─── DRAW: CAD WORKSTATION + CHAIR ───
+function drawCAD(){
+  // Compact desk (~40-50px wide), short legs — shifted left for spacing from printers
+  R(98,200,50,2,'#2a2a3e');
+  R(99,198,48,2,'#3a3a55');
+  cx.strokeStyle='#3a3a55';cx.lineWidth=1.5;
+  cx.beginPath();cx.moveTo(102,202);cx.lineTo(99,218);cx.stroke();
+  cx.beginPath();cx.moveTo(144,202);cx.lineTo(147,218);cx.stroke();
+  R(120,202,2,16,'#2a2a3e');
+  // Dual monitors on slim stands
+  R(105,170,24,18,'#1a1a2e'); R(106,171,22,16,station==='cad'?'#0a1a2a':'#080818');
+  R(132,170,24,18,'#1a1a2e'); R(133,171,22,16,station==='cad'?'#0a1a2a':'#080818');
+  R(105,170,24,1,'#4a4a6a');R(132,170,24,1,'#4a4a6a');
+  R(115,188,6,2,'#2a2a3e'); R(117,190,2,8,'#2a2a3e');
+  R(142,188,6,2,'#2a2a3e'); R(144,190,2,8,'#2a2a3e');
+  if(station==='cad'){
+    cx.strokeStyle='#3355ff';cx.lineWidth=1;
+    cx.beginPath();cx.moveTo(111,184);cx.lineTo(111,174);cx.lineTo(121,172);cx.lineTo(121,182);cx.closePath();cx.stroke();
+    cx.beginPath();cx.moveTo(121,172);cx.lineTo(125,174);cx.lineTo(125,184);cx.lineTo(121,182);cx.closePath();cx.stroke();
+    if(Math.sin(frame*0.08)>0){cx.strokeStyle='#44aaff';cx.beginPath();cx.moveTo(113,178);cx.lineTo(123,176);cx.stroke();}
+    R(107,172,20,2,'#1a2244'); txt('R',107,172,'#ff4444',3);
+    R(135,173,18,12,'#0c1830');
+    R(137,175,6,4,'#223366'); R(145,175,5,8,'#223366'); R(137,180,10,3,'#223366');
+    if(frame%30<15) px(147+Math.sin(frame*0.07)*3,178,'#fff');
+    cx.fillStyle='rgba(51,85,255,0.04)';cx.fillRect(103,168,55,26);
+  } else {
+    // Screensaver on BOTH monitors — bouncing Karshis logo
+    const sx1=115+Math.sin(frame*0.015)*8, sy1=176+Math.cos(frame*0.02)*4;
+    txt('K',sx1,sy1,'#2244cc',4);
+    const sx2=142+Math.sin(frame*0.018+2)*8, sy2=176+Math.cos(frame*0.022+1)*4;
+    txt('D',sx2,sy2,'#2244cc',4);
+  }
+  // Keyboard & mouse on desk
+  R(109,199,22,2,'#1a1a2e');
+  for(let k=0;k<8;k++) R(110+k*2.6,199,2,1,'#2a2a44');
+  R(135,199,4,3,'#1a1a2e');
+  R(145,197,4,3,'#fff'); R(146,198,2,1,'#4a2a10');
+  // Shorter chair
+  R(118,202,20,3,'#1a1a3a');
+  cx.beginPath();cx.moveTo(118,202);cx.quadraticCurveTo(116,194,120,188);cx.lineTo(136,188);cx.quadraticCurveTo(140,194,138,202);cx.fillStyle='#222244';cx.fill();
+  R(127,205,2,14,'#2a2a3e');
+  R(121,219,14,2,'#333');
+  R(118,220,5,1,'#2a2a3e');R(133,220,5,1,'#2a2a3e');
+  R(100,163,56,7,'rgba(0,0,0,0.3)'); txt('REVIT / BIM',103,164,'#3355ff',4);
+}
+
+// ─── DRAW: 3D PRINTER + SIDE TABLE ───
+function drawPrinter(){
+  // Printer enclosure
+  R(210,172,36,50,'#2a2a3e');
+  R(212,174,32,2,'#3a3a55'); R(212,174,2,46,'#3a3a55'); R(242,174,2,46,'#3a3a55');
+  R(217,218,22,3,'#1a1a30'); txt('ANYCUBIC',215,219,'#334488',2);
+  R(215,210,26,2,'#3a3a55'); // build plate
+
+  // Current print growing on the bed (unless being picked up)
+  if(!printPickingUp){
+    const h=Math.min(22,Math.floor(printProgress/4.5));
+    if(h>0){
+      R(223,210-h,10,h,'#44aaff');
+      if(h>5) R(225,210-h,6,3,'#3399dd');
+      if(h>10) R(222,210-h+3,12,2,'#55bbff');
+      if(h>15){R(224,210-h,2,4,'#66ccff');R(230,210-h,2,4,'#66ccff');}
+    }
+    // Print head moving (only while actively printing)
+    if(printProgress<100){
+      const hx=215+Math.sin(frame*0.08)*12+10;
+      R(hx,195-h*0.3,6,3,'#ff8833'); px(hx+2,198-h*0.3,'#ff4444');
+    }
+  } else {
+    // Pickup animation: print floats up from bed, arcs over to shelf
+    const t=Math.min(1,printPickT/60); // 60 frames for animation
+    const startX=228, startY=188; // on the build plate
+    const endX=252+Math.min(shelfPrints,4)*5, endY=206; // shelf position
+    const ax=startX+(endX-startX)*t;
+    const ay=startY+(endY-startY)*t - Math.sin(t*Math.PI)*30; // arc up
+    R(ax-5,ay,10,10,'#44aaff');
+    R(ax-3,ay-2,6,3,'#3399dd');
+  }
+
+  // Progress bar
+  const prog=Math.min(100,Math.floor(printProgress));
+  R(215,224,26,3,'#111122');
+  R(215,224,Math.floor(prog*0.26),3,printProgress>=100?'#ffaa22':'#22cc66');
+  if(printProgress>=100&&!printPickingUp){
+    txt('DONE',219,228,'#ffaa22',3);
+  } else if(printPickingUp){
+    txt('...',224,228,'#888',3);
+  } else {
+    txt(prog+'%',222,228,'#22cc66',3);
+  }
+
+  // Status LED
+  R(245,176,6,6,printProgress>=100?'#ffaa22':'#44aaff');
+  R(246,177,4,4,printProgress>=100?'#ddaa22':'#3399dd');
+  // Printer legs
+  R(212,222,3,10,'#222235'); R(241,222,3,10,'#222235');
+
+  // Side table / shelf for completed prints
+  R(248,214,30,2,'#2a2a3e'); R(249,212,28,2,'#3a3a55');
+  cx.strokeStyle='#3a3a55';cx.lineWidth=1.5;
+  cx.beginPath();cx.moveTo(252,216);cx.lineTo(250,236);cx.stroke();
+  cx.beginPath();cx.moveTo(274,216);cx.lineTo(276,236);cx.stroke();
+
+  // Accumulated shelf prints (architectural models)
+  const printColors=['#ff6644','#44aaff','#22cc88','#ffaa22','#cc44ff'];
+  for(let pi=0;pi<Math.min(shelfPrints,5);pi++){
+    const px2=252+pi*5;
+    R(px2,208,5,6,printColors[pi%printColors.length]);
+    R(px2+1,206,3,2,printColors[pi%printColors.length]);
+  }
+
+  R(210,163,36,7,'rgba(0,0,0,0.3)'); txt('3D PRINTERS',210,164,'#44aaff',4);
+
+  // ── SECOND SMALLER 3D PRINTER (Bambu Lab style) ──
+  R(180,186,24,36,'#2a2a3e');  // enclosure
+  R(182,188,20,2,'#3a3a55'); R(182,188,2,32,'#3a3a55'); R(200,188,2,32,'#3a3a55');
+  R(185,218,14,3,'#1a1a30'); txt('BAMBU',184,219,'#33aa88',2);
+  R(184,214,16,2,'#3a3a55'); // build plate
+  // Mini print on bed
+  const mh=Math.min(14,Math.floor(printProgress*0.7/4.5));
+  if(mh>0&&!printPickingUp){
+    R(189,214-mh,6,mh,'#22cc88');
+    if(mh>4) R(190,214-mh,4,2,'#33ddaa');
+  }
+  // Mini print head
+  if(printProgress<100&&!printPickingUp){
+    const mhx=184+Math.sin(frame*0.1)*8+4;
+    R(mhx,204-mh*0.3,4,2,'#ff8833'); px(mhx+1,206-mh*0.3,'#ff4444');
+  }
+  // Status LED
+  R(203,190,4,4,printProgress>=100?'#ffaa22':'#33aa88');
+  R(204,191,2,2,printProgress>=100?'#ddaa22':'#22cc66');
+  // Legs
+  R(182,222,2,10,'#222235'); R(200,222,2,10,'#222235');
+}
+
+// ─── DRAW: MURAL EASEL ───
+function drawMural(){
+  cx.strokeStyle='#2a1c10';cx.lineWidth=2;
+  cx.beginPath();cx.moveTo(320,178);cx.lineTo(312,236);cx.stroke();
+  cx.beginPath();cx.moveTo(340,178);cx.lineTo(348,236);cx.stroke();
+  cx.beginPath();cx.moveTo(330,180);cx.lineTo(330,238);cx.stroke();
+  R(302,155,56,40,'#d8d0b8'); R(303,156,54,38,'#e8e0cc');
+  if(station==='mural'){
+    const s=Math.min(12,Math.floor(workT/6));
+    // Abstract geometric mural — Kandinsky/Mondrian inspired
+    if(s>0) R(304,157,50,35,'#f0ece0'); // white canvas base
+    if(s>1){
+      // Bold primary color blocks
+      R(306,159,14,14,'#dd2233'); R(322,159,10,20,'#2244dd');
+    }
+    if(s>2){
+      R(334,170,18,12,'#ffcc00'); R(306,175,20,14,'#ffcc00');
+    }
+    if(s>3){
+      // Black grid lines (Mondrian)
+      R(320,157,3,35,'#111'); R(332,157,3,35,'#111');
+      R(304,172,50,3,'#111');
+    }
+    if(s>4){
+      // Geometric circles (Kandinsky)
+      cx.strokeStyle='#dd2233';cx.lineWidth=1.5;
+      cx.beginPath();cx.arc(314,166,6,0,Math.PI*2);cx.stroke();
+      cx.strokeStyle='#2244dd';
+      cx.beginPath();cx.arc(340,164,4,0,Math.PI*2);cx.stroke();
+    }
+    if(s>5){
+      // Diagonal lines cutting through
+      cx.strokeStyle='#111';cx.lineWidth=1;
+      cx.beginPath();cx.moveTo(306,190);cx.lineTo(330,157);cx.stroke();
+      cx.beginPath();cx.moveTo(348,190);cx.lineTo(336,157);cx.stroke();
+    }
+    if(s>6){
+      // Triangles
+      cx.fillStyle='#22aa66';
+      cx.beginPath();cx.moveTo(340,178);cx.lineTo(348,190);cx.lineTo(332,190);cx.closePath();cx.fill();
+    }
+    if(s>7){
+      // Small accent dots
+      cx.fillStyle='#ff6633';
+      cx.beginPath();cx.arc(310,183,2,0,Math.PI*2);cx.fill();
+      cx.fillStyle='#8844cc';
+      cx.beginPath();cx.arc(326,162,2,0,Math.PI*2);cx.fill();
+    }
+    if(s>8){
+      R(308,186,8,3,'#2244dd'); R(344,159,8,4,'#dd2233');
+    }
+    if(s>9){
+      cx.fillStyle='#fff';
+      cx.beginPath();cx.arc(350,183,3,0,Math.PI*2);cx.fill();
+      cx.strokeStyle='#111';cx.lineWidth=0.5;
+      cx.beginPath();cx.arc(350,183,3,0,Math.PI*2);cx.stroke();
+    }
+    if(s>10){
+      // Wavy line accent
+      cx.strokeStyle='#ffcc00';cx.lineWidth=1;
+      cx.beginPath();
+      for(let w=306;w<352;w+=2) cx.lineTo(w,168+Math.sin(w*0.3)*3);
+      cx.stroke();
+    }
+    if(s>11){
+      // Signature flourish
+      txt('AK',306,189,'rgba(0,0,0,0.3)',3);
+    }
+  } else {
+    // Completed abstract geometric mural
+    R(304,157,50,35,'#f0ece0');
+    R(306,159,14,14,'#dd2233'); R(322,159,10,20,'#2244dd');
+    R(334,170,18,12,'#ffcc00'); R(306,175,20,14,'#ffcc00');
+    R(320,157,3,35,'#111'); R(332,157,3,35,'#111');
+    R(304,172,50,3,'#111');
+    cx.strokeStyle='#dd2233';cx.lineWidth=1.5;
+    cx.beginPath();cx.arc(314,166,6,0,Math.PI*2);cx.stroke();
+    cx.strokeStyle='#2244dd';
+    cx.beginPath();cx.arc(340,164,4,0,Math.PI*2);cx.stroke();
+    cx.fillStyle='#22aa66';
+    cx.beginPath();cx.moveTo(340,178);cx.lineTo(348,190);cx.lineTo(332,190);cx.closePath();cx.fill();
+    txt('AK',306,189,'rgba(0,0,0,0.3)',3);
+  }
+  R(305,228,12,4,'#d4c8a8');
+  ['#ff3366','#0000dd','#ffcc22','#8844cc','#22cc88'].forEach((c,i)=>px(307+i*2,229,c));
+  R(350,228,4,6,'#ff3366'); R(356,229,4,5,'#0000dd');
+  R(302,148,56,7,'rgba(0,0,0,0.3)'); txt('MURALS',316,149,'#ff3366',4);
+}
+
+// ─── DRAW: CARPETS / RUGS (RECTANGULAR) ───
+function drawCarpets(){
+  // Rug 1: under draft/CAD/3D printer — dark burgundy, shifted into background
+  R(25,200,255,45,'#2a0e18');
+  R(27,202,251,41,'#3a1a28');
+  // Border
+  R(25,200,255,2,'#4a2a38'); R(25,243,255,2,'#4a2a38');
+  R(25,200,2,45,'#4a2a38'); R(278,200,2,45,'#4a2a38');
+  // Diamond pattern
+  for(let rx=35;rx<275;rx+=18){
+    for(let ry=204;ry<240;ry+=12){
+      cx.strokeStyle='rgba(100,50,70,0.25)';
+      cx.lineWidth=0.5;
+      cx.beginPath();
+      cx.moveTo(rx,ry);cx.lineTo(rx+5,ry+4);cx.lineTo(rx,ry+8);cx.lineTo(rx-5,ry+4);cx.closePath();
+      cx.stroke();
+    }
+  }
+
+  // Rug 2: under lounge/espresso — charcoal/dark gray, sleek modern
+  R(370,196,112,48,'#1a1a1e');
+  R(372,198,108,44,'#2a2a30');
+  // Border — slate gray
+  R(370,196,112,2,'#4a4a55'); R(370,242,112,2,'#4a4a55');
+  R(370,196,2,48,'#4a4a55'); R(480,196,2,48,'#4a4a55');
+  // Geometric MCM pattern — offset rectangles
+  for(let gy=202;gy<240;gy+=10){
+    for(let gx=376;gx<478;gx+=14){
+      R(gx,gy,8,6,'rgba(60,60,70,0.25)');
+      R(gx+2,gy+2,4,2,'rgba(80,80,95,0.2)');
+    }
+  }
+}
+
+// ─── DRAW: COUCH + TV (LOUNGE) ───
+function drawLounge(){
+  // L-SHAPED SECTIONAL (v43 — clean proportions)
+  // Main arm (BACK): x:406-432, y:192-218. L arm (SEAT): x:370-432, y:218-240.
+  // Right wall at x:432 continuous. Armrest on top.
+
+  // ── Outer frame: single L-shaped polygon ──
+  cx.fillStyle='#0e2a14';
+  cx.beginPath();
+  cx.moveTo(406,192);  // top-left of main (back)
+  cx.lineTo(432,192);  // top-right of main
+  cx.lineTo(432,240);  // down right side (continuous!)
+  cx.lineTo(370,240);  // across bottom of L
+  cx.lineTo(370,218);  // up left side of L to inner corner
+  cx.lineTo(406,218);  // right along inner corner to main
+  cx.lineTo(406,192);  // close
+  cx.fill();
+
+  // ── Seat area (lighter green) ──
+  cx.fillStyle='#1e5a2e';
+  cx.beginPath();
+  cx.moveTo(407,193);cx.lineTo(431,193);cx.lineTo(431,239);
+  cx.lineTo(371,239);cx.lineTo(371,219);cx.lineTo(407,219);
+  cx.lineTo(407,193);
+  cx.fill();
+
+  // ── Back cushion shading (right side of main + bottom strip of L) ──
+  R(422,193,9,25,'rgba(0,0,0,0.08)');   // main arm back (right portion)
+  R(372,231,58,8,'rgba(0,0,0,0.08)');    // L arm back (bottom portion)
+
+  // ── Subtle cushion seam lines ──
+  R(418,194,1,23,'#1a5030');   // Main: vertical divider (seat vs back)
+  R(408,204,22,1,'#1a5030');   // Main: horizontal cushion break
+  R(373,228,56,1,'#1a5030');   // L: horizontal seam
+  R(396,220,1,18,'#1a5030');   // L: vertical cushion break
+  R(414,220,1,18,'#1a5030');   // L: vertical cushion break
+
+  // ── Outer walls (3D depth) ──
+  R(430,192,3,48,'#1a5a30');   // right wall — one continuous piece!
+  R(370,238,62,3,'#1a5a30');   // bottom wall
+  R(368,218,4,22,'#1a5a30');   // left end wall
+
+  // ── Top armrest (sits on top of back) ──
+  R(404,186,30,7,'#1a4a2a');
+  R(405,187,28,5,'#1e5a2e');
+  R(405,186,28,2,'#1a5a30');
+
+  // ── Left armrest (end of L) ──
+  R(368,214,6,28,'#1a4a2a');
+  R(369,215,4,26,'#1e5a2e');
+  R(368,214,6,2,'#1a5a30');
+
+  // Sofa legs
+  R(408,218,2,2,'#2a2a3e'); R(430,218,2,2,'#2a2a3e');
+  R(370,240,2,3,'#2a2a3e'); R(428,240,2,3,'#2a2a3e');
+
+  // Throw pillows on main seat (back cushion area)
+  R(409,198,6,6,'#cc8833'); R(410,199,4,4,'#ddaa44');
+  R(409,208,6,5,'#4466aa'); R(410,209,4,3,'#5588cc');
+  // Throw pillows on L seat
+  R(380,222,7,5,'#cc5566'); R(381,223,5,3,'#dd7788');
+  R(396,222,6,5,'#8855aa'); R(397,223,4,3,'#aa77cc');
+  R(416,222,5,5,'#cc8833'); R(417,223,3,3,'#ddaa44');
+
+  // Small coffee table to the left of couch
+  R(358,206,14,2,'#2a2a3e');
+  R(359,204,12,2,'#3a3a55');
+  cx.strokeStyle='#3a3a55';cx.lineWidth=1;
+  cx.beginPath();cx.moveTo(361,208);cx.lineTo(360,214);cx.stroke();
+  cx.beginPath();cx.moveTo(369,208);cx.lineTo(370,214);cx.stroke();
+  R(361,202,4,2,'#3355ff'); R(362,201,2,1,'#4466cc');
+  R(367,202,3,2,'#fff'); R(366,202,1,1,'#fff'); R(368,203,2,1,'#4a2a10');
+
+  // Wall-mounted TV
+  R(376,155,36,24,'#1a1a2e');
+  R(377,156,34,22,'#0a1420');
+  R(376,155,36,1,'#4a4a6a');
+  R(392,179,4,6,'#2a2a3e');
+
+  if(station==='lounge'&&working){
+    // FORTNITE on Xbox! Pixel art game scene
+    R(378,157,32,20,'#1a3050'); // blue sky bg
+    // Ground/grass
+    R(378,172,32,5,'#2a6a28');
+    // Tiny character running with pickaxe
+    const runX=378+((frame*0.5)%28);
+    R(runX,168,3,4,'#e8c848'); // character body (gold skin)
+    R(runX,166,3,2,'#4a3020'); // head
+    R(runX+3,167,2,1,'#888'); // pickaxe
+    R(runX+4,166,1,2,'#888');
+    // Storm circle closing in (purple edge)
+    const stormW=Math.max(2,16-Math.floor(frame*0.01)%14);
+    cx.strokeStyle='rgba(140,40,200,0.4)';cx.lineWidth=1;
+    cx.beginPath();cx.arc(394,166,stormW,0,Math.PI*2);cx.stroke();
+    // Building walls (Fortnite builds)
+    R(388,162,2,10,'#886622'); R(396,160,2,12,'#886622');
+    R(388,162,10,1,'#886622'); R(392,165,6,1,'#886622');
+    // Loot drops
+    if(frame%60<30){
+      R(382,162,2,2,'#ffaa00'); // gold loot
+      R(404,164,2,2,'#aa44ff'); // purple loot
+    }
+    // HUD elements
+    txt('99',379,175,'#fff',2); // player count
+    R(386,174,8,2,'#22aa44'); // health bar
+    R(386,176,6,2,'#44aaff'); // shield bar
+    // Victory Royale flash
+    if(frame%200>180) txt('VR!',390,163,'#ffcc00',3);
+    // Xbox controller glow
+    cx.fillStyle='rgba(0,180,0,0.05)';cx.fillRect(374,184,46,36);
+    // Xbox logo on console below TV
+    R(388,179,12,3,'#111');R(390,179,8,3,'#1a1a2a');
+    cx.fillStyle='#22aa44';cx.beginPath();cx.arc(394,180,1.5,0,Math.PI*2);cx.fill();
+  } else {
+    // Lofi girl animation (idle TV)
+    R(378,157,32,20,'#0c1020');
+    cx.fillStyle='#ddcc88';cx.beginPath();cx.arc(404,162,3,0,Math.PI*2);cx.fill();
+    R(395,157,12,14,'#1a2040'); R(396,158,10,12,'#0e1828');
+    if(frame%30<15) px(398,160,'#fff');
+    if(frame%40>20) px(401,162,'#fff');
+    R(379,170,20,4,'#1a1830');
+    R(385,164,6,6,'#2a1a2a');
+    R(386,161,4,3,'#3a2a30');
+    R(387,160,2,1,'#4a3a40');
+    R(381,167,3,3,'#2a2a3e'); R(381,166,1,1,'#2a2a3e'); R(383,166,1,1,'#2a2a3e');
+    R(391,165,6,5,'#1a2848');
+    if(frame%20<10) R(392,166,4,3,'#223858');
+    txt('lofi',379,174,'#334466',3);
+    const noteY=168+Math.sin(frame*0.06)*3;
+    txt('♪',399+Math.sin(frame*0.04)*2,noteY-8,`rgba(100,150,200,${0.3+Math.sin(frame*0.05)*0.2})`,3);
+    cx.fillStyle='rgba(255,180,100,0.03)';cx.fillRect(374,184,46,36);
+  }
+
+  // Warm glow when at lounge
+  if(station==='lounge'){
+    cx.fillStyle='rgba(255,100,50,0.06)';cx.fillRect(372,184,65,60);
+    cx.fillStyle='rgba(255,60,30,0.04)';cx.fillRect(377,188,55,52);
+    cx.fillStyle='rgba(255,120,60,0.03)';cx.fillRect(380,150,48,38);
+  }
+
+  R(388,148,56,7,'rgba(0,0,0,0.3)'); txt('LOUNGE',400,149,'#22cc66',4);
+}
+
+// ─── DRAW: ESPRESSO STATION ───
+function drawCoffee(){
+  // Slim floating counter (shortened legs)
+  R(435,200,38,2,'#2a2a3e');
+  R(436,198,36,2,'#3a3a55');
+  cx.strokeStyle='#3a3a55';cx.lineWidth=1.5;
+  cx.beginPath();cx.moveTo(439,202);cx.lineTo(437,218);cx.stroke();
+  cx.beginPath();cx.moveTo(469,202);cx.lineTo(471,218);cx.stroke();
+  R(453,202,2,16,'#2a2a3e');
+
+  // Espresso machine
+  R(440,184,18,16,'#2a2a3e');
+  R(441,185,16,5,'#3a3a55');
+  R(442,186,14,3,'#111122');
+  if(station==='coffee'){
+    txt('OK',444,187,'#22cc66',2);
+  }
+  R(441,191,16,2,'#3a3a55');
+  R(443,193,5,6,'#1a1a2e');
+  R(441,193,3,3,'#555'); R(454,193,3,3,'#555');
+  R(449,184,2,4,'#888');
+  R(441,199,16,1,'#333');
+
+  // Cup
+  R(444,196,4,3,'#fff'); R(443,196,1,2,'#fff');
+  if(station==='coffee'){
+    const pour=Math.sin(frame*0.15);
+    R(445,193,2,3+pour,'#4a2a10');
+    // Steam wisps rising from cup
+    for(let si=0;si<4;si++){
+      const sTime=frame*0.04+si*1.5;
+      const sLife=(Math.sin(sTime)*0.5+0.5); // 0-1 cycle
+      const sx=444+si*1.2+Math.sin(sTime*2.5)*2;
+      const sy=192-sLife*14;
+      const sAlpha=0.2*(1-sLife);
+      cx.fillStyle=`rgba(200,190,180,${sAlpha})`;
+      cx.beginPath();cx.arc(sx,sy,1+sLife*1.5,0,Math.PI*2);cx.fill();
+    }
+    // Extra wispy trails
+    cx.strokeStyle='rgba(180,170,160,0.08)';cx.lineWidth=1;
+    cx.beginPath();
+    cx.moveTo(445,192);
+    cx.bezierCurveTo(443+Math.sin(frame*0.03)*3,185,447+Math.sin(frame*0.05)*2,180,444+Math.sin(frame*0.04)*3,174);
+    cx.stroke();
+    cx.beginPath();
+    cx.moveTo(447,192);
+    cx.bezierCurveTo(449+Math.sin(frame*0.04)*2,186,445+Math.sin(frame*0.06)*3,181,448+Math.sin(frame*0.035)*2,175);
+    cx.stroke();
+  }
+
+  // Grinder
+  R(460,188,8,12,'#2a2a3e');
+  R(461,185,6,3,'#3a3a55');
+  R(462,183,4,2,'#3a3a55');
+  R(461,196,6,4,'#1a1a2e');
+
+  // Coffee bags
+  R(438,196,5,4,'#3a1a0a'); R(439,194,3,2,'#4a2a12');
+  R(468,196,4,4,'#1a1a3a'); R(469,194,2,2,'#2a2a4a');
+
+  // Shelf with cups
+  R(436,172,30,2,'#2a2a3e');
+  R(438,168,4,4,'#fff'); R(444,167,4,5,'#ddd'); R(450,168,4,4,'#fff');
+  R(456,168,4,4,'#cc8833');
+  R(460,169,3,3,'#ddaa44');
+
+  R(435,162,38,7,'rgba(0,0,0,0.3)'); txt('ESPRESSO',438,163,'#ff8833',4);
+}
+
+// ─── DRAW: UMBRA THE BLACK LAB ───
+function drawUmbra(){
+  const by=225;
+  const umbraMoving=Math.abs(umbraX-umbraTargetX)>1;
+
+  // Dog bed ALWAYS stays at x=10
+  const bedX=10;
+  cx.fillStyle='#3a1a1a';
+  cx.beginPath();cx.ellipse(bedX+14,by+8,16,8,0,0,Math.PI*2);cx.fill();
+  cx.fillStyle='#4a2222';
+  cx.beginPath();cx.ellipse(bedX+14,by+7,14,6,0,0,Math.PI*2);cx.fill();
+  cx.fillStyle='#3a1818';
+  cx.beginPath();cx.ellipse(bedX+14,by+7,12,5,0,0,Math.PI*2);cx.fill();
+
+  // Umbra's body at umbraX (walks independently of bed)
+  const bx=Math.round(umbraX);
+  const umbraFacing=umbraTargetX>umbraX?1:-1;
+
+  if(umbraMoving){
+    // Walking Umbra — legs moving, upright posture
+    const legBob=Math.sin(frame*0.15)*2;
+    const fR=umbraFacing>0; // facing right?
+    // Body (standing/walking)
+    cx.fillStyle='#0e0e14';
+    cx.beginPath();cx.ellipse(bx+12,by+4,9,5,0,0,Math.PI*2);cx.fill();
+    cx.fillStyle='#1a1a22';
+    cx.beginPath();cx.ellipse(bx+12,by+3,7,3.5,0,0,Math.PI*2);cx.fill();
+    // Legs (animated)
+    R(bx+5,by+8,3,5+legBob,'#0e0e14');
+    R(bx+16,by+8,3,5-legBob,'#0e0e14');
+    R(bx+9,by+8,3,5-legBob,'#0e0e14');
+    R(bx+13,by+8,3,5+legBob,'#0e0e14');
+    // Head — position based on facing direction
+    const headX=fR?bx+18:bx+2;
+    cx.fillStyle='#0e0e14';
+    cx.beginPath();cx.ellipse(headX,by+1,5,4,0,0,Math.PI*2);cx.fill();
+    // Snout — extends in facing direction
+    const snoutX=fR?headX+4:headX-4;
+    cx.fillStyle='#1a1a22';
+    cx.beginPath();cx.ellipse(snoutX,by+2,3,2,0,0,Math.PI*2);cx.fill();
+    px(fR?snoutX+2:snoutX-2,by+2,'#222'); // nose
+    // Ears — behind head
+    const earX=fR?headX-2:headX+2;
+    cx.fillStyle='#0a0a10';
+    cx.beginPath();cx.ellipse(earX,by-2,3,2.5,-0.3,0,Math.PI*2);cx.fill();
+    // Tail — opposite of head
+    const tailBaseX=fR?bx+2:bx+22;
+    const tailEndX=fR?bx-4:bx+28;
+    const tailW=Math.sin(frame*0.12)*3;
+    cx.strokeStyle='#0e0e14';cx.lineWidth=2;
+    cx.beginPath();cx.moveTo(tailBaseX,by+2);cx.quadraticCurveTo(tailEndX,by-2+tailW,tailEndX-2*(fR?-1:1),by-5+tailW);cx.stroke();
+  } else if(umbraAtBed){
+    // Sleeping on bed — curled up
+    const breathe=Math.sin(frame*0.04)*0.5;
+    cx.fillStyle='#0e0e14';
+    cx.beginPath();cx.ellipse(bx+14,by+6+breathe,10,5,0,0,Math.PI*2);cx.fill();
+    cx.fillStyle='#1a1a22';
+    cx.beginPath();cx.ellipse(bx+16,by+5+breathe,7,3.5,0.2,0,Math.PI*2);cx.fill();
+    // Head
+    cx.fillStyle='#0e0e14';
+    cx.beginPath();cx.ellipse(bx+6,by+4,5,4,0,0,Math.PI*2);cx.fill();
+    cx.fillStyle='#1a1a22';
+    cx.beginPath();cx.ellipse(bx+3,by+5,3,2,0,0,Math.PI*2);cx.fill();
+    px(bx+1,by+5,'#222');
+    R(bx+5,by+3,3,1,'#1a1a22');
+    cx.fillStyle='#0a0a10';
+    cx.beginPath();cx.ellipse(bx+8,by+1,3,2.5,-0.3,0,Math.PI*2);cx.fill();
+    R(bx+3,by+7,3,2,'#0e0e14'); R(bx+7,by+7,3,2,'#0e0e14');
+    // Tail
+    cx.strokeStyle='#0e0e14';cx.lineWidth=2;
+    cx.beginPath();cx.arc(bx+24,by+4,4,0.5,2.5);cx.stroke();
+    // ZZZ
+    const zzA=Math.sin(frame*0.03)*0.4+0.5;
+    const zy=by-6+Math.sin(frame*0.025)*3;
+    txt('z',bx-2,zy,`rgba(100,120,180,${zzA*0.4})`,3);
+    txt('z',bx+2,zy-5,`rgba(100,120,180,${zzA*0.3})`,2);
+    txt('z',bx+5,zy-8,`rgba(100,120,180,${zzA*0.2})`,2);
+  } else {
+    // ON the L-extension of couch (LEFT side) — curled up facing RIGHT toward Alex
+    const couchY=by-6;
+    // Body curled up
+    cx.fillStyle='#0e0e14';
+    cx.beginPath();cx.ellipse(bx+8,couchY+2,8,4,0,0,Math.PI*2);cx.fill();
+    cx.fillStyle='#1a1a22';
+    cx.beginPath();cx.ellipse(bx+8,couchY+1,6,3,-0.1,0,Math.PI*2);cx.fill();
+    // Paws
+    R(bx+3,couchY+4,3,2,'#0e0e14');R(bx+12,couchY+4,3,2,'#0e0e14');
+    // Head — facing RIGHT toward Alex on main section
+    cx.fillStyle='#0e0e14';
+    cx.beginPath();cx.ellipse(bx+16,couchY,4,3.5,0,0,Math.PI*2);cx.fill();
+    cx.fillStyle='#1a1a22';
+    cx.beginPath();cx.ellipse(bx+19,couchY+1,2.5,1.5,0,0,Math.PI*2);cx.fill();
+    px(bx+21,couchY+1,'#222');
+    px(bx+14,couchY-1,'#445'); px(bx+17,couchY-1,'#445');
+    cx.fillStyle='#0a0a10';
+    cx.beginPath();cx.ellipse(bx+13,couchY-3,2.5,2,0.3,0,Math.PI*2);cx.fill();
+    // Tail wag (tail on left side)
+    const tailAngle=Math.sin(frame*0.08)*0.6;
+    cx.save();
+    cx.translate(bx,couchY);
+    cx.rotate(-tailAngle);
+    cx.strokeStyle='#0e0e14';cx.lineWidth=2;
+    cx.beginPath();cx.arc(0,0,4,Math.PI-2.2,Math.PI-0.3);cx.stroke();
+    cx.restore();
+    // Breathing
+    const breathe=Math.sin(frame*0.04)*0.4;
+    cx.fillStyle='#0e0e14';
+    cx.beginPath();cx.ellipse(bx+8,couchY+2+breathe,8,4+breathe*0.3,0,0,Math.PI*2);cx.fill();
+  }
+
+  txt('UMBRA',bedX+2,by+18,'#222244',3);
+}
+
+// ─── DRAW: CHARACTER (BIGGER, BROWN HAIR, 2D MOVEMENT) ───
+function drawChar(){
+  const x=Math.round(charX);
+  const y=Math.round(charY);
+  const f=facing;
+  const moving=Math.abs(charX-targetX)>1.5||Math.abs(charY-targetY)>1.5;
+  const bob=moving?Math.sin(frame*0.25)*1.5:0;
+
+  const sc=depthScale(y);
+  const sitting=working&&(station==='lounge'||station==='draft'||station==='cad');
+
+  const headW=Math.round(9*sc), headH=Math.round(11*sc);
+  const bodyW=Math.round(12*sc), bodyH=Math.round(16*sc);
+  const legW=Math.round(3*sc), legH=Math.round(14*sc);
+  const armW=Math.round(3*sc);
+
+  cx.fillStyle='rgba(0,0,0,0.12)';
+  cx.beginPath();cx.ellipse(x+bodyW/2,y+2,bodyW*0.6,2*sc,0,0,Math.PI*2);cx.fill();
+
+  const HAIR='#4a3020';
+  const HAIR_D='#3a2418';
+  const SKIN='#d4a06a';
+  const SHIRT='#2244dd';
+  const SHIRT_L='#3366ff';
+  const SHIRT_D='#1a2a88';
+  const PANTS='#101030';
+  const SHOES='#1a1a2a';
+  const GLASS='#aa8844';
+  const LENS='#aabbdd';
+
+  if(sitting){
+    const sY=y-bodyH-headH-4*sc+bob;
+    const lY=sY+headH+bodyH;
+    const atDesk=(station==='draft'||station==='cad');
+    if(atDesk){
+      // At desk — legs visible, feet on floor
+      R(x+2*sc, lY, legW, legH*0.5, PANTS);
+      R(x+bodyW-5*sc, lY, legW, legH*0.5, PANTS);
+      R(x, lY+legH*0.4, legW+1, legH*0.3, PANTS);
+      R(x+bodyW-4*sc, lY+legH*0.4, legW+1, legH*0.3, PANTS);
+      R(x+2*sc, lY+legH*0.5, legW, legH*0.3, SHOES);
+      R(x+bodyW-5*sc, lY+legH*0.5, legW, legH*0.3, SHOES);
+      R(x+1,lY+legH*0.7,bodyW-2,2,'#2a2a3e');
+    } else {
+      // On couch — legs tucked, only upper thighs barely visible (rest hidden by couch)
+      R(x+2*sc, lY, legW, legH*0.2, PANTS);
+      R(x+bodyW-5*sc, lY, legW, legH*0.2, PANTS);
+    }
+    // Torso
+    R(x+2*sc,sY,bodyW-4*sc,bodyH,SHIRT);
+    R(x+2*sc,sY,bodyW-4*sc,2*sc,SHIRT_L);
+    // Arms — reaching toward desk when at desk stations
+    if(atDesk){
+      // Arms extended forward toward desk surface
+      R(x+bodyW-1,sY+bodyH*0.3,armW,bodyH*0.35,SHIRT_D);
+      R(x+bodyW-1,sY+bodyH*0.65,armW+2,bodyH*0.15,SKIN); // hand on desk
+      R(x-armW,sY+bodyH*0.3,armW,bodyH*0.35,SHIRT_D);
+      R(x-armW,sY+bodyH*0.65,armW+2,bodyH*0.15,SKIN);
+    } else {
+      // Arms relaxed on couch (side view — one arm visible based on facing)
+      if(f>0){
+        R(x+bodyW-1,sY+bodyH*0.2,armW,bodyH*0.6,SKIN);
+        R(x+bodyW-1,sY+bodyH*0.8,armW,bodyH*0.3,SHIRT_D);
+      } else {
+        R(x-armW,sY+bodyH*0.2,armW,bodyH*0.6,SKIN);
+        R(x-armW,sY+bodyH*0.8,armW,bodyH*0.3,SHIRT_D);
+      }
+    }
+    // Head — normal side view with face features (same for desk and couch)
+    R(x+3*sc,sY-headH,headW,headH,SKIN);
+    R(x+3*sc,sY-headH,headW,headH*0.55,HAIR);
+    if(f>0){
+      R(x+bodyW-3*sc,sY-headH*0.7-headH+headH,3*sc,headH*0.35,HAIR_D);
+      px(x+5*sc,sY-headH*0.3,GLASS);
+      R(x+6*sc,sY-headH*0.35,2*sc,2*sc,LENS);
+      px(x+8*sc,sY-headH*0.3,'#000');
+    } else {
+      R(x+3*sc,sY-headH*0.7-headH+headH,3*sc,headH*0.35,HAIR_D);
+      px(x+4*sc,sY-headH*0.3,GLASS);
+      R(x+3*sc,sY-headH*0.35,2*sc,2*sc,LENS);
+      px(x+2*sc,sY-headH*0.3,'#000');
+    }
+    px(x+5*sc+f*sc,sY-headH*0.05,'#000');
+
+    // Draw chair OVER the seated character so it looks like they're IN it
+    if(atDesk){
+      // Office chair back — curved, rises above shoulders
+      cx.fillStyle='#1a1a3a';
+      cx.beginPath();
+      cx.moveTo(x-2*sc,sY+bodyH*0.8);
+      cx.quadraticCurveTo(x-3*sc,sY-headH*0.2,x+2*sc,sY-headH*0.3);
+      cx.lineTo(x+bodyW-2*sc,sY-headH*0.3);
+      cx.quadraticCurveTo(x+bodyW+1*sc,sY-headH*0.2,x+bodyW,sY+bodyH*0.8);
+      cx.fill();
+      // Chair back edge highlight
+      cx.strokeStyle='#2a2a4e';cx.lineWidth=1;
+      cx.beginPath();
+      cx.moveTo(x-2*sc,sY+bodyH*0.8);
+      cx.quadraticCurveTo(x-3*sc,sY-headH*0.2,x+2*sc,sY-headH*0.3);
+      cx.lineTo(x+bodyW-2*sc,sY-headH*0.3);
+      cx.quadraticCurveTo(x+bodyW+1*sc,sY-headH*0.2,x+bodyW,sY+bodyH*0.8);
+      cx.stroke();
+      // Armrests on sides
+      R(x-3*sc,sY+bodyH*0.4,3*sc,Math.round(3*sc),'#222244');
+      R(x+bodyW-1,sY+bodyH*0.4,3*sc,Math.round(3*sc),'#222244');
+    } else {
+      // On couch — no overlay, just sit naturally
+    }
+  } else {
+    // Standing
+    R(x+legW,y,legW,legH,PANTS);
+    R(x+bodyW-2*legW,y,legW,legH,PANTS);
+    R(x+legW,y+legH-2*sc,legW,2*sc,SHOES);
+    R(x+bodyW-2*legW,y+legH-2*sc,legW,2*sc,SHOES);
+    R(x+2*sc,y-bodyH+bob,bodyW-4*sc,bodyH,SHIRT);
+    R(x+2*sc,y-bodyH+bob,bodyW-4*sc,2*sc,SHIRT_L);
+    if(f>0){
+      R(x+bodyW-2*sc,y-bodyH+bodyH*0.2+bob,armW,bodyH*0.5,SKIN);
+      R(x+bodyW-2*sc,y-bodyH+bodyH*0.7+bob,armW,bodyH*0.3,SHIRT_D);
+    } else {
+      R(x-2*sc,y-bodyH+bodyH*0.2+bob,armW,bodyH*0.5,SKIN);
+      R(x-2*sc,y-bodyH+bodyH*0.7+bob,armW,bodyH*0.3,SHIRT_D);
+    }
+    R(x+3*sc,y-bodyH-headH+bob,headW,headH,SKIN);
+    R(x+3*sc,y-bodyH-headH+bob,headW,headH*0.55,HAIR);
+    if(f>0){
+      R(x+bodyW-3*sc,y-bodyH-headH*0.7+bob,3*sc,headH*0.35,HAIR_D);
+    } else {
+      R(x+3*sc,y-bodyH-headH*0.7+bob,3*sc,headH*0.35,HAIR_D);
+    }
+    if(f>0){
+      px(x+5*sc,y-bodyH-headH*0.3+bob,GLASS);
+      R(x+6*sc,y-bodyH-headH*0.35+bob,2*sc,2*sc,LENS);
+      px(x+8*sc,y-bodyH-headH*0.3+bob,'#000');
+    } else {
+      px(x+4*sc,y-bodyH-headH*0.3+bob,GLASS);
+      R(x+3*sc,y-bodyH-headH*0.35+bob,2*sc,2*sc,LENS);
+      px(x+2*sc,y-bodyH-headH*0.3+bob,'#000');
+    }
+    px(x+5*sc+f*sc,y-bodyH-headH*0.05+bob,'#000');
+  }
+  // Espresso cup in hand
+  if(hasEspresso&&!sitting){
+    const cupX=f>0?x+bodyW:x-4;
+    const cupY=y-bodyH*0.3+bob;
+    R(cupX,cupY,4,3,'#fff'); R(cupX-1,cupY,1,2,'#fff'); // cup + handle
+    // Steam wisps
+    const sA=0.15+Math.sin(frame*0.06)*0.08;
+    cx.fillStyle=`rgba(200,190,180,${sA})`;
+    cx.beginPath();cx.arc(cupX+2,cupY-2+Math.sin(frame*0.08),1,0,Math.PI*2);cx.fill();
+    cx.beginPath();cx.arc(cupX+1,cupY-4+Math.sin(frame*0.1)*0.5,0.8,0,Math.PI*2);cx.fill();
+  }
+}
+
+// ─── DRAW: HUD ───
+function drawHUD(){
+  txt('STUDIO',4,10,'#5588ff',4);
+  txt(new Date().toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'}),W-50,10,'#334488',3);
+}
+
+// ─── DRAW: UNIQUE ARCHITECT FLOOR LAMPS ───
+function drawLights(){
+  lights.forEach((l,li)=>{
+    if(l.on) l.hue=(l.hue+0.15)%360;
+
+    // Arc lamp — curved pole, round globe shade (Arco style)
+    // Marble base (rectangular)
+    R(l.x-6,l.y-2,12,4,'#3a3a4a');
+    R(l.x-5,l.y-1,10,2,'#4a4a5a');
+    // Curved arc pole
+    cx.strokeStyle='#555570';cx.lineWidth=2;
+    cx.beginPath();
+    cx.moveTo(l.x,l.y-2);
+    cx.quadraticCurveTo(l.x-2,l.y-30,l.x+14,l.y-48);
+    cx.stroke();
+    // Round globe shade (frosted glass)
+    cx.fillStyle=l.on?`hsla(${l.hue},40%,80%,0.6)`:'#2a2a3e';
+    cx.beginPath();cx.arc(l.x+14,l.y-48,5,0,Math.PI*2);cx.fill();
+    cx.strokeStyle='#4a4a65';cx.lineWidth=0.5;
+    cx.beginPath();cx.arc(l.x+14,l.y-48,5,0,Math.PI*2);cx.stroke();
+    if(l.on){
+      cx.fillStyle=`hsla(${l.hue},60%,70%,0.15)`;
+      cx.beginPath();cx.arc(l.x+14,l.y-48,8,0,Math.PI*2);cx.fill();
+      cx.fillStyle=`hsla(${l.hue},50%,50%,0.04)`;
+      cx.beginPath();cx.ellipse(l.x+14,l.y+2,16,4,0,0,Math.PI*2);cx.fill();
+      cx.fillStyle='rgba(255,255,255,0.15)';
+      cx.beginPath();cx.arc(l.x+12,l.y-50,2,0,Math.PI*2);cx.fill();
+    }
+  });
+}
+
+// ─── SORT & DRAW EVERYTHING ───
+function draw(){
+  cx.clearRect(0,0,W,H);
+  drawSky();
+  drawSkyline();
+  drawTrain();
+  drawRoom();
+  drawWindows();
+  drawWallArt();
+  drawCarpets();
+
+  // Draw furniture first
+  drawDrafting();
+  drawCAD();
+  drawPrinter();
+  drawMural();
+  drawLounge();
+  drawCoffee();
+  drawLights();
+  drawUmbra();
+
+  // Draw character LAST so always in foreground
+  drawChar();
+
+  drawHUD();
+}
+
+// ─── CURVED PATH GENERATION ───
+function generateCurvedPath(sx,sy,ex,ey){
+  const path=[];
+  const steps=Math.max(30,Math.floor(Math.sqrt((ex-sx)*(ex-sx)+(ey-sy)*(ey-sy))/1.5));
+  // Arc DOWNWARD (toward foreground/bottom of screen) so character
+  // walks in front of all furniture, never through it
+  const arcH=Math.abs(ex-sx)*0.12+8;
+  for(let i=0;i<=steps;i++){
+    const t=i/steps;
+    const x=sx+(ex-sx)*t;
+    const y=sy+(ey-sy)*t + Math.sin(t*Math.PI)*arcH;
+    path.push({x:Math.max(FLOOR_LEFT,Math.min(FLOOR_RIGHT,x)), y:Math.max(FLOOR_TOP,Math.min(FLOOR_BOT,y))});
+  }
+  return path;
+}
+
+// ─── UPDATE ───
+function update(){
+  frame++;
+
+  // Umbra movement — slow old dog walk
+  if(Math.abs(umbraX-umbraTargetX)>1){
+    const dir=umbraTargetX>umbraX?1:-1;
+    umbraX+=dir*0.8; // steady walk
+    umbraAtBed=false;
+    umbraIdleTimer=0;
+  } else {
+    umbraX=umbraTargetX;
+    umbraAtBed=(Math.abs(umbraX-10)<5);
+    // Umbra's own idle wandering
+    if(station!=='lounge'){
+      umbraIdleTimer++;
+      if(umbraIdleTimer>=UMBRA_IDLE_DELAY){
+        umbraIdleTimer=0;
+        if(umbraAtBed){
+          // Wander to a random spot in the studio
+          const spots=[80,150,200,300,380,10];
+          umbraTargetX=spots[Math.floor(Math.random()*spots.length)];
+          umbraWandering=true;
+        } else if(umbraWandering){
+          // Return to bed after wandering
+          umbraTargetX=10;
+          umbraWandering=false;
+        } else {
+          umbraTargetX=10;
+        }
+      }
+    }
+  }
+
+  // Follow curved walk path
+  if(walkPath.length>0&&walkIdx<walkPath.length){
+    const target=walkPath[walkIdx];
+    const dx=target.x-charX;
+    const dy=target.y-charY;
+    const dist=Math.sqrt(dx*dx+dy*dy);
+    const spd=2.6;
+    if(dist>spd){
+      charX+=dx/dist*spd;
+      charY+=dy/dist*spd;
+      if(Math.abs(dx)>0.5) facing=dx>0?1:-1;
+      working=false;
+    } else {
+      charX=target.x;charY=target.y;
+      walkIdx++;
+      if(walkIdx>=walkPath.length){
+        charX=walkPath[walkPath.length-1].x;
+        charY=walkPath[walkPath.length-1].y;
+        walkPath=[];
+        if(station&&!working){
+          working=true;workT=0;facing=SD[station].face;
+          // Snap onto couch seat when sitting down
+          if(station==='lounge'){charX=392;charY=242;targetX=392;targetY=242;}
+        }
+      }
+    }
+  } else if(Math.abs(charX-targetX)>1.5||Math.abs(charY-targetY)>1.5){
+    const spd=2.6;
+    const dx=targetX-charX;
+    const dy=targetY-charY;
+    const dist=Math.sqrt(dx*dx+dy*dy);
+    if(dist>spd){
+      charX+=dx/dist*spd;
+      charY+=dy/dist*spd;
+      if(Math.abs(dx)>0.5) facing=dx>0?1:-1;
+      working=false;
+    } else {
+      charX=targetX;charY=targetY;
+      if(station&&!working){
+        working=true;workT=0;facing=SD[station].face;
+        if(station==='lounge'){charX=392;charY=242;targetX=392;targetY=242;}
+      }
+    }
+  }
+  if(working) workT++;
+
+  // Espresso timer — drink finishes after ~20 sec
+  if(hasEspresso){espressoTimer++;if(espressoTimer>1200)hasEspresso=false;}
+
+  // 3D printer — slow continuous build
+  if(!printPickingUp){
+    if(printProgress<100){
+      printProgress+=0.06; // slow build (~28 sec per print at 60fps)
+    }
+    // When Alex is near printer and print is done, start pickup
+    if(station==='print'&&working&&printProgress>=100&&shelfPrints<5){
+      printPickingUp=true;
+      printPickT=0;
+    }
+    // Auto-reset if print done and shelf full
+    if(printProgress>=100&&shelfPrints>=5) printProgress=0;
+  } else {
+    // Animate the pickup arc
+    printPickT++;
+    if(printPickT>=60){
+      // Animation done — place on shelf and restart
+      printPickingUp=false;
+      printPickT=0;
+      if(shelfPrints<5) shelfPrints++;
+      printProgress=0; // fresh print starts
+    }
+  }
+
+  // Idle roaming — wander around when no station is active
+  const isMoving=walkPath.length>0||(Math.abs(charX-targetX)>1.5||Math.abs(charY-targetY)>1.5);
+  if(!station&&!isMoving&&!working){
+    idleTimer++;
+    if(idleTimer>=IDLE_DELAY){
+      idleTimer=0;
+      // Pick a random action
+      const roamChoice=Math.random();
+      if(roamChoice<0.3){
+        // Walk to random floor position
+        const rx=FLOOR_LEFT+30+Math.random()*(FLOOR_RIGHT-FLOOR_LEFT-60);
+        const ry=FLOOR_TOP+10+Math.random()*(FLOOR_BOT-FLOOR_TOP-20);
+        targetX=rx; targetY=ry;
+        walkPath=generateCurvedPath(charX,charY,rx,ry);
+        walkIdx=0;
+        document.getElementById('stat').textContent='WANDERING AROUND THE STUDIO...';
+      } else if(roamChoice<0.55){
+        // Go play with Umbra!
+        const umbraPlayX=umbraX+20;
+        const umbraPlayY=230;
+        targetX=Math.max(FLOOR_LEFT,Math.min(FLOOR_RIGHT,umbraPlayX));
+        targetY=Math.max(FLOOR_TOP,Math.min(FLOOR_BOT,umbraPlayY));
+        walkPath=generateCurvedPath(charX,charY,targetX,targetY);
+        walkIdx=0;
+        document.getElementById('stat').textContent='PLAYING WITH UMBRA...';
+        // Make Umbra come toward character too
+        umbraTargetX=Math.max(10,umbraPlayX-25);
+        umbraWandering=true;
+      } else {
+        // Visit a random station briefly
+        const stations=['draft','cad','print','mural','lounge','coffee'];
+        const rs=stations[Math.floor(Math.random()*stations.length)];
+        go(rs);
+        idleRoaming=true;
+      }
+    }
+  } else if(station&&working&&idleRoaming){
+    // After roaming to a station, leave after a bit
+    if(workT>240){ // ~4 sec at station
+      const wasLounge=(station==='lounge');
+      station=null; working=false; idleRoaming=false;
+      umbraTargetX=10; umbraWandering=false;
+      const rx=FLOOR_LEFT+60+Math.random()*(FLOOR_RIGHT-FLOOR_LEFT-120);
+      const ry=220+Math.random()*30;
+      targetX=rx; targetY=ry;
+      walkPath=generateCurvedPath(charX,charY,rx,ry);
+      walkIdx=0;
+      document.getElementById('stat').textContent='WANDERING AROUND THE STUDIO...';
+      document.querySelectorAll('.ui-bar button').forEach(b=>b.classList.remove('active'));
+    }
+  } else {
+    if(station||isMoving) idleTimer=0;
+  }
+
+  // Train — random color & direction each pass
+  trainWait++;
+  if(trainWait>1800){
+    trainX+=1.2*trainDir;
+    const done=trainDir>0?(trainX>W+250):(trainX<-220);
+    if(done){
+      trainWait=0;
+      trainColor=trainColors[Math.floor(Math.random()*trainColors.length)];
+      trainDir=Math.random()>0.5?1:-1;
+      trainX=trainDir>0?-220:W+250;
+    }
+  }
+}
+
+// ─── GO TO STATION ───
+function go(s){
+  // Pick up espresso when leaving coffee station
+  if(station==='coffee'&&working&&s!=='coffee'){hasEspresso=true;espressoTimer=0;}
+  station=s;
+  idleTimer=0; idleRoaming=false; // reset idle when user clicks
+  targetX=SD[s].x;
+  targetY=SD[s].y;
+  // Update Umbra target
+  if(s==='lounge'){
+    umbraTargetX=445; // sit on right side of couch, opposite Alex
+  } else {
+    umbraTargetX=10;
+  }
+  // Generate curved walking path
+  walkPath=generateCurvedPath(charX,charY,targetX,targetY);
+  walkIdx=0;
+  working=false; workT=0;
+  document.getElementById('stat').textContent=SD[s].msg;
+  document.querySelectorAll('.ui-bar button').forEach(b=>b.classList.remove('active'));
+  document.getElementById('b-'+s).classList.add('active');
+}
+
+// ─── CLICK ANYWHERE ON FLOOR ───
+cv.addEventListener('click',e=>{
+  const br=cv.getBoundingClientRect();
+  const sx=cv.width/br.width, sy=cv.height/br.height;
+  const mx=(e.clientX-br.left)*sx, my=(e.clientY-br.top)*sy;
+
+  // Check station clicks
+  if(mx>25&&mx<65&&my>168&&my<236) { go('draft'); return; }
+  if(mx>110&&mx<160&&my>168&&my<236) { go('cad'); return; }
+  if(mx>205&&mx<250&&my>168&&my<236) { go('print'); return; }
+  if(mx>298&&mx<340&&my>148&&my<236) { go('mural'); return; }
+  if(mx>374&&mx<420&&my>155&&my<236) { go('lounge'); return; }
+  if(mx>432&&mx<470&&my>162&&my<236) { go('coffee'); return; }
+
+  // Check light clicks
+  for(let li=0;li<lights.length;li++){
+    const l=lights[li];
+    if(mx>=l.x-6&&mx<=l.x+6&&my>=l.y-50&&my<=l.y){
+      l.on=!l.on;
+      document.getElementById('stat').textContent=l.on?'LIGHT ON!':'LIGHT OFF!';
+      return;
+    }
+  }
+
+  // Click on floor — walk there
+  if(my>=FLOOR_TOP && my<=FLOOR_BOT){
+    station=null; working=false; idleRoaming=false; idleTimer=0;
+    umbraTargetX=10;
+    targetX=Math.max(FLOOR_LEFT,Math.min(FLOOR_RIGHT,mx));
+    targetY=Math.max(FLOOR_TOP,Math.min(FLOOR_BOT,my));
+    walkPath=generateCurvedPath(charX,charY,targetX,targetY);
+    walkIdx=0;
+    document.getElementById('stat').textContent='WALKING AROUND THE STUDIO...';
+    document.querySelectorAll('.ui-bar button').forEach(b=>b.classList.remove('active'));
+  }
+});
+
+// Keyboard movement
+const keys={};
+document.addEventListener('keydown',e=>{keys[e.key]=true;});
+document.addEventListener('keyup',e=>{keys[e.key]=false;});
+
+function handleKeys(){
+  const kspd=1.8;
+  let moved=false;
+  if(keys['ArrowLeft']||keys['a']){targetX=Math.max(FLOOR_LEFT,charX-kspd);moved=true;facing=-1;}
+  if(keys['ArrowRight']||keys['d']){targetX=Math.min(FLOOR_RIGHT,charX+kspd);moved=true;facing=1;}
+  if(keys['ArrowUp']||keys['w']){targetY=Math.max(FLOOR_TOP,charY-kspd);moved=true;}
+  if(keys['ArrowDown']||keys['s']){targetY=Math.min(FLOOR_BOT,charY+kspd);moved=true;}
+  if(moved){
+    station=null; working=false; idleRoaming=false; idleTimer=0;
+    walkPath=[]; walkIdx=0; // clear any active walk path
+    umbraTargetX=10;
+    document.getElementById('stat').textContent='WALKING AROUND THE STUDIO...';
+    document.querySelectorAll('.ui-bar button').forEach(b=>b.classList.remove('active'));
+  }
+}
+
+// Hover cursor
+cv.addEventListener('mousemove',e=>{
+  const br=cv.getBoundingClientRect();
+  const mx=(e.clientX-br.left)*(cv.width/br.width);
+  const my=(e.clientY-br.top)*(cv.height/br.height);
+  const overStation=(mx>25&&mx<65&&my>168&&my<236)||(mx>110&&mx<160&&my>168&&my<236)||
+    (mx>205&&mx<250&&my>168&&my<236)||(mx>298&&mx<340&&my>148&&my<236)||
+    (mx>365&&mx<415&&my>152&&my<236)||(mx>432&&mx<470&&my>162&&my<236);
+  const overLight=lights.some(l=>mx>=l.x-6&&mx<=l.x+6&&my>=l.y-50&&my<=l.y);
+  const overFloor=my>=FLOOR_TOP&&my<=FLOOR_BOT;
+  cv.style.cursor=overLight?'pointer':overStation?'pointer':overFloor?'crosshair':'default';
+});
+
+// ─── BUTTON EVENT LISTENERS ───
+document.getElementById('b-draft').addEventListener('click',()=>go('draft'));
+document.getElementById('b-cad').addEventListener('click',()=>go('cad'));
+document.getElementById('b-print').addEventListener('click',()=>go('print'));
+document.getElementById('b-mural').addEventListener('click',()=>go('mural'));
+document.getElementById('b-lounge').addEventListener('click',()=>go('lounge'));
+document.getElementById('b-coffee').addEventListener('click',()=>go('coffee'));
+
+// ─── DAY/NIGHT TOGGLE ───
+const dnSwitch=document.getElementById('dn-switch');
+// Start based on current Chicago time
+(function(){
+  const {h}=getChicagoHour();
+  if(h>=22||h<6) dnSwitch.classList.add('night');
+})();
+dnSwitch.addEventListener('click',function(){
+  const isNight=this.classList.toggle('night');
+  if(isNight){
+    timeOverride='night';
+  } else {
+    timeOverride='day';
+  }
+});
+
+// ─── VIBE POPUP OVERLAY ───
+const vibeOverlay=document.getElementById('vibe-overlay');
+document.getElementById('vibe-toggle').addEventListener('click',function(){
+  vibeOverlay.classList.add('active');
+  this.classList.add('open');
+});
+document.getElementById('popup-close').addEventListener('click',function(){
+  vibeOverlay.classList.remove('active');
+  document.getElementById('vibe-toggle').classList.remove('open');
+});
+vibeOverlay.addEventListener('click',function(e){
+  if(e.target===vibeOverlay){
+    vibeOverlay.classList.remove('active');
+    document.getElementById('vibe-toggle').classList.remove('open');
+  }
+});
+
+// ─── GAME LOOP ───
+function loop(){handleKeys();update();draw();requestAnimationFrame(loop);}
+loop();
+</script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+(function(){var c=".sticky-navigation .dropdown-link-6-copy{border-bottom:3px solid #ffffff!important}";var s=document.createElement('style');s.setAttribute('data-kd','navdiv');s.textContent=c;document.head.appendChild(s);})();

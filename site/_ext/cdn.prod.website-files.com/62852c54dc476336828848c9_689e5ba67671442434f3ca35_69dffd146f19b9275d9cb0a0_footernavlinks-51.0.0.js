@@ -1,0 +1,1 @@
+(function(){var f=document.querySelector('.footer-section, footer, .footer');if(!f)return;var links=f.querySelectorAll('a');links.forEach(function(a){var t=a.textContent.trim().toLowerCase();if(t.includes('resume')||t.includes('cv')){a.href='https://drive.google.com/file/d/1QcAVhVe1vYNQ6p-WxSb-RV_ElGriM0w9/view?usp=sharing';a.target='_blank';a.rel='noopener noreferrer'}})})()
