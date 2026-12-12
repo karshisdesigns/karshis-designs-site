@@ -99,6 +99,9 @@ def rewrite(path):
     for a, b in ren_pairs:
         if a in s:
             s = s.replace(a, b)
+    # wget turned template links like src="${B}x" or src="'+u+'" into links on the live domain
+    for q in ("${", "'+", '"+', '\\"+'):
+        s = s.replace('https://' + HOST + '/' + q, q)
     # absolute links to Webflow's file server -> our copy
     s = s.replace('https://' + CDN + '/' + SITE_ID + '/', pre + EXT + '/' + CDN + '/' + SITE_ID + '/')
     if s != o:

@@ -7,6 +7,7 @@ scan = sys.argv[3:] or ['mirror']
 os.makedirs(out, exist_ok=True)
 pat = re.compile(re.escape(site_id) + r'/([0-9a-f]{24}_[^"\'\s)\\?#<>,]+)')
 pat2 = re.compile(r'url\(\s*["\']?https?://[^/]+/' + re.escape(site_id) + r'/([0-9a-f]{24}_[^"\')]+)')
+pat3 = re.compile(r'(?<![0-9a-f/])([0-9a-f]{24}_[A-Za-z0-9._\-]+?\.(?:jpe?g|JPE?G|png|PNG|gif|webp|svg|mp4|js|json|html))(?![A-Za-z0-9])')
 seen, have = set(), set()
 for d in scan:
     for dp, dn, fn in os.walk(d):
@@ -21,7 +22,7 @@ def texts():
 for rnd in range(5):
     new = set()
     for t in texts():
-        found = pat.findall(t) + pat2.findall(t)
+        found = pat.findall(t) + pat2.findall(t) + pat3.findall(t)
         for m in found:
             n = urllib.parse.unquote(m).rstrip('.')
             if n not in have and n not in seen:
