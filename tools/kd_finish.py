@@ -66,6 +66,8 @@ for f in os.listdir(SITE):
     # Turn off the free-plan "Made in Webflow" badge, which webflow.js adds
     # when the page says it is on the free plan.
     s = s.replace(' data-wf-status="1"', '')
+    # webflow.js also shows the badge when this names a webflow.io address.
+    s = s.replace('data-wf-domain="karshisdesigns.webflow.io"', 'data-wf-domain="karshisdesigns.com"')
     if f == 'contact.html':
         s = fix_contact(s)
     open(p, 'w', encoding='utf-8', errors='surrogateescape').write(s)
