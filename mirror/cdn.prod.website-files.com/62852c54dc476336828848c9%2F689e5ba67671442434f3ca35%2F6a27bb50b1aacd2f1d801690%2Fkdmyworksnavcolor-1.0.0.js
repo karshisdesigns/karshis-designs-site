@@ -1,0 +1,1 @@
+(function(){var c=".sticky-navigation .dropdown-toggle,.sticky-navigation .dropdown-toggle *,.sticky-navigation .w-dropdown-toggle,.sticky-navigation .w-dropdown-toggle *{color:#ffffff!important;fill:#ffffff!important}";var s=document.createElement('style');s.setAttribute('data-kd','myworks');s.textContent=c;document.head.appendChild(s);})();

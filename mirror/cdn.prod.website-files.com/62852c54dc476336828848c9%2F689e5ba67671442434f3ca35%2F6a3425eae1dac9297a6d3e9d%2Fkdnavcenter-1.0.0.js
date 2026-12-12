@@ -1,0 +1,1 @@
+(function(){try{var s=document.createElement('style');s.textContent='.sticky-navigation{padding-top:27px !important;padding-bottom:27px !important;}';(document.head||document.documentElement).appendChild(s);}catch(e){}})();
