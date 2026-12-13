@@ -58,8 +58,8 @@ nav a:hover{color:var(--ink)}
 @media(max-width:600px){nav a:not(.k){display:none}}
 
 /* hero */
-.hero{display:grid;gap:28px;padding:32px 0 48px;align-items:center}
-@media(min-width:900px){.hero{grid-template-columns:5fr 7fr;gap:48px;padding:56px 0 72px}}
+.hero{display:grid;gap:28px;padding-block:32px 48px;align-items:center}
+@media(min-width:900px){.hero{grid-template-columns:5fr 7fr;gap:48px;padding-block:56px 72px}}
 .hero h1{font:600 clamp(38px,6vw,64px)/1.02 var(--disp);letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance}
 .hero p{margin:0 0 24px;color:var(--mute);max-width:30em}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:2px;text-decoration:none;font-weight:500;border:1px solid var(--line);background:none}
@@ -88,7 +88,7 @@ nav a:hover{color:var(--ink)}
 .figs span{color:var(--mute);font-size:15px}
 
 /* sections */
-section.s{padding:72px 0}
+section.s{padding-block:72px}
 .cards{display:grid;gap:18px;margin-top:28px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden;display:flex;flex-direction:column;text-align:left;padding:0;width:100%}
 .card .ph{aspect-ratio:16/10;overflow:hidden;background:var(--line)}
@@ -231,7 +231,8 @@ const AR=D.arch,P=Object.fromEntries(AR.map(p=>[p.id,p]));
 const TEASE={'vet-ground-up':'A new veterinary hospital in Austin. Project manager and designer.','private-school':'A new K-12 private school in Austin. Project manager and designer.','office-suites':'A new office and warehouse building in Round Rock. Project manager.','glowbar':'A six-location retail spa rollout. Architectural team lead.','picklr':'Thirteen indoor pickleball clubs, from test fit to permit.','joe-juice':'An airport fit-out at SFO, through airport review.'};
 const NAME={'vet-ground-up':'Veterinary Hospital','office-suites':'Office and Warehouse, Round Rock'};
 const nm=p=>NAME[p.id]||p.title;
-const img=p=>D.shots[p.id]?'_home/img/s/'+D.shots[p.id][0]:'_home/img/a/'+p.id+'.jpg';
+const CARD={'vet-ground-up':'slide-vet.jpg','private-school':'slide-school.jpg'};
+const img=p=>CARD[p.id]?'_home/img/s/'+CARD[p.id]:D.shots[p.id]?'_home/img/s/'+D.shots[p.id][0]:'_home/img/a/'+p.id+'.jpg';
 
 /* loader, once per visit */
 const board=$('#board'),flaps=$('#flaps'),prog=$('#prog');
