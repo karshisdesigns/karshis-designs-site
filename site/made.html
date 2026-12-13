@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co; upgrade-insecure-requests"/><meta name="referrer" content="strict-origin-when-cross-origin"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Made with Claude | Karshis Designs</title>
+<meta name="description" content="Side projects Alexander Karshis designs and builds with Claude: Little ORD, Small Chicago, QR City, Field Set and more.">
+<meta property="og:title" content="Made with Claude | Karshis Designs">
+<meta property="og:description" content="Live maps, apps and games Alexander Karshis designs and builds with Claude.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="_ext/cdn.prod.website-files.com/62852c54dc476336828848c9/628659033e556b4acdb07d64_32x32.png">
+<link rel="apple-touch-icon" href="_ext/cdn.prod.website-files.com/62852c54dc476336828848c9/62865943d21a6cc548f3474a_256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+@font-face{font-family:Clash;src:url(_home/fonts/clash-600.ttf) format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:Clash;src:url(_home/fonts/clash-500.ttf) format("truetype");font-weight:500;font-display:swap}
+:root{--disp:Clash,Inter,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--y:#fbfd54;--navy:#000c6b}
+html{color-scheme:light;--bg:#f6f5f0;--card:#fff;--ink:#0b1033;--mute:#4b5072;--acc:#0115a8;--line:#dddcd3;--chip:#fbfd54;--chipink:#0b1033;--band:#0115a8;--bandink:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+h2{font:600 clamp(30px,4.4vw,48px)/1.05 var(--disp);letter-spacing:-.015em;margin:0}
+
+/* flight path progress */
+.path{position:fixed;left:0;right:0;top:0;height:3px;z-index:30;pointer-events:none}
+.path i{position:absolute;inset:0 auto 0 0;width:0;background:var(--acc)}
+.path svg{position:absolute;top:-8px;left:0;transform:translateX(-50%)}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.mark{font:600 20px/1 var(--disp);text-decoration:none;margin-right:auto;white-space:nowrap}
+nav{display:flex;gap:2px}
+nav a{text-decoration:none;padding:10px 12px;font-size:15px;color:var(--mute)}
+nav a:hover,nav a[aria-current]{color:var(--ink)}
+@media(max-width:600px){nav a:not(.k){display:none}}
+
+/* hero with a small departures board */
+.hero{display:grid;gap:28px;padding-block:40px 48px;align-items:center}
+@media(min-width:900px){.hero{grid-template-columns:5fr 6fr;gap:48px;padding-block:64px 72px}}
+.hero h1{font:600 clamp(40px,6.4vw,72px)/1 var(--disp);letter-spacing:-.02em;margin:0 0 16px}
+.hero p{margin:0;color:var(--mute);max-width:28em}
+.dep{background:#00063f;color:#fff;border-radius:6px;padding:16px 16px 10px;font:500 13px/1 var(--mono);letter-spacing:.08em}
+.dep .hd{display:flex;justify-content:space-between;color:rgba(255,255,255,.6);font-size:11px;letter-spacing:.16em;padding:0 6px 12px;border-bottom:1px solid rgba(255,255,255,.12)}
+.dep a{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 6px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.08)}
+.dep a:last-child{border-bottom:0}
+.dep a:hover{background:rgba(255,255,255,.05)}
+.dep .fl{color:rgba(255,255,255,.55)}
+.dep .nm{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dep .st{background:var(--y);color:#0b1033;padding:6px 8px;border-radius:2px;font-size:11px;white-space:nowrap}
+.dep .st.g{background:rgba(255,255,255,.14);color:#fff}
+
+/* project cards */
+section.s{padding-block:24px 80px}
+.cards{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
+@media(min-width:960px){.card.wide{grid-column:1/-1;display:grid;grid-template-columns:7fr 5fr}.card.wide .ph{aspect-ratio:auto;min-height:420px}.card.wide .bd{align-content:center;padding:32px}}
+.ph{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--line);border:0;padding:0;width:100%;display:block}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover .ph img{transform:scale(1.03)}
+.chip{position:absolute;left:12px;top:12px;background:var(--chip);color:var(--chipink);font:500 11px/1 var(--mono);letter-spacing:.08em;padding:7px 10px;border-radius:2px}
+.live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:7px;vertical-align:1px;animation:blink 1.2s steps(2,start) infinite}
+@keyframes blink{to{opacity:.2}}
+.bd{padding:18px 20px 20px;display:grid;gap:8px}
+.bd h3{font:600 clamp(24px,2.6vw,32px)/1.1 var(--disp);margin:0}
+.bd p{margin:0;color:var(--mute)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:2px;text-decoration:none;font-weight:500;font-size:15px;border:1px solid var(--line);background:none}
+.btn.p{background:var(--acc);color:#fff;border-color:var(--acc)}
+.note{margin-top:28px;color:var(--mute);font-size:15px}
+
+.band{background:var(--band);color:var(--bandink);padding:64px 0}
+.band .wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:center}
+.band h2{margin-right:auto}
+.band .btn{border-color:currentColor;color:#fff}
+footer{padding:22px 0;font-size:13px;color:var(--mute);border-top:1px solid var(--line)}
+.fnav{display:flex;flex-wrap:wrap;gap:4px 16px}.fnav a{text-decoration:none;color:var(--ink);padding:6px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+
+/* phone-only reveal, desktop stays calm */
+@media(max-width:899px){.rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}}
+
+/* sheet */
+.veil{position:fixed;inset:0;z-index:40;background:rgba(5,8,30,.55);opacity:0;pointer-events:none;transition:opacity .3s}
+.veil.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:41;background:var(--bg);color:var(--ink);inset:auto 0 0 0;max-height:92vh;border-radius:12px 12px 0 0;transform:translateY(100%);transition:transform .4s cubic-bezier(.2,.8,.2,1);overflow:auto;overscroll-behavior:contain}
+@media(min-width:900px){.sheet{inset:0 0 0 auto;width:min(720px,94vw);max-height:none;border-radius:0;transform:translateX(100%)}}
+.sheet.on{transform:none}
+.sheet .top{position:sticky;top:0;display:flex;justify-content:flex-end;padding:10px;background:var(--bg);z-index:1}
+.sheet .x{width:44px;height:44px;border:1px solid var(--line);background:none;border-radius:50%;font-size:20px}
+.sheet .in{padding:0 22px 32px;display:grid;gap:14px}
+.sheet h3{font:600 clamp(28px,4vw,38px)/1.08 var(--disp);margin:0}
+.sheet p{margin:0;color:var(--mute)}
+.gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory}
+.gal img{flex:0 0 88%;scroll-snap-align:start;aspect-ratio:16/10;object-fit:cover;border-radius:4px;background:var(--line)}
+.gal img:only-child{flex-basis:100%}
+.kv{display:grid;border-top:1px solid var(--line);margin:0}
+.kv div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.kv dt{color:var(--mute)}.kv dd{margin:0}
+.try{width:100%;height:min(70vh,620px);border:1px solid var(--line);border-radius:4px;background:#fff}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="path" aria-hidden="true"><i id="pathbar"></i><svg id="plane" width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" style="color:var(--acc)" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" transform="rotate(90 12 12)"/></svg></div>
+
+<header><div class="wrap">
+<a class="mark" href="index.html">Karshis Designs</a>
+<nav aria-label="Site"><a href="index.html#work">Projects</a><a href="made.html" class="k" aria-current="page">Made with Claude</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main id="top">
+<section class="wrap hero">
+<div>
+<h1>Made with Claude.</h1>
+<p>Side projects I design and build together with Claude: live maps, apps and games. Tap one to read more or try it.</p>
+</div>
+<div class="dep" aria-label="Project list"><div class="hd"><span>FLIGHT · PROJECT</span><span>STATUS</span></div><div id="dep"></div></div>
+</section>
+
+<section class="s wrap" id="made" aria-label="Projects">
+<div class="cards" id="cards"></div>
+</section>
+
+<section class="band" id="contact"><div class="wrap">
+<h2>Have an idea worth building?</h2>
+<a class="btn" href="mailto:karshisdesigns@gmail.com">karshisdesigns@gmail.com</a>
+<button class="btn" id="copy" type="button">Copy email</button>
+</div></section>
+</main>
+<footer><div class="wrap"><nav class="fnav" aria-label="All pages"><a href="index.html">Home</a><a href="architecturaldesign.html">Architecture</a><a href="interiordesign.html">Interiors</a><a href="productdesign.html">Products</a><a href="3dprints.html">3D prints</a><a href="murals.html">Murals</a><a href="graphicdesign.html">Graphics</a><a href="made.html">Made with Claude</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav><span>Karshis Designs · Chicago, IL · karshisdesigns.com</span></div></footer>
+
+<div class="veil" id="veil"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" hidden><div class="top"><button class="x" id="shx" aria-label="Close">×</button></div><div class="in" id="shin"></div></div>
+
+<script>
+{
+const M=[
+ {id:'little-ord',name:'Little ORD',st:'LIVE',live:1,img:'_home/img/little-ord.jpg',
+  line:"An illustrated live model of O'Hare, with real flights moving on it.",
+  more:"O'Hare as a little illustrated model, seen through a gap in the clouds. Planes come from volunteer flight-tracking networks, and the airfield is drawn from OpenStreetMap and public aerial imagery. Inspired by Tiny SFO. A personal project, not an official airport product.",
+  facts:[['Data','Public flight tracking and OpenStreetMap'],['Runs in','Any browser, phone or desktop']],
+  href:'https://huggingface.co/spaces/Alexkarshis/little-ord',embed:'https://alexkarshis-little-ord.static.hf.space/',go:'Open Little ORD'},
+ {id:'small-chicago',name:'Small Chicago',st:'ON THIS SITE',img:'_home/img/m/small-chicago.jpg',
+  line:'A toy-model Chicago with all eight L lines running on their schedules.',
+  more:"Chicago as a tabletop model, seen from the lake. Trains run on timetable-based schedules, the sun follows Chicago time, and the windows light up at night. Tap a train to follow it around the Loop.",
+  facts:[['Trains','Simulated from schedules, not live'],['Landmarks','Willis Tower, Marina City, Wrigley Field, Navy Pier and more']],
+  href:'smallchicago/',embed:'smallchicago/',go:'Open Small Chicago'},
+ {id:'qr-city',name:'QR City',st:'LIVE',live:1,img:'_home/img/m/qr-city.png',
+  line:'Scan the code and a 3D city pops up, with a Chicago L train on a loop.',
+  more:'A QR code that builds itself into a little city you can spin. The code on this card is real: scan it with your phone to try it. Anyone can save their own or embed it.',
+  facts:[['Try it','Scan the code or open the link']],
+  href:'https://qrcity.netlify.app/',embed:'https://qrcity.netlify.app/',go:'Open QR City'},
+ {id:'field-set',name:'Field Set',st:'IPAD APP',g:1,img:'_home/img/m/field-set.jpg',gal:['_home/img/m/fs-plan.jpg','_home/img/m/fs-sheet-3.jpg','_home/img/m/fs-sheet-4.jpg'],
+  line:'An iPad app for marking up drawing sets on site visits.',
+  more:'Built for my own site walks. Load a drawing set, mark it up on tag layers with a color each, drop numbered pins with notes and photos, then export a PDF by layer. Shown here with a sample set.',
+  facts:[['Tools','Pen, marker, highlighter, tags, photos'],['Search','Grid lines and words'],['Status','App Store version in the works']]},
+ {id:'studio2',name:'Studio 2 Aviation',st:'BOARD GAME',g:1,img:'_home/img/m/studio2.jpg',
+  line:"A never-ending board game for our studio's Thursday game day.",
+  more:'A three-ring loop track made for the big studio table. Everyone scans a code and rolls from their phone, with no app and no sign-in. Prize squares give out coffee, sketchbooks and raffle tickets.',
+  facts:[['Played at','SCB Studio 2, Chicago'],['Players','Roll from any phone']]}
+];
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ext=h=>/^https:/.test(h)?' target="_blank" rel="noopener"':'';
+
+$('#dep').innerHTML=M.map((p,i)=>`<a href="#${p.id}"><span class="fl">KD${201+i}</span><span class="nm">${esc(p.name.toUpperCase())}</span><span class="st${p.g?' g':''}">${esc(p.st)}</span></a>`).join('');
+$('#cards').innerHTML=M.map((p,i)=>`<article class="card rv${i===0?' wide':''}" id="${p.id}">
+<button class="ph" data-open="${p.id}" aria-label="Read more about ${esc(p.name)}"><img src="${esc(p.img)}" alt="${esc(p.name)}" ${i?'loading="lazy"':''}><span class="chip${p.live?' live':''}">${esc(p.st)}</span></button>
+<div class="bd"><h3>${esc(p.name)}</h3><p>${esc(p.line)}</p><div class="acts">${p.href?`<a class="btn p" href="${esc(p.href)}"${ext(p.href)}>${esc(p.go)}</a>`:''}<button class="btn" data-open="${p.id}">Read more</button></div></div></article>`).join('');
+
+/* sheet */
+const sheet=$('#sheet'),veil=$('#veil'),shin=$('#shin');let back=null;
+function openSheet(html,label){back=document.activeElement;shin.innerHTML=html;sheet.hidden=false;sheet.setAttribute('aria-label',label);requestAnimationFrame(()=>{sheet.classList.add('on');veil.classList.add('on')});sheet.scrollTop=0;$('#shx').focus();document.body.style.overflow='hidden'}
+function closeSheet(){if(sheet.hidden)return;sheet.classList.remove('on');veil.classList.remove('on');document.body.style.overflow='';setTimeout(()=>{sheet.hidden=true;shin.innerHTML=''},400);back&&back.focus()}
+$('#shx').onclick=closeSheet;veil.onclick=closeSheet;addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
+const kv=rows=>`<dl class="kv">${rows.map(r=>`<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl>`;
+function open(id){const p=M.find(x=>x.id===id);if(!p)return;
+  const pics=[p.img,...(p.gal||[])];
+  openSheet(`<div class="gal">${pics.map(s=>`<img src="${esc(s)}" alt="${esc(p.name)}" loading="lazy">`).join('')}</div><h3 id="sh-t">${esc(p.name)}</h3><p>${esc(p.more)}</p>${kv(p.facts)}<div class="acts">${p.embed?`<button class="btn p" data-try="${p.id}">Try it here</button>`:''}${p.href?`<a class="btn" href="${esc(p.href)}"${ext(p.href)}>Open in a new tab</a>`:''}</div><div id="tryhere"></div>`,p.name)}
+document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o){e.preventDefault();open(o.dataset.open);return}
+  const t=e.target.closest('[data-try]');if(t){const p=M.find(x=>x.id===t.dataset.try);$('#tryhere').innerHTML=`<iframe class="try" src="${esc(p.embed)}" title="${esc(p.name)}" loading="lazy" allow="fullscreen"></iframe>`;t.remove();$('#tryhere').scrollIntoView({behavior:'smooth',block:'nearest'})}});
+
+/* phone-only reveals, flight path */
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches||matchMedia('(min-width: 900px)').matches;
+if(!calm){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);e.target.classList.add('in')}}),{threshold:.12});document.querySelectorAll('.rv').forEach(el=>io.observe(el))}
+const bar=$('#pathbar'),plane=$('#plane');
+const onScroll=()=>{const h=document.documentElement,k=h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight);bar.style.width=k*100+'%';plane.style.left=k*100+'%'};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+$('#copy').onclick=async e=>{try{await navigator.clipboard.writeText('karshisdesigns@gmail.com');e.target.textContent='Copied'}catch(x){e.target.textContent='karshisdesigns@gmail.com'}};
+}
+</script>
+</body>
+</html>

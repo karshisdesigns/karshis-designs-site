@@ -4,8 +4,12 @@ const fs = require('fs');
 (async () => {
   const base = 'http://localhost:8765/';
   const pages = fs.readdirSync('site').filter(f => f.endsWith('.html')).sort();
+  // Small apps hosted in their own folder (for example smallchicago/) get a picture too.
+  for (const d of fs.readdirSync('site').sort()) {
+    if (!d.startsWith('_') && fs.existsSync('site/' + d + '/index.html')) pages.push(d + '/index.html');
+  }
   fs.mkdirSync('checks', { recursive: true });
-  const b = await chromium.launch();
+  const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const out = [];
   for (const [w, h, tag] of [[1366, 900, 'desktop'], [390, 844, 'phone']]) {
     for (const p of pages) {
@@ -18,10 +22,10 @@ const fs = require('fs');
       pg.on('request', r => { const u = new URL(r.url()); if (u.host !== 'localhost:8765') ext.add(u.host); });
       try { await pg.goto(base + p, { waitUntil: 'networkidle', timeout: 45000 }); } catch (e) { errs.push('load: ' + e.message.slice(0, 80)); }
       await pg.waitForTimeout(2500);
-      const shot = 'checks/' + tag + '-' + p.replace('.html', '') + '.jpg';
+      const shot = 'checks/' + tag + '-' + p.replace('.html', '').replace(/\//g, '-') + '.jpg';
       await pg.screenshot({ path: shot, type: 'jpeg', quality: 70, fullPage: false });
       if (tag === 'desktop') {
-        await pg.screenshot({ path: 'checks/full-' + p.replace('.html', '') + '.jpg', type: 'jpeg', quality: 55, fullPage: true }).catch(() => {});
+        await pg.screenshot({ path: 'checks/full-' + p.replace('.html', '').replace(/\//g, '-') + '.jpg', type: 'jpeg', quality: 55, fullPage: true }).catch(() => {});
       }
       out.push(`${tag} ${p}\n  script errors: ${errs.length}${errs.length ? '\n    ' + errs.join('\n    ') : ''}\n  broken loads: ${bad.length}${bad.length ? '\n    ' + bad.slice(0, 12).join('\n    ') : ''}\n  outside sites: ${[...ext].sort().join(', ')}`);
       await ctx.close();
