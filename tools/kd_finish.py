@@ -55,6 +55,13 @@ def fix_contact(s):
     s = s.replace('</body>', FORM_JS + '</body>')
     return s
 
+# The new home page (Now boarding) lives in home/ so a rebuild from mirror/
+# does not replace it. Copy it over the Webflow home page.
+import shutil
+HOME = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'home')
+if os.path.isdir(HOME):
+    shutil.copytree(HOME, SITE, dirs_exist_ok=True)
+
 for f in os.listdir(SITE):
     if not f.endswith('.html'):
         continue
