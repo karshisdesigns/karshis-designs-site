@@ -174,8 +174,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 .side h3{font:600 24px/1.15 var(--disp);margin:0}
 .side p{margin:0;color:var(--mute);font-size:15px;line-height:1.55}
 .side .more{margin-top:auto;padding-top:6px;font-weight:500;color:var(--acc);text-decoration:none}
-.early{display:grid;gap:14px;margin-top:24px;grid-template-columns:repeat(auto-fill,minmax(min(46%,200px),1fr))}
-.early button{border:0;padding:0;background:none;text-align:left;font-size:14px;line-height:1.35;color:var(--ink)}
+.early{display:grid;gap:14px;margin-top:24px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:700px){.early{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1000px){.early{grid-template-columns:repeat(6,1fr)}}
+.early button{display:flex;flex-direction:column;justify-content:flex-start;align-self:start;border:0;padding:0;background:none;text-align:left;font-size:14px;line-height:1.35;color:var(--ink)}
 .early img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:3px;background:var(--line);margin-bottom:8px;transition:transform .4s}
 .early button:hover img{transform:scale(1.03)}
 .steps{display:flex;gap:6px;flex-wrap:wrap;margin-top:24px}
