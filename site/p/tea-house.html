@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co"/><meta name="referrer" content="strict-origin-when-cross-origin"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tea House, West Lake · Alexander Karshis</title>
+<meta name="description" content="A backyard tea house in West Lake, Austin. Finished 2022.">
+<meta property="og:title" content="Tea House, West Lake · Alexander Karshis">
+<meta property="og:description" content="A backyard tea house in West Lake, Austin. Finished 2022.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="../_home/lib/leaflet.css">
+<style>
+@font-face{font-family:Clash;src:url(../_home/fonts/clash-600.ttf) format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:Clash;src:url(../_home/fonts/clash-500.ttf) format("truetype");font-weight:500;font-display:swap}
+:root{--disp:Clash,Inter,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--bg:#f6f5f0;--card:#fff;--ink:#0b1033;--mute:#4b5072;--acc:#0115a8;--line:#dddcd3;--chip:#fbfd54;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:1000;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;height:64px}
+.mark{font:600 20px/1 var(--disp);text-decoration:none;margin-right:auto;white-space:nowrap}
+.mark small{display:block;font:500 10px/1.4 var(--mono);letter-spacing:.14em;color:var(--mute);margin-top:3px}
+nav{display:flex;gap:2px}
+nav a{text-decoration:none;padding:10px 12px;font-size:15px;color:var(--mute)}
+nav a:hover,nav a.k{color:var(--ink)}
+@media(max-width:600px){nav a:not(.k){display:none}}
+.kick{font:500 11px/1.4 var(--mono);letter-spacing:.14em;color:var(--mute);text-transform:uppercase}
+h1{font:600 clamp(36px,6vw,64px)/1.02 var(--disp);letter-spacing:-.02em;margin:8px 0 12px;text-wrap:balance}
+h2{font:600 clamp(26px,3.6vw,38px)/1.08 var(--disp);letter-spacing:-.01em;margin:0}
+.lede{color:var(--mute);margin:0;max-width:36em}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:2px;text-decoration:none;font-weight:500;border:1px solid var(--line);background:none}
+.btn.p{background:var(--acc);color:#fff;border-color:var(--acc)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chip{background:var(--chip);color:var(--ink);font:500 11px/1 var(--mono);letter-spacing:.08em;padding:7px 10px;border-radius:2px;display:inline-block}
+.chip.d{background:#0b1033;color:#fff}
+footer{border-top:1px solid var(--line);margin-top:72px;padding:28px 0 40px;color:var(--mute);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+footer b{color:var(--ink);font:600 18px/1 var(--disp);margin-right:auto}
+.leaflet-container{background:#dfe5ef;font:inherit}
+.leaflet-container .leaflet-control-attribution{font:11px Inter,system-ui,sans-serif;background:rgba(246,245,240,.85)}
+.pin{fill:var(--acc);stroke:#fff}
+.leaflet-tooltip{font:500 13px/1.3 Inter,system-ui,sans-serif;border-radius:2px;border:1px solid var(--line);box-shadow:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+
+.top{padding-block:24px 20px}
+.back{font:500 12px/1 var(--mono);letter-spacing:.08em;text-decoration:none;color:var(--mute)}
+.hero{border-radius:4px;overflow:hidden;background:var(--line)}
+.hero img{width:100%;max-height:78vh;object-fit:cover}
+.more{display:grid;gap:14px;margin-top:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}
+.more img{width:100%;border-radius:4px;background:var(--line)}
+.body{display:grid;gap:32px;margin-top:36px}
+@media(min-width:900px){.body{grid-template-columns:7fr 5fr;gap:56px}}
+.body p{margin:0 0 18px;font-size:18px}
+.kv{margin:0;border-top:1px solid var(--line)}
+.kv div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.kv dt{color:var(--mute)}.kv dd{margin:0}
+#mini{height:220px;border-radius:4px;margin-top:18px;border:1px solid var(--line)}
+.try{width:100%;height:min(75vh,680px);border:1px solid var(--line);border-radius:4px;background:#fff;margin-top:18px}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:56px}
+.pn a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:14px 16px;background:var(--card)}
+.pn a span{display:block;font:500 11px/1.4 var(--mono);letter-spacing:.1em;color:var(--mute)}
+.pn a b{font:600 19px/1.2 var(--disp)}
+.pn a:last-child{text-align:right}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="mark" href="../index.html">Alexander Karshis<small>KARSHIS DESIGNS · CHICAGO</small></a>
+<nav aria-label="Site"><a href="../projects.html" class="k">Projects</a><a href="../index.html">Home</a><a href="../index.html#contact">Contact</a></nav>
+</div></header>
+<main>
+<div class="wrap top"><a class="back" href="../projects.html#tea-house">← ALL PROJECTS</a>
+<div class="kick" style="margin-top:18px">Residential · 2022</div><h1>Tea House, West Lake</h1><p class="lede">Residential · Outbuilding</p>
+</div>
+<div class="wrap"><div class="hero"><img src="../_home/img/a/tea-house.jpg" alt="Tea House, West Lake"></div>
+
+<div id="tryhere"></div>
+<div class="body"><div><p>A backyard tea house in West Lake, Austin, designed and rendered in Homestyler and documented in Revit. Finished 2022. Hand-marked design studies on the iPad worked out the floating deck, a hidden sliding door, planters and an accessible ramp.</p></div><div><dl class="kv"><div><dt>Role</dt><dd>Designer</dd></div><div><dt>Year</dt><dd>2022</dd></div><div><dt>Status</dt><dd>Finished</dd></div><div><dt>Tools</dt><dd>Revit, Homestyler, SketchBook (iPad)</dd></div><div><dt>Where</dt><dd>West Lake Hills, Austin</dd></div></dl><div id="mini" role="region" aria-label="Map"></div></div></div>
+<nav class="pn" aria-label="More projects"><a href="home-addition.html"><span>← PREVIOUS</span><b>Exterior Home Addition, North Austin</b></a><a href="custom-millwork.html"><span>NEXT →</span><b>Custom Millwork Drawings</b></a></nav>
+</div>
+</main>
+<footer><div class="wrap"><b>Alexander Karshis</b><span>Chicago, IL</span><a href="../index.html">karshisdesigns.com</a><a href="mailto:karshisdesigns@gmail.com">karshisdesigns@gmail.com</a></div></footer>
+<script src="../_home/lib/leaflet.js"></script>
+<script src="../_home/lib/basemap.js"></script>
+<script>
+function kdMap(el,opt){
+  const m=L.map(el,Object.assign({zoomControl:true,scrollWheelZoom:false,dragging:!L.Browser.mobile,tap:false,attributionControl:true,worldCopyJump:true,minZoom:2,maxZoom:11},opt||{}));
+  m.attributionControl.setPrefix(false);m.attributionControl.addAttribution('Natural Earth');
+  L.geoJSON(KD_BASE.land,{style:{stroke:false,fillColor:'#fff',fillOpacity:1},interactive:false}).addTo(m);
+  L.geoJSON(KD_BASE.countries,{style:{color:'#c9c8bf',weight:1,fill:false},interactive:false}).addTo(m);
+  L.geoJSON(KD_BASE.states,{style:{color:'#dddcd3',weight:1,fill:false},interactive:false}).addTo(m);
+  return m;
+}
+</script>
+<script>
+const P=[{"name": "West Lake Hills, Austin", "lat": 30.2969, "lon": -97.802}];const m=kdMap('mini',{zoomControl:false});const b=L.latLngBounds(P.map(p=>[p.lat,p.lon]));m.fitBounds(b,{padding:[30,30],maxZoom:6});P.forEach(p=>L.circleMarker([p.lat,p.lon],{radius:8,color:'#0b1033',weight:2,fillColor:'#fbfd54',fillOpacity:1}).addTo(m).bindTooltip(p.name));
+</script>
+</body></html>

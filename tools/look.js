@@ -8,6 +8,10 @@ const fs = require('fs');
   for (const d of fs.readdirSync('site').sort()) {
     if (!d.startsWith('_') && fs.existsSync('site/' + d + '/index.html')) pages.push(d + '/index.html');
   }
+  // A few of the one-per-project pages under p/ (all are built the same way).
+  for (const f of ['little-ord', 'small-chicago', 'glowbar', 'vet-ground-up', 'hydralamp', 'early-castiglion', 'early-hand-drawings']) {
+    if (fs.existsSync('site/p/' + f + '.html')) pages.push('p/' + f + '.html');
+  }
   fs.mkdirSync('checks', { recursive: true });
   const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const out = [];
@@ -24,6 +28,14 @@ const fs = require('fs');
       await pg.waitForTimeout(2500);
       const shot = 'checks/' + tag + '-' + p.replace('.html', '').replace(/\//g, '-') + '.jpg';
       await pg.screenshot({ path: shot, type: 'jpeg', quality: 70, fullPage: false });
+      if (p === 'projects.html') {
+        // scroll partway down: the map should follow the project in view
+        for (const y of [1400, 3200]) {
+          await pg.evaluate(y => window.scrollTo(0, y), y); await pg.waitForTimeout(1800);
+          await pg.screenshot({ path: 'checks/' + tag + '-projects-at-' + y + '.jpg', type: 'jpeg', quality: 70 });
+        }
+        await pg.evaluate(() => window.scrollTo(0, 0)); await pg.waitForTimeout(1200);
+      }
       if (tag === 'desktop') {
         await pg.screenshot({ path: 'checks/full-' + p.replace('.html', '').replace(/\//g, '-') + '.jpg', type: 'jpeg', quality: 55, fullPage: true }).catch(() => {});
       }

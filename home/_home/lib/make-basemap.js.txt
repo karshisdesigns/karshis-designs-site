@@ -1,0 +1,8 @@
+const tc=require('topojson-client'),fs=require('fs');
+const r=g=>JSON.parse(JSON.stringify(g,(k,v)=>typeof v==='number'?Math.round(v*1000)/1000:v));
+const w50=require('world-atlas/countries-50m.json'),l50=require('world-atlas/land-50m.json'),st=require('us-atlas/states-10m.json');
+const land=tc.feature(l50,l50.objects.land);
+const cb=tc.mesh(w50,w50.objects.countries,(a,b)=>a!==b);
+const sb=tc.mesh(st,st.objects.states,(a,b)=>a!==b);
+const out='window.KD_BASE='+JSON.stringify({land:r(land),countries:r(cb),states:r(sb)})+';';
+fs.writeFileSync('basemap.js',out);console.log(out.length);
