@@ -123,11 +123,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 /* sheet */
 .veil{position:fixed;inset:0;z-index:40;background:rgba(5,8,30,.55);opacity:0;pointer-events:none;transition:opacity .3s}
 .veil.on{opacity:1;pointer-events:auto}
-.sheet{position:fixed;z-index:41;background:var(--bg);color:var(--ink);inset:auto 0 0 0;max-height:90vh;border-radius:12px 12px 0 0;transform:translateY(100%);transition:transform .4s cubic-bezier(.2,.8,.2,1);overflow:auto;overscroll-behavior:contain}
+.sheet{position:fixed;z-index:41;background:var(--bg);color:var(--ink);inset:auto 0 0 0;max-height:88vh;max-height:calc(100dvh - 56px);border-radius:12px 12px 0 0;transform:translateY(100%);transition:transform .4s cubic-bezier(.2,.8,.2,1);overflow:auto;overscroll-behavior:contain}
 @media(min-width:900px){.sheet{inset:0 0 0 auto;width:min(620px,92vw);max-height:none;border-radius:0;transform:translateX(100%)}}
 .sheet.on{transform:none}
-.sheet .top{position:sticky;top:0;display:flex;justify-content:flex-end;padding:10px;background:var(--bg);z-index:1}
-.sheet .x{width:44px;height:44px;border:1px solid var(--line);background:none;border-radius:50%;font-size:20px}
+.sheet .top{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
+.sheet .x{width:48px;height:48px;flex:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:50%;font-size:24px;line-height:1;cursor:pointer;touch-action:manipulation;margin-left:auto}
+.sheet .bk{min-height:48px;padding:0 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:24px;font:500 12px var(--mono);letter-spacing:.12em;cursor:pointer;touch-action:manipulation}
+.sheet .bk[hidden]{display:none}
 .sheet .in{padding:0 22px 32px;display:grid;gap:14px}
 .sheet h3{font:600 clamp(28px,4vw,36px)/1.08 var(--disp);margin:0}
 .sheet p{margin:0;color:var(--mute)}
@@ -294,7 +296,7 @@ footer a{color:var(--ink)}
 <footer><div class="wrap"><nav class="fnav" aria-label="On this page"><a href="#work">Projects</a><a href="#builds">Side builds</a><a href="#drawings">Drawings</a><a href="#early">Early work</a><a href="#process">Process</a><a href="#contact">Contact</a></nav><span>Karshis Designs · Chicago, IL · karshisdesigns.com</span><div class="about"><span>Architectural Design, Industrial Design, 3D Visualization &amp; Fabrication, UX/UI Design, Web Development</span><span id="wx">Based in Chicago, IL</span><a href="https://karshisdesigns.github.io/job-tracker/" target="_blank" rel="noopener">Job Tracker</a><span>© 2026 Karshis Designs. All Rights Reserved.</span></div></div></footer>
 
 <div class="veil" id="veil"></div>
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" hidden><div class="top"><button class="x" id="shx" aria-label="Close">×</button></div><div class="in" id="shin"></div></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" hidden><div class="top"><button class="bk" id="shb" hidden>← BACK</button><button class="x" id="shx" aria-label="Close">×</button></div><div class="in" id="shin"></div></div>
 
 
 <script>
@@ -344,10 +346,18 @@ const lane=(list,cls)=>`<div class="lane ${cls}">${[...list,...list,...list,...l
 $('#reel').innerHTML=lane(DR.slice(0,half),'')+lane(DR.slice(half),'r');
 
 /* sheet */
-const sheet=$('#sheet'),veil=$('#veil'),shin=$('#shin');let back=null;
-function openSheet(html,label){back=document.activeElement;shin.innerHTML=html;sheet.hidden=false;sheet.setAttribute('aria-label',label);requestAnimationFrame(()=>{sheet.classList.add('on');veil.classList.add('on')});sheet.scrollTop=0;$('#shx').focus();document.body.style.overflow='hidden'}
-function closeSheet(){if(sheet.hidden)return;sheet.classList.remove('on');veil.classList.remove('on');document.body.style.overflow='';setTimeout(()=>{sheet.hidden=true;const t=$('#tryhere');if(t)t.innerHTML=''},400);back&&back.focus()}
-$('#shx').onclick=closeSheet;veil.onclick=closeSheet;
+const sheet=$('#sheet'),veil=$('#veil'),shin=$('#shin'),shb=$('#shb');let back=null,stack=[],shut=0;
+/* pop-ups use browser history: the phone's back button steps back, then home */
+function showTop(){const e=stack[stack.length-1];shin.innerHTML=e.html;sheet.setAttribute('aria-label',e.label);sheet.scrollTop=0;shb.hidden=stack.length<2}
+function openSheet(html,label,replace){const e={html,label};
+  if(!stack.length){clearTimeout(shut);back=document.activeElement;stack=[e];sheet.hidden=false;document.body.style.overflow='hidden';requestAnimationFrame(()=>{sheet.classList.add('on');veil.classList.add('on')});try{history.pushState({kd:1},'')}catch(x){}}
+  else if(replace)stack[stack.length-1]=e;
+  else{stack.push(e);try{history.pushState({kd:stack.length},'')}catch(x){}}
+  showTop();$('#shx').focus({preventScroll:true})}
+function hideSheet(){stack=[];sheet.classList.remove('on');veil.classList.remove('on');document.body.style.overflow='';shut=setTimeout(()=>{sheet.hidden=true;const t=$('#tryhere');if(t)t.innerHTML=''},400);back&&back.focus({preventScroll:true})}
+function closeSheet(){if(!stack.length)return;const n=stack.length;hideSheet();try{history.go(-n)}catch(x){}}
+addEventListener('popstate',e=>{const d=(e.state&&e.state.kd)||0;if(!stack.length||d>=stack.length)return;stack.length=d;if(d)showTop();else hideSheet()});
+$('#shx').onclick=closeSheet;veil.onclick=closeSheet;shb.onclick=()=>history.back();
 const BUY={hydralamp:['Buy on Amazon','https://www.amazon.com/s?k=HydraLamp'],grippy:['See it at QMM','https://www.queermixedmedia.com/']};
 const kv=rows=>`<dl class="kv">${rows.filter(r=>r[1]).map(r=>`<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl>`;
 /* side builds */
@@ -392,7 +402,7 @@ document.addEventListener('click',e=>{const dr=e.target.closest('[data-draw]');i
 
 /* all 35 */
 const groups=['All',...new Set(AR.map(p=>p.group))];let g='All';
-function allView(){openSheet(`<h3 id="sh-t">All projects</h3><div class="filters">${groups.map(x=>`<button data-g="${esc(x)}" aria-pressed="${x===g}">${esc(x.startsWith('Early')?'Early work':x)}</button>`).join('')}</div><div class="grid">${AR.filter(p=>g==='All'||p.group===g).map(p=>`<button data-open="${esc(p.id)}"><img src="_home/img/a/${esc(p.id)}.jpg" alt="${esc(nm(p))}" loading="lazy"><span>${esc(nm(p))}</span></button>`).join('')}</div>`,'All architecture')}
+function allView(rep){openSheet(`<h3 id="sh-t">All projects</h3><div class="filters">${groups.map(x=>`<button data-g="${esc(x)}" aria-pressed="${x===g}">${esc(x.startsWith('Early')?'Early work':x)}</button>`).join('')}</div><div class="grid">${AR.filter(p=>g==='All'||p.group===g).map(p=>`<button data-open="${esc(p.id)}"><img src="_home/img/a/${esc(p.id)}.jpg" alt="${esc(nm(p))}" loading="lazy"><span>${esc(nm(p))}</span></button>`).join('')}</div>`,'All architecture',rep)}
 $('#allbtn').onclick=()=>{g='All';allView()};
 /* early work */
 const EW=['early-tom-daley-house','early-castiglion','early-screen-house','early-magic-bridge','early-ubrica','early-raffia-x-bridge'].filter(id=>P[id]);
@@ -421,7 +431,7 @@ steps();
 const show=d=>{$('#wx').textContent='Based in '+wmo(d.current.weather_code)+' Chicago, IL'};
 try{const c=localStorage.getItem('wf_wx'),ct=+localStorage.getItem('wf_wxt');if(c&&Date.now()-ct<9e5)return show(JSON.parse(c))}catch(e){}
 fetch('https://api.open-meteo.com/v1/forecast?latitude=41.8781&longitude=-87.6298&current=weather_code,is_day').then(r=>r.json()).then(d=>{try{localStorage.setItem('wf_wx',JSON.stringify(d));localStorage.setItem('wf_wxt',String(Date.now()))}catch(e){}show(d)}).catch(()=>{})})();
-shin.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){g=b.dataset.g;allView()}});
+shin.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){g=b.dataset.g;allView(true)}});
 
 
 /* scroll: reveal, flap headings, count up, flight path */
