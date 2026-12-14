@@ -311,18 +311,17 @@ const nm=p=>NAME[p.id]||p.title;
 const CARD={'vet-ground-up':'slide-vet.jpg','private-school':'slide-school.jpg'};
 const img=p=>CARD[p.id]?'_home/img/s/'+CARD[p.id]:D.shots[p.id]?'_home/img/s/'+D.shots[p.id][0]:'_home/img/a/'+p.id+'.jpg';
 
-/* loader, once per visit */
+/* loader, every visit, about 2.5 seconds */
 const board=$('#board'),flaps=$('#flaps'),prog=$('#prog');
-let seen=false;try{seen=sessionStorage.getItem('kd-boarded')==='1'}catch(e){}
 function runBoard(){
   board.classList.remove('gone');board.style.display='';
   flaps.innerHTML='KARSHIS|DESIGNS'.split('').map(c=>c==='|'?'<span class="sp"></span>':'<span class="f"></span>').join('');
-  const tiles=[...flaps.querySelectorAll('.f')],word='KARSHISDESIGNS',t0=performance.now(),minT=reduce?300:900;let raf;
-  const done=()=>{cancelAnimationFrame(raf);prog.style.width='100%';try{sessionStorage.setItem('kd-boarded','1')}catch(e){}setTimeout(()=>{board.classList.add('gone');setTimeout(()=>board.style.display='none',520)},120)};
-  const tick=now=>{const e=now-t0;tiles.forEach((f,i)=>{if(reduce||e>=180+i*45){f.textContent=word[i];f.classList.add('on')}else f.textContent=rnd()});prog.style.width=Math.min(100,e/minT*100)+'%';if(e<minT||(document.readyState!=='complete'&&e<2200))raf=requestAnimationFrame(tick);else done()};
+  const tiles=[...flaps.querySelectorAll('.f')],word='KARSHISDESIGNS',t0=performance.now(),minT=2500;let raf;
+  const done=()=>{cancelAnimationFrame(raf);prog.style.width='100%';setTimeout(()=>{board.classList.add('gone');setTimeout(()=>board.style.display='none',520)},120)};
+  const tick=now=>{const e=now-t0;tiles.forEach((f,i)=>{if(reduce||e>=250+i*110){f.textContent=word[i];f.classList.add('on')}else f.textContent=rnd()});prog.style.width=Math.min(100,e/minT*100)+'%';if(e<minT||(document.readyState!=='complete'&&e<4000))raf=requestAnimationFrame(tick);else done()};
   $('#skip').onclick=done;raf=requestAnimationFrame(tick);
 }
-if(seen)board.style.display='none';else runBoard();
+runBoard();
 let last='';addEventListener('keydown',e=>{if(last==='6'&&e.key==='7')runBoard();last=e.key;if(e.key==='Escape')closeSheet()});
 
 /* slider: Little ORD, then the money shots */
