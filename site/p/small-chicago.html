@@ -99,7 +99,7 @@ function kdMap(el,opt){
 }
 </script>
 <script>
-const P=[{"name": "Chicago", "lat": 41.8781, "lon": -87.6298}];const m=kdMap('mini',{zoomControl:false});const b=L.latLngBounds(P.map(p=>[p.lat,p.lon]));m.fitBounds(b,{padding:[30,30],maxZoom:6});P.forEach(p=>L.circleMarker([p.lat,p.lon],{radius:8,color:'#0b1033',weight:2,fillColor:'#fbfd54',fillOpacity:1}).addTo(m).bindTooltip(p.name));
+const P=[{"name": "Chicago", "lat": 41.8781, "lon": -87.6298}];const m=kdMap('mini',{zoomControl:false});const b=L.latLngBounds(P.map(p=>[p.lat,p.lon]));m.fitBounds(b,{padding:[30,30],maxZoom:4});P.forEach(p=>L.circleMarker([p.lat,p.lon],{radius:8,color:'#0b1033',weight:2,fillColor:'#fbfd54',fillOpacity:1}).addTo(m).bindTooltip(p.name));
 document.getElementById('trybtn').onclick=e=>{const t=document.getElementById('tryhere');t.innerHTML='<iframe class="try" title="Small Chicago" loading="lazy" allow="fullscreen"></iframe>';t.firstChild.src=e.currentTarget.dataset.src;e.currentTarget.remove();t.scrollIntoView({behavior:'smooth',block:'nearest'})};
 </script>
 </body></html>

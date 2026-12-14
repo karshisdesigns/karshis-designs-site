@@ -267,7 +267,7 @@ function show(id){if(id===cur)return;cur=id;
   const pts=id&&PINS[id]||[];
   now.textContent=id?(T[id]+(pts.length?'':' · not on the map')).toUpperCase():'ALL PROJECTS';
   const b=pts.length?L.latLngBounds(pts):allB;
-  map.flyToBounds(b,{padding:[40,40],maxZoom:pts.length?8:6,animate:!reduce,duration:.8});
+  map.flyToBounds(b,{padding:[40,40],maxZoom:pts.length?6:6,animate:!reduce,duration:.8});
 }
 const cards=[...document.querySelectorAll('.card')];
 const io=new IntersectionObserver(es=>{const v=es.filter(e=>e.isIntersecting);if(v.length)show(v[0].target.dataset.id)},{rootMargin:'-62%% 0px -30%% 0px'});
@@ -333,7 +333,7 @@ for n, e in enumerate(L):
     pg += fix(body, 1) + FOOT % dict(r='../')
     pg += "<script>\n"
     if e['places']:
-        pg += "const P=%s;const m=kdMap('mini',{zoomControl:false});const b=L.latLngBounds(P.map(p=>[p.lat,p.lon]));m.fitBounds(b,{padding:[30,30],maxZoom:6});P.forEach(p=>L.circleMarker([p.lat,p.lon],{radius:8,color:'#0b1033',weight:2,fillColor:'#fbfd54',fillOpacity:1}).addTo(m).bindTooltip(p.name));\n" % json.dumps([dict(name=x['name'], lat=x['lat'], lon=x['lon']) for x in e['places']])
+        pg += "const P=%s;const m=kdMap('mini',{zoomControl:false});const b=L.latLngBounds(P.map(p=>[p.lat,p.lon]));m.fitBounds(b,{padding:[30,30],maxZoom:4});P.forEach(p=>L.circleMarker([p.lat,p.lon],{radius:8,color:'#0b1033',weight:2,fillColor:'#fbfd54',fillOpacity:1}).addTo(m).bindTooltip(p.name));\n" % json.dumps([dict(name=x['name'], lat=x['lat'], lon=x['lon']) for x in e['places']])
     if e.get('embed'):
         pg += "document.getElementById('trybtn').onclick=e=>{const t=document.getElementById('tryhere');t.innerHTML='<iframe class=\"try\" title=\"%s\" loading=\"lazy\" allow=\"fullscreen\"></iframe>';t.firstChild.src=e.currentTarget.dataset.src;e.currentTarget.remove();t.scrollIntoView({behavior:'smooth',block:'nearest'})};\n" % E(e['title'])
     pg += "</script>\n</body></html>\n"
