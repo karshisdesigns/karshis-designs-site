@@ -339,7 +339,7 @@ const card=(p,tease)=>`<button class="card rv" data-open="${esc(p.id)}"><div cla
 $('#cards').innerHTML=D.feat.map(id=>card(P[id],TEASE[id])).join('');
 /* drawings: two lanes drifting opposite ways, each list doubled so the loop is seamless */
 const DR=D.draw,half=Math.ceil(DR.length/2);
-const lane=(list,cls)=>`<div class="lane ${cls}">${[...list,...list].map((x,k)=>`<button data-draw="${DR.indexOf(x)}" ${k>=list.length?'tabindex="-1" aria-hidden="true"':''} aria-label="${esc(x.c)}"><img src="_home/img/d/${esc(x.f)}" alt="" loading="lazy"></button>`).join('')}</div>`;
+const lane=(list,cls)=>`<div class="lane ${cls}">${[...list,...list,...list,...list].map((x,k)=>`<button data-draw="${DR.indexOf(x)}" ${k>=list.length?'tabindex="-1" aria-hidden="true"':''} aria-label="${esc(x.c)}"><img src="_home/img/d/${esc(x.f)}" alt="" loading="lazy"></button>`).join('')}</div>`;
 $('#reel').innerHTML=lane(DR.slice(0,half),'')+lane(DR.slice(half),'r');
 
 /* sheet */
