@@ -338,8 +338,8 @@ track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault()
 const card=(p,tease)=>`<button class="card rv" data-open="${esc(p.id)}"><div class="ph"><img src="${esc(img(p))}" alt="" loading="lazy"></div><div class="bd"><h3>${esc(nm(p))}</h3><p>${esc(tease)}</p><span class="more">Read more →</span></div></button>`;
 $('#cards').innerHTML=D.feat.map(id=>card(P[id],TEASE[id])).join('');
 /* drawings: two lanes drifting opposite ways, each list doubled so the loop is seamless */
-const DR=D.draw,half=Math.ceil(DR.length/2);
-const lane=(list,cls)=>`<div class="lane ${cls}">${[...list,...list,...list,...list].map((x,k)=>`<button data-draw="${DR.indexOf(x)}" ${k>=list.length?'tabindex="-1" aria-hidden="true"':''} aria-label="${esc(x.c)}"><img src="_home/img/d/${esc(x.f)}" alt="" loading="lazy"></button>`).join('')}</div>`;
+const DW={"d3.jpg":[1400,1094],"d24.jpg":[1400,662],"d1.jpg":[1200,838],"d2.jpg":[1200,946],"d7.jpg":[899,1200],"d11.jpg":[900,1200],"d26.jpg":[1200,1079],"d14.jpg":[900,1200],"d23.jpg":[849,1200],"d25.jpg":[1200,1012],"d17.jpg":[900,1200],"d31.jpg":[901,1200],"d5.jpg":[899,1200]},DR=D.draw,half=Math.ceil(DR.length/2);
+const lane=(list,cls)=>`<div class="lane ${cls}">${[...list,...list,...list,...list].map((x,k)=>`<button data-draw="${DR.indexOf(x)}" ${k>=list.length?'tabindex="-1" aria-hidden="true"':''} aria-label="${esc(x.c)}"><img src="_home/img/d/${esc(x.f)}" alt="" width="${DW[x.f]?DW[x.f][0]:4}" height="${DW[x.f]?DW[x.f][1]:3}" decoding="async"></button>`).join('')}</div>`;
 $('#reel').innerHTML=lane(DR.slice(0,half),'')+lane(DR.slice(half),'r');
 
 /* sheet */
