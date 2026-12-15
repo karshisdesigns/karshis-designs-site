@@ -131,7 +131,7 @@ for e in L:
         for x in e['places']:
             t = x['name'].split(', ')[-1]
             if t not in st: st.append(t)
-        e['where_short'] = '%d places in %s' % (len(e['places']), ' and '.join(st))
+        e['where_short'] = '%d places in %s' % (len(e['places']), st[0] if len(st) == 1 else ', '.join(st[:-1]) + ' and ' + st[-1])
     else:
         e['where_short'] = e['where']
     e['facts'] = [f for f in e['facts'] if f[1]] + ([('Where', e['where'])] if e['where'] else [])
