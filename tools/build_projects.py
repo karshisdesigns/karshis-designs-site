@@ -101,9 +101,9 @@ B = [
       short='An iPad app for marking up drawing sets on site visits.',
       desc='Built for my own site walks. Load a drawing set, mark it up on tag layers with a color each, drop numbered pins with notes and photos, then export a PDF by layer. Shown here with a sample set.',
       facts=[('Tools', 'Pen, marker, highlighter, tags, photos'), ('Search', 'Grid lines and words'), ('Status', 'App Store version in the works')]),
- dict(id='studio2', title='Studio 2 Aviation', group='Side builds', chip='BOARD GAME', img='_home/img/m/studio2.jpg', gal=['_home/img/m/studio2-board.gif', '_home/img/m/studio2.jpg'],
+ dict(id='studio2', title='Studio 2 Aviation', group='Side builds', chip='BOARD GAME', img='_home/img/m/studio2.jpg', gal=['_home/img/m/studio2-board.gif', '_home/img/m/studio2-board-full.jpg', '_home/img/m/studio2-board-detail.jpg', '_home/img/m/studio2-trivia.jpg', '_home/img/m/studio2-howto.jpg', '_home/img/m/studio2.jpg'],
       short="A never-ending board game for our studio's Thursday game day.",
-      desc='A three-ring loop track made for the big studio table. Everyone scans a code and rolls from their phone, with no app and no sign-in. Prize squares give out coffee, sketchbooks and raffle tickets.',
+      desc='A three-ring loop track made for the big studio table. Everyone scans a code and rolls from their phone, with no app and no sign-in. Squares hold sketch prompts, aviation and architecture trivia, and coffee chats with someone from another team.',
       facts=[('Played at', 'SCB Studio 2, Chicago'), ('Players', 'Roll from any phone')]),
 ]
 CARD = {'vet-ground-up': 's/slide-vet.jpg', 'private-school': 's/slide-school.jpg'}
