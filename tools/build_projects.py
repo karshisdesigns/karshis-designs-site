@@ -57,7 +57,7 @@ WHERE = {
  'early-castiglion': ['tamu'], 'early-la-posta': ['tamu'], 'early-nyeri': ['tamu'],  # his ask Dec 14: tag as College Station
  'picklr': ['bur', 'dan', 'wfd', 'aus', 'rr', 'sat', 'den', 'hur', 'lew', 'mck', 'wfw', 'apo', 'nap'],  # his word Dec 14: the Boston-area and Texas clubs; list from a Picklr locations directory
  'qr-city': ['chi'], 'field-set': ['chi'], 'grippy': ['chi'],  # his ask Dec 14: made in Chicago
- 'little-ord': ['ord'], 'small-chicago': ['chi'], 'studio2': ['chi'],
+ 'little-ord': ['ord'], 'apron-wall': ['chi'], 'studio2': ['chi'],
  'bloom': ['tamu'], 'smoke': ['uh'],
 }
 for p in D['arch']:
@@ -81,11 +81,11 @@ B = [
       desc="O'Hare as a little illustrated model, seen through a gap in the clouds. Planes come from volunteer flight-tracking networks, and the airfield is drawn from OpenStreetMap and public aerial imagery. Inspired by Tiny SFO. A personal project, not an official airport product.",
       facts=[('Data', 'Public flight tracking and OpenStreetMap'), ('Runs in', 'Any browser, phone or desktop')],
       href='https://huggingface.co/spaces/Alexkarshis/little-ord', embed='https://alexkarshis-little-ord.static.hf.space/'),
- dict(id='small-chicago', title='Small Chicago', group='Side builds', chip='ON THIS SITE', img='_home/img/m/small-chicago.jpg',
-      short='A toy-model Chicago with all eight L lines running on their schedules.',
-      desc="Chicago as a tabletop model, seen from the lake. Trains run on timetable-based schedules, the sun follows Chicago time, and the windows light up at night. Tap a train to follow it around the Loop.",
-      facts=[('Trains', 'Simulated from schedules, not live'), ('Landmarks', 'Willis Tower, Marina City, Wrigley Field, Navy Pier and more')],
-      href='smallchicago/', embed='smallchicago/', local=True),
+ dict(id='apron-wall', title='Apron Wall', group='Side builds', chip='3D PRINTED', img='_home/img/m/apron-wall.jpg',
+      gal=['_home/img/m/apron-wall.jpg', '_home/img/m/apron-gse.jpg', '_home/img/m/apron-tile.jpg', '_home/img/m/apron-777.jpg', '_home/img/m/apron-bridges.jpg', '_home/img/m/apron-glazing.jpg'],
+      short='A 1:200 airport apron for our studio wall, with magnetic planes, jet bridges and ground vehicles.',
+      desc="A model I designed and 3D printed for the SCB aviation studio: aircraft stands at true 1:200 scale on a 5 ft wall, plus a third gate base built from a coworker's Rhino model. The floor prints in 12 numbered pieces that split along the stand lines, so the joints read as linework. Every plane, jet bridge and ground vehicle snaps onto hidden magnets, so the stands can be set up for different aircraft. Shown here with the vehicle set and print previews.",
+      facts=[('Scale', '1:200'), ('Printed', '22 plates, about 328 printer hours, 3.6 kg of PLA'), ('Parts', 'Magnetic planes, jet bridges and 16 kinds of ground vehicles'), ('Where', 'SCB Studio 2, Chicago')]),
  dict(id='qr-city', title='QR City', group='Side builds', chip='LIVE', img='_home/img/m/qr-city.png',
       short='Scan the code and a 3D city pops up, with a Chicago L train on a loop.',
       desc='A QR code that builds itself into a little city you can spin. The code in the picture is real: scan it with your phone to try it. Anyone can save their own or embed it.',
@@ -96,7 +96,7 @@ B = [
       short='An iPad app for marking up drawing sets on site visits.',
       desc='Built for my own site walks. Load a drawing set, mark it up on tag layers with a color each, drop numbered pins with notes and photos, then export a PDF by layer. Shown here with a sample set.',
       facts=[('Tools', 'Pen, marker, highlighter, tags, photos'), ('Search', 'Grid lines and words'), ('Status', 'App Store version in the works')]),
- dict(id='studio2', title='Studio 2 Aviation', group='Side builds', chip='BOARD GAME', img='_home/img/m/studio2.jpg',
+ dict(id='studio2', title='Studio 2 Aviation', group='Side builds', chip='BOARD GAME', img='_home/img/m/studio2.jpg', gal=['_home/img/m/studio2-board.gif', '_home/img/m/studio2.jpg'],
       short="A never-ending board game for our studio's Thursday game day.",
       desc='A three-ring loop track made for the big studio table. Everyone scans a code and rolls from their phone, with no app and no sign-in. Prize squares give out coffee, sketchbooks and raffle tickets.',
       facts=[('Played at', 'SCB Studio 2, Chicago'), ('Players', 'Roll from any phone')]),
@@ -304,6 +304,7 @@ DEXTRA = """
 .back{font:500 12px/1 var(--mono);letter-spacing:.08em;text-decoration:none;color:var(--mute)}
 .hero{border-radius:4px;overflow:hidden;background:var(--line)}
 .hero img{width:100%;max-height:78vh;object-fit:cover}
+.hero.anim{background:#FFD21F}.hero.anim img{object-fit:contain;max-width:760px;margin:0 auto}
 .more{display:grid;gap:14px;margin-top:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}
 .more img{width:100%;border-radius:4px;background:var(--line)}
 .body{display:grid;gap:32px;margin-top:36px}
@@ -335,7 +336,7 @@ for n, e in enumerate(L):
 <div class="wrap top"><a class="back" href="../projects.html#%(id)s">← ALL PROJECTS</a>
 <div class="kick" style="margin-top:18px">%(kick)s</div><h1>%(t)s</h1>%(tag)s
 %(acts)s</div>
-<div class="wrap"><div class="hero"><img src="%(g0)s" alt="%(t)s"></div>
+<div class="wrap"><div class="hero%(anim)s"><img src="%(g0)s" alt="%(t)s"></div>
 %(more)s
 <div id="tryhere"></div>
 <div class="body"><div><p>%(desc)s</p></div><div><dl class="kv">%(kv)s</dl>%(mini)s</div></div>
@@ -345,7 +346,7 @@ for n, e in enumerate(L):
 """ % dict(id=E(e['id']), kick=E(kick), t=E(e['title']),
            tag='<p class="lede">%s</p>' % E(e['tag']) if e.get('tag') else '',
            acts='<div class="row" style="margin-top:18px">%s</div>' % ''.join(acts) if acts else '',
-           g0=E(gal[0]), more='<div class="more">%s</div>' % ''.join('<img src="%s" alt="%s" loading="lazy">' % (E(x), E(e['title'])) for x in gal[1:]) if len(gal) > 1 else '',
+           g0=E(gal[0]), anim=' anim' if gal[0].endswith('.gif') else '', more='<div class="more">%s</div>' % ''.join('<img src="%s" alt="%s" loading="lazy">' % (E(x), E(e['title'])) for x in gal[1:]) if len(gal) > 1 else '',
            desc=E(e['desc']), kv=''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (E(a), E(b)) for a, b in e['facts']),
            mini='<div id="mini" role="region" aria-label="Map"></div>' if e['places'] else '',
            pid=E(prv['id']), pt=E(prv['title']), nid=E(nxt['id']), nt=E(nxt['title']))
