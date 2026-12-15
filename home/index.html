@@ -322,6 +322,8 @@ function runBoard(){
   $('#skip').onclick=done;raf=requestAnimationFrame(tick);
 }
 if(seen)board.style.display='none';else runBoard();
+/* a tab brought back from memory (phone back button, reopened tab) plays it again too */
+addEventListener('pageshow',e=>{if(e.persisted)runBoard()});
 let last='';addEventListener('keydown',e=>{if(last==='6'&&e.key==='7')runBoard();last=e.key;if(e.key==='Escape')closeSheet()});
 
 /* slider: Little ORD, then the money shots */
