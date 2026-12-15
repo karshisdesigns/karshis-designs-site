@@ -87,8 +87,9 @@ B = [
       desc="A model I designed and 3D printed for the SCB aviation studio: aircraft stands at true 1:200 scale on a 5 ft wall, plus a third gate base built from a coworker's Rhino model. The floor prints in 12 numbered pieces that split along the stand lines, so the joints read as linework. Every plane, jet bridge and ground vehicle snaps onto hidden magnets, so the stands can be set up for different aircraft. Shown here with the vehicle set and print previews.",
       facts=[('Scale', '1:200'), ('Printed', '22 plates, about 328 printer hours, 3.6 kg of PLA'), ('Parts', 'Magnetic planes, jet bridges and 16 kinds of ground vehicles'), ('Built for', 'SCB Studio 2')]),
  dict(id='qr-city', title='QR City', group='Side builds', chip='LIVE', img='_home/img/m/qr-city.png',
-      short='Scan the code and a 3D city pops up, with a Chicago L train on a loop.',
-      desc='A QR code that builds itself into a little city you can spin. The code in the picture is real: scan it with your phone to try it. Anyone can save their own or embed it.',
+      live='x/qr-city.html?embed=1&auto=1&link=https%3A%2F%2Fqrcity.netlify.app%2F',
+      short='A QR code that rises into a 3D city, with a Chicago L train on a loop.',
+      desc='A QR code that builds itself into a little city you can spin. Tap the city to flip it back into a code you can scan. Anyone can save their own or embed it.',
       facts=[('Try it', 'Scan the code or open the link')],
       href='https://qrcity.netlify.app/', embed='https://qrcity.netlify.app/'),
  dict(id='field-set', title='Field Set', group='Side builds', chip='IPAD APP', img='_home/img/m/field-set.jpg',
@@ -305,6 +306,7 @@ DEXTRA = """
 .hero{border-radius:4px;overflow:hidden;background:var(--line)}
 .hero img{width:100%;max-height:78vh;object-fit:cover}
 .hero.anim{background:#FFD21F}.hero.anim img{object-fit:contain;max-width:760px;margin:0 auto}
+.hero.live{position:relative;aspect-ratio:16/10;background:#efeae2}.hero.live img{height:100%;max-height:none}.hero.live iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .7s}.hero.live iframe.on{opacity:1}
 .more{display:grid;gap:14px;margin-top:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}
 .more img{width:100%;border-radius:4px;background:var(--line)}
 .body{display:grid;gap:32px;margin-top:36px}
@@ -336,7 +338,7 @@ for n, e in enumerate(L):
 <div class="wrap top"><a class="back" href="../projects.html#%(id)s">← ALL PROJECTS</a>
 <div class="kick" style="margin-top:18px">%(kick)s</div><h1>%(t)s</h1>%(tag)s
 %(acts)s</div>
-<div class="wrap"><div class="hero%(anim)s"><img src="%(g0)s" alt="%(t)s"></div>
+<div class="wrap"><div class="hero%(anim)s"><img src="%(g0)s" alt="%(t)s">%(live)s</div>
 %(more)s
 <div id="tryhere"></div>
 <div class="body"><div><p>%(desc)s</p></div><div><dl class="kv">%(kv)s</dl>%(mini)s</div></div>
@@ -346,7 +348,7 @@ for n, e in enumerate(L):
 """ % dict(id=E(e['id']), kick=E(kick), t=E(e['title']),
            tag='<p class="lede">%s</p>' % E(e['tag']) if e.get('tag') else '',
            acts='<div class="row" style="margin-top:18px">%s</div>' % ''.join(acts) if acts else '',
-           g0=E(gal[0]), anim=' anim' if gal[0].endswith('.gif') else '', more='<div class="more">%s</div>' % ''.join('<img src="%s" alt="%s" loading="lazy">' % (E(x), E(e['title'])) for x in gal[1:]) if len(gal) > 1 else '',
+           g0=E(gal[0]), anim=' anim' if gal[0].endswith('.gif') else (' live' if e.get('live') else ''), live='<iframe src="../%s" title="%s in 3D" tabindex="-1" aria-hidden="true"></iframe>' % (E(e['live']), E(e['title'])) if e.get('live') else '', more='<div class="more">%s</div>' % ''.join('<img src="%s" alt="%s" loading="lazy">' % (E(x), E(e['title'])) for x in gal[1:]) if len(gal) > 1 else '',
            desc=E(e['desc']), kv=''.join('<div><dt>%s</dt><dd>%s</dd></div>' % (E(a), E(b)) for a, b in e['facts']),
            mini='<div id="mini" role="region" aria-label="Map"></div>' if e['places'] else '',
            pid=E(prv['id']), pt=E(prv['title']), nid=E(nxt['id']), nt=E(nxt['title']))
@@ -355,6 +357,8 @@ for n, e in enumerate(L):
     pg += "<script>\n"
     if e['places']:
         pg += "const P=%s;const m=kdMap('mini',{zoomControl:false});const b=L.latLngBounds(P.map(p=>[p.lat,p.lon]));m.fitBounds(b,{padding:[30,30],maxZoom:4});P.forEach(p=>L.circleMarker([p.lat,p.lon],{radius:8,color:'#0b1033',weight:2,fillColor:'#fbfd54',fillOpacity:1}).addTo(m).bindTooltip(p.name));\n" % json.dumps([dict(name=x['name'], lat=x['lat'], lon=x['lon']) for x in e['places']])
+    if e.get('live'):
+        pg += "{const fr=document.querySelector('.hero.live iframe');if(matchMedia('(prefers-reduced-motion: reduce)').matches)fr.remove();else{let ready=false,vis=false,went=false;const send=m=>{try{fr.contentWindow.postMessage({kd:m},location.origin)}catch(e){}};const upd=()=>{if(!ready)return;if(vis){send(went?'play':'go');went=true}else send('pause')};addEventListener('message',e=>{if(e.source!==fr.contentWindow||e.origin!==location.origin||!e.data||e.data.kd!=='qrcity-ready')return;ready=true;fr.classList.add('on');upd()});new IntersectionObserver(es=>{vis=es[0].isIntersecting;upd()},{threshold:.35}).observe(fr)}}\n"
     if e.get('embed'):
         pg += "document.getElementById('trybtn').onclick=e=>{const t=document.getElementById('tryhere');t.innerHTML='<iframe class=\"try\" title=\"%s\" loading=\"lazy\" allow=\"fullscreen\"></iframe>';t.firstChild.src=e.currentTarget.dataset.src;e.currentTarget.remove();t.scrollIntoView({behavior:'smooth',block:'nearest'})};\n" % E(e['title'])
     pg += "</script>\n</body></html>\n"

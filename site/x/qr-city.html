@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR City, Karshis Designs</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful creative-tech, finished like an architecture studio's model shop
+   IDEA: a site model on a basswood plinth whose city plan is a scannable QR code
+   PICTURE: square stage, flat QR that rises into an isometric block of buildings
+   COLOUR and TYPE: each style owns its palette (chipboard white, Chicago brick, glass, concrete, night); Archivo + Inter
+   LAYOUT: modest title, stage as the hero, link field and style chips beneath */
+:root{color-scheme:light dark;--bg:light-dark(#f3efe8,#121212);--ink:light-dark(#1d1b18,#f1ede6);--mute:light-dark(#6c665d,#a39d93);--line:light-dark(#d9d2c6,#34312d);--card:light-dark(#fffdf9,#1c1b19);--acc:#c4552d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:640px;margin:0 auto;padding:clamp(14px,3vw,32px) max(4vw,12px) 32px}
+h1{font:700 clamp(32px,6vw,46px)/1.05 Archivo,sans-serif;margin:0 0 6px;letter-spacing:-.01em;text-wrap:balance}
+.lede{margin:0 0 18px;color:var(--mute);max-width:60ch}
+.stage{position:relative;width:100%;aspect-ratio:1;border-radius:18px;overflow:hidden;background:#efeae2;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 1px 0 var(--line),0 18px 40px -24px rgba(0,0,0,.45);transition:background .5s}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#qr{position:absolute;left:50%;top:50%;width:74%;transform:translate(-50%,-50%);image-rendering:pixelated;-webkit-touch-callout:default}
+.stage:not(.flat) #qr{opacity:0;pointer-events:none}
+.hint{transition:opacity .3s}
+.hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font-size:13px;font-weight:500;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.82);color:#2a2724;white-space:nowrap;pointer-events:none;backdrop-filter:blur(6px)}
+.row{display:flex;gap:8px;margin-top:14px}
+.tip{display:flex;align-items:center;gap:8px;width:max-content;margin:20px auto 0;padding:0 18px;min-height:44px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;font-weight:500;text-decoration:none;transition:border-color .2s}
+.tip::before{content:'V';display:grid;place-items:center;width:20px;height:20px;border-radius:6px;background:#008cff;color:#fff;font:italic 800 13px/1 Archivo,sans-serif}
+.tip span{color:var(--mute);font-weight:400}
+.tip:hover{border-color:#008cff}.tip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.pin{position:absolute;left:0;top:0;opacity:0;pointer-events:none;font:700 12px/1 Archivo,sans-serif;letter-spacing:.04em;color:#fff;background:#111;padding:6px 9px;border-radius:7px;transition:opacity .4s;will-change:transform}
+.pin::after{content:'';position:absolute;left:50%;top:100%;width:1.5px;height:18px;background:#111;transform:translateX(-50%)}
+input{flex:1;font:16px Inter,sans-serif;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:48px}
+input:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button{font:600 15px Inter,sans-serif;border:0;border-radius:12px;min-height:48px;padding:0 18px;cursor:pointer;background:var(--ink);color:var(--bg)}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.chip{background:var(--card);color:var(--ink);border:1px solid var(--line);display:flex;align-items:center;gap:8px;justify-content:center;padding:0 6px;font-size:14px;font-weight:500;min-height:44px;border-radius:99px;white-space:nowrap}
+@media(max-width:420px){.chip{font-size:13px;gap:6px}.chip i{width:14px!important;height:14px!important}}
+.chip.nt[aria-pressed=true]{background:#141a2e;color:#fff;border-color:#141a2e;box-shadow:none}
+.acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.act{background:transparent;color:var(--ink);border:1px solid var(--line);min-height:44px;border-radius:12px;font-size:14px;font-weight:500;padding:0 6px}
+.act[aria-expanded=true]{border-color:var(--acc)}
+.embedbox{display:none;margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.embedbox.open{display:block}
+.embedbox textarea{width:100%;min-height:86px;font:13px/1.45 ui-monospace,Menlo,monospace;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);resize:vertical}
+.embedbox .r2{display:flex;gap:8px;margin-top:8px}.embedbox .r2 button{flex:1;font-size:14px;min-height:44px}
+.note{min-height:18px;margin:8px 0 0;text-align:center;font-size:13px;color:var(--mute)}
+html.embed body{background:transparent}html.embed .wrap{max-width:none;padding:0}
+html.embed .stage{aspect-ratio:auto;width:100vw;height:100vh;border-radius:0;box-shadow:none}
+html.embed #qr{width:min(74vw,74vh)}
+html.auto .hint{display:none}html.auto .stage{cursor:default;pointer-events:none}
+html.embed .row,html.embed .chips,html.embed .acts,html.embed .embedbox,html.embed .note,html.embed .tip{display:none}
+.chip i{flex:none;width:18px;height:18px;border-radius:50%;display:block;border:1px solid rgba(0,0,0,.15)}
+.chip[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="stage flat" id="stage">
+    <img id="qr" alt="QR code for the link below" draggable="false">
+    <div class="hint" id="hint">Tap the code to build the city</div>
+  </div>
+
+  <form class="row" id="form">
+    <input id="url" type="url" inputmode="url" autocomplete="off" spellcheck="false" value="https://karshisdesigns.com" placeholder="Paste a link" aria-label="Link to encode">
+    <button type="submit">Go</button>
+  </form>
+
+  <div class="chips" id="chips" role="group" aria-label="City"></div>
+
+  <div class="acts">
+    <button type="button" class="act" id="saveQR">Save QR</button>
+    <button type="button" class="act" id="saveImg">Save image</button>
+    <button type="button" class="act" id="embedBtn" aria-expanded="false" aria-controls="embed">Embed</button>
+  </div>
+  <div class="embedbox" id="embed">
+    <textarea id="embedCode" readonly aria-label="Embed code for your website"></textarea>
+    <div class="r2"><button type="button" id="copyEmbed">Copy embed code</button><button type="button" class="act" id="copyLink">Copy link</button></div>
+  </div>
+  <p class="note" id="note" aria-live="polite"></p>
+
+  <a class="tip" href="https://venmo.com/u/alexandproud" target="_blank" rel="noopener">Tip on Venmo <span>@alexandproud</span></a>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+// ---------- cities ----------
+const DAY = {bg:'#ebebe8', dark:['#0f0f0f','#262626','#1a1a1a'], light:'#ffffff', plinth:'#161616', ground:'#f3f3f1', wall:'#ffffff', roof:'#ffffff', tex:'model', hs:1, glassCore:true, setback:true, edges:'#7a7a7a', tree:'#ffffff', lawn:'#d5e2c5', river:'#4f8f8a', lake:'#7eaec4', hemi:[.78,'#ffffff','#a9a9a4'], sun:[.85,'#ffffff']};
+const NIGHT = {bg:'#0b1020', sky:'radial-gradient(120% 90% at 50% 105%,#3a3358 0%,#1a1c34 38%,#080b16 75%)', dark:['#141c33','#22305a','#1b2647'], light:'#eef0f6', plinth:'#05070c', ground:'#15171d', wall:'#181a21', roof:'#1a1c23', tex:'night', glassCore:false, edges:null, tree:'#14201a', lawn:'#121a15', river:'#13222e', lake:'#16263a', hemi:[.32,'#6e7fb6','#0a0b10'], sun:[.3,'#9fb2ff']};
+const CITIES = {
+  chicago: {name:'Chicago',  dot:'#41b6e6', az:.75, transit:'L', el:'#2d3530', look:{hs:1.1},
+    lines:[['Brown','#62361b','N'],['Purple','#522398','N'],['Green','#009b3a','W'],['Pink','#e27ea6','W'],['Orange','#f9461c','S']],
+    water:({N,A})=>[[A-1,A-1,A-1,N+3,'river'],[-4,A-1,N+3,A-1,'river'],[-4,N,N+3,N+3,'lake']]},
+  ny:      {name:'New York', dot:'#ff6319', az:.3, transit:'concrete', el:'#8f8c86', look:{hs:1.3, tint:'#f2ece0'},
+    lines:[['7','#b933ad','W'],['N','#fccc0a','N'],['A','#0039a6','N'],['J','#996633','S'],['4','#00933c','S']],
+    water:({N})=>[[-4,-4,N+3,-1,'lake'],[-4,N,N+3,N+3,'lake']]},
+  austin:  {name:'Austin',   dot:'#bf5700', az:.3, transit:'concrete', el:'#a8a297', look:{hs:.8, tint:'#f4ebde', plinth:'#4a3a2d'},
+    lines:[['Red','#e31837','N'],['Orange','#f7941d','S'],['Blue','#0067b1','W']],
+    water:({N,B})=>[[B+1,-4,B+1,N+3,'river']]},
+  boston:  {name:'Boston',   dot:'#da291c', az:.3, transit:'concrete', el:'#8f8c86', look:{hs:.7, tex:'brick', edges:null},
+    lines:[['Orange','#ed8b00','N'],['Blue','#003da5','N'],['Green','#00843d','W'],['Red','#da291c','S']],
+    water:({N,A})=>[[A-1,-4,A-1,N+3,'river'],[-4,N,N+3,N+3,'lake']]},
+  sf:      {name:'SF',       dot:'#c0362c', az:.3, transit:'concrete', el:'#a3a6aa', look:{hs:.95, plinth:'#2e3d4c'},
+    lines:[['Yellow','#ffe800','S'],['Red','#ed1c24','N'],['Blue','#00aeef','W'],['Green','#4db848','S']],
+    water:({N})=>[[-4,-4,-1,N+3,'lake'],[-4,N,N+3,N+3,'lake']]},
+  seattle: {name:'Seattle',  dot:'#00a3ad', az:.3, transit:'mono', el:'#e6e4df', trees:'pine', look:{hs:.9, plinth:'#263229', tint:'#eef2f3'},
+    lines:[['Monorail','#d6001c','N'],['1 Line','#28813f','S'],['2 Line','#007cad','W']],
+    water:({N})=>[[-4,-4,N+3,-1,'lake']]},
+  la:      {name:'LA',       dot:'#fdb913', az:.3, transit:'concrete', el:'#b3ada3', trees:'palm', look:{hs:.6, coreBoost:1.55, tint:'#f6efe3', plinth:'#6e5640'},
+    lines:[['A Line','#0072bc','N'],['E Line','#fdb913','W'],['B Line','#e3131b','S'],['K Line','#e470ab','S']],
+    water:()=>[]},
+};
+let cityKey = 'chicago', isNight = false;
+function look(){ const s = Object.assign({}, DAY, CITIES[cityKey].look||{}); if(isNight) Object.assign(s, NIGHT); return s; }
+let LINES = CITIES.chicago.lines;
+let routes = null, trainIM = null;
+let pin = null, pinPos = null, tint = '#ffffff';
+const CARS = 6, uRise = {value:0};
+function riseMat(m){
+  m.onBeforeCompile = sh=>{ sh.uniforms.uT = uRise;
+    sh.vertexShader = 'attribute float aDelay;\nuniform float uT;\n' + sh.vertexShader.replace('#include <begin_vertex>',
+      '#include <begin_vertex>\nfloat rk=clamp((uT-.28-aDelay*.55)/.42,0.,1.);rk=rk<.5?4.*rk*rk*rk:1.-pow(-2.*rk+2.,3.)/2.;transformed.y*=max(.001,rk);'); };
+  m.customProgramCacheKey = ()=>'rise'; return m;
+}
+
+const stage = document.getElementById('stage');
+const img = document.getElementById('qr');
+const hint = document.getElementById('hint');
+const urlIn = document.getElementById('url');
+const spinIn = {checked:true};   // slow auto-turn; drag to rotate
+
+// ---------- QR ----------
+let N = 0, M = [], seed = 0, qrCanvas = null, qrPlane = null;
+function encode(text){
+  const q = qrcode(0, 'Q'); q.addData(text); q.make();
+  N = q.getModuleCount(); M = [];
+  for(let r=0;r<N;r++){M.push([]);for(let c=0;c<N;c++)M[r].push(q.isDark(r,c));}
+  seed = 0; for(const ch of text) seed = (seed*31 + ch.charCodeAt(0)) % 9973;
+}
+function rand(a,b){const x=Math.sin(a*127.1+b*311.7+seed*.731)*43758.5453;return x-Math.floor(x);}
+function drawQR(){
+  const st = look(), px = 14, qz = 4, S = (N+qz*2)*px;
+  const cv = document.createElement('canvas'); cv.width = cv.height = S;
+  const g = cv.getContext('2d'); g.fillStyle = st.light; g.fillRect(0,0,S,S);
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++) if(M[r][c]){
+    g.fillStyle = st.dark[Math.floor(rand(r,c)*3)];
+    g.fillRect((c+qz)*px,(r+qz)*px,px,px);
+  }
+  img.src = cv.toDataURL('image/png'); qrCanvas = cv;
+}
+
+// ---------- 3D ----------
+const renderer = new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.setClearColor(0x000000,0);
+stage.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+const cam = new THREE.OrthographicCamera(-1,1,1,-1,.1,400);
+const hemi = new THREE.HemisphereLight(); scene.add(hemi);
+const sun = new THREE.DirectionalLight(); sun.castShadow = true; sun.shadow.mapSize.set(2048,2048); sun.shadow.bias = -.0006;
+sun.shadow.autoUpdate = false;
+scene.add(sun, sun.target);
+let city = null, view = 30, lamps = null, beacon = null, dirty = true;
+
+function tex(kind){
+  if(!kind) return null;
+  const night = kind==='night', w = night?256:128, h = night?512:128;
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+  const g = cv.getContext('2d');
+  if(kind==='brick'){
+    g.fillStyle='#a8492c';g.fillRect(0,0,w,h);
+    for(let y=0;y<h;y+=6){g.fillStyle='rgba(60,25,15,.18)';g.fillRect(0,y,w,1);}
+    for(let col=0;col<2;col++)for(let f=0;f<3;f++){const x=col*64+18,y=f*42+10;g.fillStyle='#e8dccd';g.fillRect(x-2,y+24,32,4);g.fillStyle='#2c211d';g.fillRect(x,y,28,24);g.fillStyle='rgba(255,255,255,.12)';g.fillRect(x,y,28,3);}
+  } else if(kind==='model'){
+    g.fillStyle='#f6f4ef';g.fillRect(0,0,w,h);
+    for(let col=0;col<3;col++)for(let f=0;f<3;f++){const x=col*42+8,y=f*42+9;g.fillStyle='#b4bec8';g.fillRect(x,y,26,26);g.fillStyle='#9aa5b1';g.fillRect(x,y,26,3);g.fillStyle='#e9e6df';g.fillRect(x+12,y,2,26);}
+    g.fillStyle='#e6e2da';for(let f=1;f<=3;f++)g.fillRect(0,f*42-3,w,2);
+  } else if(kind==='mies'){
+    g.fillStyle='#262320';g.fillRect(0,0,w,h);
+    for(let f=0;f<4;f++){g.fillStyle='#111';g.fillRect(0,f*32+28,w,4);}
+    for(let x=0;x<w;x+=21){g.fillStyle='#0c0c0c';g.fillRect(x,0,4,h);g.fillStyle='#3a3836';g.fillRect(x+1,0,1,h);}
+  } else if(kind==='glass'){
+    const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#6fb2c2');gr.addColorStop(1,'#3d7c8d');g.fillStyle=gr;g.fillRect(0,0,w,h);
+    g.fillStyle='rgba(235,248,250,.75)';for(let x=0;x<w;x+=32)g.fillRect(x,0,2,h);for(let y=0;y<h;y+=32)g.fillRect(0,y,w,3);
+    g.fillStyle='rgba(255,255,255,.18)';g.fillRect(36,0,10,h);
+  } else if(kind==='concrete'){
+    g.fillStyle='#a9a7a1';g.fillRect(0,0,w,h);
+    for(let i=0;i<300;i++){g.fillStyle=`rgba(0,0,0,${Math.random()*.06})`;g.fillRect(Math.random()*w,Math.random()*h,2,2);}
+    for(let f=0;f<3;f++){const y=f*42+12;g.fillStyle='#2b2d2f';g.fillRect(0,y,w,16);g.fillStyle='rgba(0,0,0,.25)';g.fillRect(0,y+16,w,4);g.fillStyle='#7d7b76';for(let x=0;x<w;x+=32)g.fillRect(x,y,4,16);}
+  } else if(night){
+    // 2 units wide x 4 units tall: 8 bays x 12 floors, lit floor by floor like real offices and flats
+    g.fillStyle='#181a21';g.fillRect(0,0,w,h);
+    const cw=w/8, fh=h/12, warm=['#ffcf86','#ffc06a','#ffe1a8'], cool=['#e4eeff','#cfe0ff','#f4f7ff'];
+    for(let f=0;f<12;f++){
+      const office=Math.random()<.35, p=office?(Math.random()<.5?.9:.05):.15+Math.random()*.45, pal=office?cool:warm;
+      g.fillStyle='#22252e';g.fillRect(0,f*fh+fh-5,w,5); // slab edge
+      for(let c=0;c<8;c++){
+        const x=c*cw+3, y=f*fh+5, ww=cw-6, wh=fh-12;
+        if(Math.random()<p){
+          g.save();g.shadowColor=pal[0];g.shadowBlur=8;g.globalAlpha=.55+Math.random()*.45;
+          const col=pal[Math.floor(Math.random()*3)], gr=g.createLinearGradient(0,y,0,y+wh);gr.addColorStop(0,col);gr.addColorStop(1,'#a8743a');
+          g.fillStyle=office?col:gr;g.fillRect(x,y,ww,wh);
+          if(!office&&Math.random()<.5){g.globalAlpha=.5;g.fillStyle='#3a2a1c';g.fillRect(x+ww*.55,y,ww*.45,wh);} // half-drawn blind
+          g.restore();
+        } else {
+          g.fillStyle='#0d0f15';g.fillRect(x,y,ww,wh);
+          g.fillStyle='rgba(120,140,190,.10)';g.fillRect(x,y,ww,wh*.35); // sky reflection
+        }
+      }
+      g.fillStyle='#2a2d37';for(let c=0;c<=8;c++)g.fillRect(c*cw-1,f*fh,2,fh); // mullions
+    }
+  }
+  const t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4;
+  return t;
+}
+function glowTex(){
+  const cv=document.createElement('canvas');cv.width=cv.height=64;const g=cv.getContext('2d');
+  const gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,214,150,1)');gr.addColorStop(.25,'rgba(255,180,100,.55)');gr.addColorStop(1,'rgba(255,160,80,0)');
+  g.fillStyle=gr;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(cv);
+}
+
+function boxGeo(W,H,D,off,tw,th){
+  const geo = new THREE.BoxGeometry(W,H,D); geo.translate(0,H/2,0);
+  const uv = geo.attributes.uv;
+  for(let i=0;i<24;i++){const f=Math.floor(i/4);if(f===2||f===3)continue;const span=f<2?D:W;uv.setXY(i,(uv.getX(i)*span+off)/tw,(uv.getY(i)*H+off*1.7)/th);}
+  return geo;
+}
+
+function build(){
+  if(city){scene.remove(city);city.traverse(o=>{if(o.geometry)o.geometry.dispose();});}
+  const st = look(), night = st.tex==='night', CITY = CITIES[cityKey]; LINES = CITY.lines;
+  city = new THREE.Group(); scene.add(city);
+  stage.style.background = st.sky || st.bg;
+  hemi.intensity = st.hemi[0]; hemi.color.set(st.hemi[1]); hemi.groundColor.set(st.hemi[2]);
+  sun.intensity = st.sun[0]; sun.color.set(st.sun[1]);
+
+  const t = tex(st.tex), tw = night?2:1, th = night?4:1;
+  const sideM = night
+    ? new THREE.MeshLambertMaterial({map:t,emissiveMap:t,emissive:0xffffff,emissiveIntensity:1})
+    : st.tex ? new THREE.MeshPhongMaterial({map:t,shininess:st.tex==='glass'?90:8,specular:st.tex==='glass'?0x557788:0x111111})
+    : new THREE.MeshLambertMaterial({color:st.wall});
+  if(st.tex) sideM.color.set(night?'#ffffff':(st.tint||'#ffffff')); else if(tint!=='#ffffff') sideM.color.set(tint);
+  const roofM = new THREE.MeshLambertMaterial({color:st.roof});
+  if(st.edges) for(const m of [sideM,roofM]){m.polygonOffset=true;m.polygonOffsetFactor=1;m.polygonOffsetUnits=1;}
+  const mats = [sideM,sideM,roofM,roofM,sideM,sideM];
+  let coreMats = mats;
+  if(st.glassCore){const gm=new THREE.MeshPhongMaterial({map:tex('glass'),shininess:90,specular:0x557788}), gr=new THREE.MeshLambertMaterial({color:'#dfe6e8'});coreMats=[gm,gm,gr,gr,gm,gm];}
+  const woodM = new THREE.MeshLambertMaterial({color:'#8a6646'}), steelM = new THREE.MeshLambertMaterial({color:'#3b3532'});
+  const treeM = new THREE.MeshLambertMaterial({color:st.tree}), trunkM = new THREE.MeshLambertMaterial({color:st.tex?'#5a4334':'#e8e2d6'});
+  const redM = new THREE.MeshBasicMaterial({color:'#ff3b2f'}); beacon = night ? redM : null;
+
+  const S = N + 8; view = S*.7;
+  const plinth = new THREE.Mesh(new THREE.BoxGeometry(S,1,S),[
+    ...[0,1].map(()=>new THREE.MeshLambertMaterial({color:st.plinth})),
+    new THREE.MeshLambertMaterial({color:st.ground}), new THREE.MeshLambertMaterial({color:st.plinth}),
+    ...[0,1].map(()=>new THREE.MeshLambertMaterial({color:st.plinth}))]);
+  plinth.position.y = -.5; plinth.receiveShadow = true; city.add(plinth);
+  const qt = new THREE.CanvasTexture(qrCanvas); qt.magFilter = THREE.NearestFilter; qt.minFilter = THREE.LinearFilter;
+  qrPlane = new THREE.Mesh(new THREE.PlaneGeometry(S,S), new THREE.MeshBasicMaterial({map:qt,transparent:true,depthWrite:false}));
+  qrPlane.rotation.x = -Math.PI/2; qrPlane.position.y = .1; qrPlane.renderOrder = 10; city.add(qrPlane);
+  // the QR stays as the site: buildings rise out of its dark squares
+  const site = new THREE.Mesh(new THREE.PlaneGeometry(S,S), new THREE.MeshLambertMaterial({map:qt}));
+  site.rotation.x = -Math.PI/2; site.position.y = .002; site.receiveShadow = true; city.add(site);
+
+  const sc = sun.shadow.camera; sc.left=sc.bottom=-S*.8; sc.right=sc.top=S*.8; sc.updateProjectionMatrix();
+  sun.position.set(-S*.6,S*1.2,S*.35);
+
+  // collect every piece, then merge into one mesh per material
+  const buckets = new Map(), edges = {pos:[],it:[]};
+  const delays = [];
+  function addGeo(geo,mat,x,y,z,item){
+    geo.translate(x,y,z);
+    const g = geo.index ? geo.toNonIndexed() : geo, P=g.attributes.position.array, Nn=g.attributes.normal.array, U=g.attributes.uv?g.attributes.uv.array:null;
+    const groups = Array.isArray(mat) ? g.groups : [{start:0,count:P.length/3,materialIndex:0}];
+    for(const gr of groups){
+      const m = Array.isArray(mat)?mat[gr.materialIndex]:mat;
+      let b = buckets.get(m); if(!b){b={pos:[],nor:[],uv:[],it:[]};buckets.set(m,b);}
+      for(let v=gr.start;v<gr.start+gr.count;v++){
+        b.pos.push(P[v*3],P[v*3+1],P[v*3+2]); b.nor.push(Nn[v*3],Nn[v*3+1],Nn[v*3+2]);
+        b.uv.push(U?U[v*2]:0,U?U[v*2+1]:0); b.it.push(item);
+      }
+    }
+    if(st.edges && Array.isArray(mat)){const e=new THREE.EdgesGeometry(geo).attributes.position.array;for(let i=0;i<e.length;i+=3){edges.pos.push(e[i],e[i+1],e[i+2]);edges.it.push(item);}}
+    if(g!==geo) g.dispose(); geo.dispose();
+  }
+  function newItem(cx,cz){const d=Math.hypot(cx,cz)/(N*.72);delays.push(Math.min(d,1)*.45+rand(cx,cz)*.08);return delays.length-1;}
+  const box = (c,r,W,D,H) => boxGeo(W,H,D,rand(c,r)*3,tw,th);
+
+  const finders = [[0,0],[0,N-7],[N-7,0]];
+  const used = M.map(row=>row.map(()=>false));
+  const lawnM = new THREE.MeshLambertMaterial({color:st.lawn});
+  const X = c => c - N/2, Z = r => r - N/2, GAP = .14;
+  for(const [r0,c0] of finders){
+    for(let r=r0;r<r0+7;r++)for(let c=c0;c<c0+7;c++)used[r][c]=true;
+    const hp = 1.3*st.hs, ht = 3.4*st.hs;
+    [[c0,r0,7,1],[c0,r0+6,7,1],[c0,r0+1,1,5],[c0+6,r0+1,1,5]].forEach(([c,r,w,d])=>{const cx=X(c+w/2),cz=Z(r+d/2);addGeo(box(c,r,w-GAP,d-GAP,hp),mats,cx,0,cz,newItem(cx,cz));});
+    const cx=X(c0+3.5), cz=Z(r0+3.5), it=newItem(cx,cz);
+    addGeo(box(c0+2,r0+2,3-GAP,3-GAP,ht),mats,cx,0,cz,it);
+    if(night) addGeo(new THREE.BoxGeometry(.14,.14,.14),redM,cx,ht+.07,cz,it);
+  }
+
+  // ---- the L: the Loop plus branches north, west and south; steel bents only on dark modules ----
+  const elM = new THREE.MeshLambertMaterial({color:night?'#1c2220':CITY.el}), railM = new THREE.MeshLambertMaterial({color:'#8d939a'});
+  const A = 8, B = N-9, TH = 2.0, lo = A+.5-N/2, hi = B+.5-N/2, rad = 1.5, mid = Math.round((A+B)/2), xm = mid+.5-N/2, EDGE = N/2+4;
+  for(let i=A;i<=B;i++){used[A][i]=used[B][i]=used[i][A]=used[i][B]=true;}
+  // where the lines meet the Loop, like the real one: Brown comes down near the NW corner,
+  // Lake Street runs straight off the north side to the west, Wabash runs straight off the SE corner
+  const dxN = Math.ceil(lo + rad + 1.32), cN = mid + dxN;
+  const mk = (r,c)=>{ if(r>=0&&c>=0&&r<N&&c<N) used[r][c]=true; };
+  for(let r=0;r<A;r++) mk(r,cN); for(let c=cN-2;c<=cN+2;c++) mk(A-1,c);
+  for(let c=0;c<A;c++) mk(A,c); for(let r=A;r<=A+2;r++) for(let c=A-2;c<=A;c++) mk(r,c);
+  for(let r=B+1;r<N;r++) mk(r,B); for(let r=B;r<=B+2;r++) for(let c=B-2;c<=B;c++) mk(r,c);
+  for(let i=mid-2;i<=mid+2;i++){mk(i,B-1);mk(i,B+1);}
+  // rounded-square Loop; d insets it (0 = centreline, .22 = inner track)
+  const densify = P => {const d=[];for(let i=0;i<P.length-1;i++){const [x0,z0]=P[i],[x1,z1]=P[i+1],L=Math.hypot(x1-x0,z1-z0),n=Math.max(1,Math.ceil(L/.3));for(let k=0;k<n;k++)d.push([x0+(x1-x0)*k/n,z0+(z1-z0)*k/n]);}d.push(P[P.length-1]);return d;};
+  const arcPts = (cx,cz,a0,a1,r,n=10) => {const P=[];for(let k=0;k<=n;k++){const a=a0+(a1-a0)*k/n;P.push([cx+Math.cos(a)*r,cz+Math.sin(a)*r]);}return P;};
+  const rr = d => {const l=lo+d,h=hi-d,r=rad-d;return densify([].concat(arcPts(h-r,l+r,-Math.PI/2,0,r,8),arcPts(h-r,h-r,0,Math.PI/2,r,8),arcPts(l+r,h-r,Math.PI/2,Math.PI,r,8),arcPts(l+r,l+r,Math.PI,Math.PI*1.5,r,8),[[h-r,l]]));};
+  const centre = rr(0), inner = rr(.22);
+  const near = (P,x,z) => {let j=0,bd=1e9;P.forEach(([px,pz],i)=>{const d=Math.hypot(px-x,pz-z);if(d<bd){bd=d;j=i;}});return j;};
+  const lapBetween = (P,sx,sz,ex,ez) => {const a=near(P,sx,sz), b=near(P,ex,ez);return b>a?P.slice(a,b+1):P.slice(a,-1).concat(P.slice(0,b+1));};
+  const mkRoute = P => {const cum=[0];for(let i=1;i<P.length;i++)cum.push(cum[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));return {pts:P,cum,L:cum[cum.length-1]};};
+
+  const RJ = 1, R2 = 1.8, LN = .22, Li = lo + LN;
+  const inArc  = arcPts(dxN+LN+RJ, Li-RJ, Math.PI, Math.PI/2, RJ);
+  const outArc = arcPts(dxN-LN-RJ, Li-RJ, Math.PI/2, 0, RJ);
+  const wArc = arcPts(lo+LN-R2, lo-LN+R2, 0, -Math.PI/2, R2);          // Lake St: off the west side, curving west
+  const sArc = arcPts(hi+LN-R2, hi-LN+R2, 0, -Math.PI/2, R2);          // Wabash: up from the south, curving onto the Loop
+  routes = {
+    N: mkRoute(densify([[dxN+LN,-EDGE],[dxN+LN,Li-RJ]]).concat(inArc.slice(1), lapBetween(inner,dxN+LN+RJ,Li,dxN-LN-RJ,Li).slice(1), outArc.slice(1), densify([[dxN-LN,Li-RJ],[dxN-LN,-EDGE]]).slice(1))),
+    W: mkRoute(densify([[-EDGE,Li],[lo+rad,Li]]).concat(lapBetween(inner,lo+rad,Li,lo+LN,lo-LN+R2).slice(1), wArc.slice(1), densify([wArc[wArc.length-1],[-EDGE,lo-LN]]).slice(1))),
+    S: mkRoute(densify([[hi+LN,EDGE],[hi+LN,hi-LN+R2]]).concat(sArc.slice(1), lapBetween(inner,hi+LN-R2,hi-LN,hi-LN,hi-rad).slice(1), densify([[hi-LN,hi-rad],[hi-LN,EDGE]]).slice(1))),
+  };
+
+  // structure: dark-green steel deck with plate girders, wood ties and steel rails
+  const tieM = new THREE.MeshLambertMaterial({color:night?'#1a1512':'#4a3a2e'});
+  const seg = (x0,z0,x1,z1,lanes,wd,it,yo=0) => {
+    const L=Math.hypot(x1-x0,z1-z0), ang=Math.atan2(z1-z0,x1-x0), cx=(x0+x1)/2, cz=(z0+z1)/2;
+    if(it===undefined) it=newItem(cx,cz);
+    const part=(w,h,d,oz,y,m)=>{const g=new THREE.BoxGeometry(w,h,d);g.translate(0,0,oz);g.rotateY(-ang);addGeo(g,m,cx,y+yo,cz,it);};
+    part(L+.02,.05,wd,0,TH-.08,elM);
+    for(const o of [-wd/2,wd/2]) part(L+.02,.2,.05,o,TH-.14,elM);
+    if(CITY.transit!=='mono') for(const ln of lanes){ for(const o of [-.08,.08]) part(L+.02,.035,.03,ln+o,TH+.012,railM); }
+    if(CITY.transit==='L'){ const n=Math.max(1,Math.round(L/.3)); for(let k=0;k<n;k++){const f=(k+.5)/n-.5;const g=new THREE.BoxGeometry(.07,.03,wd-.12);g.translate(f*L,0,0);g.rotateY(-ang);addGeo(g,tieM,cx,TH-.04+yo,cz,it);} }
+  };
+  for(let i=0;i<centre.length-1;i++) seg(centre[i][0],centre[i][1],centre[i+1][0],centre[i+1][1],[-LN,LN],.9);
+  const line = (x0,z0,x1,z1,lanes,wd,yo=0) => { const L=Math.hypot(x1-x0,z1-z0), n=Math.max(1,Math.ceil(L));
+    for(let k=0;k<n;k++) seg(x0+(x1-x0)*k/n,z0+(z1-z0)*k/n,x0+(x1-x0)*(k+1)/n,z0+(z1-z0)*(k+1)/n,lanes,wd,undefined,yo); };
+  const curve = P => { for(let i=0;i<P.length-1;i++) seg(P[i][0],P[i][1],P[i+1][0],P[i+1][1],[0],.44,undefined,.012); };
+  line(dxN,-EDGE,dxN,Li-RJ,[-LN,LN],.9); curve(inArc); curve(outArc);               // north
+  line(-EDGE,lo,lo,lo,[-LN,LN],.9); line(lo,Li,lo+rad,Li,[0],.44,.012); curve(wArc);       // Lake St
+  line(hi,hi,hi,EDGE,[-LN,LN],.9); line(hi-LN,hi-rad,hi-LN,hi,[0],.44,.012); curve(sArc);  // Wabash
+
+  // bents: two columns and a cross girder; they stand on the QR's dark modules
+  const bent=(cx,cz,alongX)=>{const it=newItem(cx,cz);
+    for(const o of [-.38,.38]) addGeo(new THREE.BoxGeometry(.11,TH-.24,.11),elM,cx+(alongX?0:o),0,cz+(alongX?o:0),it);
+    addGeo(new THREE.BoxGeometry(alongX?.14:.92,.14,alongX?.92:.14),elM,cx,TH-.34,cz,it);};
+  const darkAt = (r,c,k) => (r<0||c<0||r>=N||c>=N) ? k%2===0 : M[r][c];
+  for(let k=-4;k<A-1;k++) if(darkAt(k,cN,k)) bent(dxN,k+.5-N/2,false);
+  for(let k=-4;k<A-1;k++) if(darkAt(A,k,k)) bent(k+.5-N/2,lo,true);
+  for(let k=B+2;k<N+4;k++) if(darkAt(k,B,k)) bent(hi,k+.5-N/2,false);
+  for(let i=A+2;i<=B-2;i++){
+    if(M[A][i]) bent(X(i+.5),Z(A+.5),true); if(M[B][i]) bent(X(i+.5),Z(B+.5),true);
+    if(M[i][A]) bent(X(A+.5),Z(i+.5),false); if(M[i][B]) bent(X(B+.5),Z(i+.5),false);
+  }
+  { // station on the east side of the Loop, side platforms outside the girders
+    const sx=X(B+.5), sz=Z(mid+.5), it=newItem(sx,sz), canM=new THREE.MeshLambertMaterial({color:night?'#2a3330':'#e4e0d8'});
+    for(const o of [-.62,.62]){addGeo(new THREE.BoxGeometry(.3,.08,3.6),elM,sx+o,TH-.06,sz,it);
+      addGeo(new THREE.BoxGeometry(.44,.05,3.6),canM,sx+o*1.02,TH+.62,sz,it);
+      for(const q of [-1.5,0,1.5]) addGeo(new THREE.BoxGeometry(.05,.62,.05),railM,sx+o*1.15,TH,sz+q,it);
+      for(const q of [-1.2,1.2]) addGeo(new THREE.BoxGeometry(.13,TH-.1,.13),elM,sx+o,0,sz+q,it);}
+  }
+
+  // ---- water, parks and landmarks for the chosen city ----
+  const WATER = CITY.water({N,A,B,mid,cN});
+  const wet = (r,c) => WATER.some(([r0,c0,r1,c1])=>r>=r0&&r<=r1&&c>=c0&&c<=c1);
+  { const riverM = new THREE.MeshLambertMaterial({color:st.river}), lakeM = new THREE.MeshLambertMaterial({color:st.lake});
+    for(const [r0,c0,r1,c1,k] of WATER){
+      for(let r=Math.max(0,r0);r<=Math.min(N-1,r1);r++) for(let c=Math.max(0,c0);c<=Math.min(N-1,c1);c++) used[r][c]=true;
+      const w = new THREE.Mesh(new THREE.BoxGeometry(X(c1+1)-X(c0)-.12,.03,Z(r1+1)-Z(r0)-.12), k==='lake'?lakeM:riverM);
+      w.position.set((X(c0)+X(c1+1))/2,.017,(Z(r0)+Z(r1+1))/2); w.receiveShadow = true; city.add(w); } }
+  const mark = (r0,c0,h,w) => { for(let r=r0;r<r0+h;r++) for(let c=c0;c<c0+w;c++) if(r>=0&&c>=0&&r<N&&c<N) used[r][c]=true; };
+  const ctr = (r0,c0,h,w) => [X(c0+w/2), Z(r0+h/2)];
+  const ML = c => new THREE.MeshLambertMaterial({color:c});
+  const glassM = new THREE.MeshPhongMaterial({map:tex('glass'),shininess:90,specular:0x557788}), glassR = ML('#dfe6e8');
+  const gm = [glassM,glassM,glassR,glassR,glassM,glassM];
+  const stone = c => { const m = new THREE.MeshPhongMaterial({map:tex('model'),color:c,shininess:6}), r = ML(c); return [m,m,r,r,m,m]; };
+  const whiteM = ML('#f4f4f4');
+  const treeKind = CITY.trees||'round';
+  const plantTree = (cx,cz) => { const it = newItem(cx,cz), s = .22+rand(cx*3,cz*5)*.14;
+    if(treeKind==='palm'){ addGeo(new THREE.CylinderGeometry(.025,.04,1.1,5),trunkM,cx,.55,cz,it); addGeo(new THREE.ConeGeometry(.34,.16,7),treeM,cx,1.14,cz,it); }
+    else if(treeKind==='pine'){ addGeo(new THREE.CylinderGeometry(.03,.04,.16,5),trunkM,cx,.08,cz,it); addGeo(new THREE.ConeGeometry(.24,.78,7),treeM,cx,.55,cz,it); }
+    else { addGeo(new THREE.CylinderGeometry(.04,.05,.25,5),trunkM,cx,.12,cz,it); addGeo(new THREE.IcosahedronGeometry(s,0),treeM,cx,.25+s,cz,it); } };
+  const park = (r0,c0,h,w) => { mark(r0,c0,h,w); const [cx,cz] = ctr(r0,c0,h,w);
+    const l = new THREE.Mesh(new THREE.BoxGeometry(w-.12,.04,h-.12),lawnM); l.position.set(cx,.02,cz); l.receiveShadow = true; city.add(l);
+    for(let r=r0;r<r0+h;r++) for(let c=c0;c<c0+w;c++) if(rand(r*7,c*9)<.4) plantTree(X(c+.5),Z(r+.5)); };
+
+  const LM = {
+    chicago(){
+      const blackM = new THREE.MeshPhongMaterial({map:tex('mies'),shininess:40,specular:0x222222}), blackRoof = ML('#151515');
+      const bm=[blackM,blackM,blackRoof,blackRoof,blackM,blackM], conM=ML('#efede7'), podM=ML('#d9d6ce');
+      { // Merchandise Mart: one enormous limestone block on the river, west of the L
+        const mw=dxN-.6-(lo-.4); mark(A-4,A,3,cN-A); const cx=(lo-.4+dxN-.6)/2, cz=Z(A-2.5), it=newItem(cx,cz), mm=stone('#e2d6c2');
+        addGeo(boxGeo(mw,2.3,2.8,0,1,1),mm,cx,0,cz,it); addGeo(boxGeo(mw-1,.55,2.0,0,1,1),mm,cx,2.3,cz,it); addGeo(boxGeo(.9,.5,.9,0,1,1),mm,cx,2.85,cz,it);
+        for(const [ox,oz] of [[-1,-1],[1,-1],[-1,1],[1,1]].map(([a,b])=>[a*(mw/2-.23),b*1.18])) addGeo(boxGeo(.46,2.65,.46,0,1,1),mm,cx+ox,0,cz+oz,it); }
+      for(let r=A-4;r<A;r++) mk(r,cN+1);
+      { // Merchandise Mart station
+        const sz=Z(A-2.5), sx=dxN, it=newItem(sx,sz), canM=ML(night?'#2a3330':'#e4e0d8');
+        for(const o of [-.62,.62]){ addGeo(new THREE.BoxGeometry(.3,.08,2.6),elM,sx+o,TH-.06,sz,it);
+          addGeo(new THREE.BoxGeometry(.44,.05,2.6),canM,sx+o*1.02,TH+.62,sz,it);
+          for(const q of [-1.1,0,1.1]) addGeo(new THREE.BoxGeometry(.05,.62,.05),railM,sx+o*1.15,TH,sz+q,it); } }
+      mark(A-4,cN+2,2,6);
+      for(const cx of [dxN+3.0,dxN+4.45]){ const cz=Z(A-3), it=newItem(cx,cz);   // Marina City
+        addGeo(new THREE.CylinderGeometry(.3,.3,5.4,14),conM,cx,2.7,cz,it); addGeo(new THREE.CylinderGeometry(.62,.62,1.6,16),podM,cx,.8,cz,it);
+        for(let y=1.75;y<5.3;y+=.19) addGeo(new THREE.CylinderGeometry(.7,.7,.06,16),conM,cx,y,cz,it);
+        addGeo(new THREE.CylinderGeometry(.52,.52,.12,16),conM,cx,5.45,cz,it); }
+      { const cx=dxN+6.0, cz=Z(A-3), it=newItem(cx,cz); addGeo(boxGeo(1.0,6.2,1.5,0,1,1),bm,cx,0,cz,it); }   // the black Mies tower on the river
+      mark(B-3,A+1,2,2); { const cx=X(A+2), cz=Z(B-2), it=newItem(cx,cz), hs=[[6.5,9,6.5],[8,11.5,9],[5.5,8,6.5]];   // Willis
+        for(let i=0;i<3;i++)for(let j=0;j<3;j++) addGeo(boxGeo(.58,hs[i][j],.58,0,1,1),bm,cx+(j-1)*.6,0,cz+(i-1)*.6,it);
+        for(const o of [-.16,.16]) addGeo(new THREE.BoxGeometry(.05,1.8,.05),whiteM,cx+o,12.4,cz,it); }
+      { mark(1,cN+4,2,2); const cx=dxN+4.6, cz=Z(2), it=newItem(cx,cz);   // Hancock
+        const hk=new THREE.CylinderGeometry(.5,.85,8.6,4,1); hk.rotateY(Math.PI/4); addGeo(hk,blackRoof,cx,4.3,cz,it);
+        for(const o of [-.14,.14]) addGeo(new THREE.BoxGeometry(.05,1.4,.05),whiteM,cx+o,9.3,cz,it); }
+    },
+    ny(){
+      park(1,cN+2,A-3,Math.max(2,B-cN-1));   // Central Park
+      { mark(mid,mid-1,2,2); const [cx,cz]=ctr(mid,mid-1,2,2), it=newItem(cx,cz), lm=stone('#e2d8c6');   // Empire State
+        addGeo(boxGeo(1.9,1.3,1.9,0,1,1),lm,cx,0,cz,it); addGeo(boxGeo(1.45,4.6,1.45,0,1,1),lm,cx,1.3,cz,it);
+        addGeo(boxGeo(1.0,1.3,1.0,0,1,1),lm,cx,5.9,cz,it); addGeo(boxGeo(.6,.8,.6,0,1,1),lm,cx,7.2,cz,it);
+        addGeo(new THREE.CylinderGeometry(.12,.18,.9,8),whiteM,cx,8.45,cz,it); addGeo(new THREE.CylinderGeometry(.02,.05,1.2,6),whiteM,cx,9.5,cz,it); }
+      { mark(A+2,B-3,2,2); const [cx,cz]=ctr(A+2,B-3,2,2), it=newItem(cx,cz), lm=stone('#e9e4da'), sil=new THREE.MeshPhongMaterial({color:'#cfd4da',shininess:80,specular:0x888888});   // Chrysler
+        addGeo(boxGeo(1.2,1.6,1.2,0,1,1),lm,cx,0,cz,it); addGeo(boxGeo(.85,5.2,.85,0,1,1),lm,cx,1.6,cz,it);
+        for(let i=0;i<5;i++) addGeo(new THREE.CylinderGeometry(.38-i*.07,.42-i*.07,.3,8),sil,cx,6.95+i*.3,cz,it);
+        addGeo(new THREE.CylinderGeometry(.01,.05,1.1,6),sil,cx,8.85,cz,it); }
+      { mark(B+2,mid-1,2,2); const [cx,cz]=ctr(B+2,mid-1,2,2), it=newItem(cx,cz);   // One World Trade Center
+        const g=new THREE.CylinderGeometry(.42,.92,9.6,4,1); g.rotateY(Math.PI/4); addGeo(g,glassM,cx,4.8,cz,it);
+        addGeo(new THREE.CylinderGeometry(.02,.06,2.2,6),whiteM,cx,10.7,cz,it); }
+    },
+    austin(){
+      { mark(1,cN+2,4,3); const [cx,cz]=ctr(1,cN+2,4,3), it=newItem(cx,cz), gr=stone('#e6c9b8'), dm=ML('#ead8cb');   // Texas Capitol
+        addGeo(boxGeo(2.7,.9,1.5,0,1,1),gr,cx,0,cz,it); addGeo(boxGeo(1.2,1.2,1.2,0,1,1),gr,cx,0,cz,it);
+        addGeo(new THREE.CylinderGeometry(.45,.48,.55,16),dm,cx,1.48,cz,it);
+        addGeo(new THREE.SphereGeometry(.47,16,8,0,Math.PI*2,0,Math.PI/2),dm,cx,1.75,cz,it);
+        addGeo(new THREE.CylinderGeometry(.07,.1,.45,8),dm,cx,2.45,cz,it); }
+      { mark(A+2,B-3,2,2); const [cx,cz]=ctr(A+2,B-3,2,2), it=newItem(cx,cz);   // Frost Bank Tower
+        addGeo(boxGeo(1.0,5,1.0,0,1,1),gm,cx,0,cz,it); const cr=new THREE.CylinderGeometry(.02,.72,1.5,4,1); cr.rotateY(Math.PI/4); addGeo(cr,glassM,cx,5.75,cz,it); }
+      { mark(B-3,A+2,2,2); const [cx,cz]=ctr(B-3,A+2,2,2), it=newItem(cx,cz);   // The Independent, the "Jenga" tower
+        for(let i=0;i<11;i++) addGeo(boxGeo(1.0,.55,.85,0,1,1),gm,cx+Math.sin(i*1.3)*.22,i*.55,cz+Math.cos(i*1.7)*.12,it); }
+    },
+    boston(){
+      park(A+2,1,3,5);   // Boston Common
+      { mark(B-3,A+1,2,3); const [cx,cz]=ctr(B-3,A+1,2,3), it=newItem(cx,cz), mir=new THREE.MeshPhongMaterial({color:'#8fb3c9',shininess:100,specular:0xaaccee});   // Hancock, 200 Clarendon
+        const g=boxGeo(2.0,7.2,.5,0,1,1); g.rotateY(.5); addGeo(g,[mir,mir,mir,mir,mir,mir],cx,0,cz,it); }
+      { mark(mid-1,A+2,2,2); const [cx,cz]=ctr(mid-1,A+2,2,2), it=newItem(cx,cz), pm=stone('#cfd3d6');   // Prudential
+        addGeo(boxGeo(1.2,6,1.2,0,1,1),pm,cx,0,cz,it); addGeo(boxGeo(.8,.5,.8,0,1,1),pm,cx,6,cz,it); addGeo(new THREE.CylinderGeometry(.02,.04,1.4,6),whiteM,cx,7.2,cz,it); }
+      { mark(mid+1,B+2,2,2); const [cx,cz]=ctr(mid+1,B+2,2,2), it=newItem(cx,cz), cm=stone('#e8e2d4');   // Custom House Tower
+        addGeo(boxGeo(1.7,.9,1.7,0,1,1),cm,cx,0,cz,it); addGeo(boxGeo(.8,3.4,.8,0,1,1),cm,cx,.9,cz,it);
+        for(const [ox,oz,side] of [[0,.41,0],[0,-.41,0],[.41,0,1],[-.41,0,1]]){ const f=new THREE.CylinderGeometry(.22,.22,.03,16); f.rotateX(Math.PI/2); if(side) f.rotateY(Math.PI/2); addGeo(f,whiteM,cx+ox,3.7,cz+oz,it); }
+        const cap=new THREE.CylinderGeometry(.02,.55,1.0,4); cap.rotateY(Math.PI/4); addGeo(cap,ML('#6f8f86'),cx,4.8,cz,it); }
+    },
+    sf(){
+      { mark(A+2,mid-1,2,2); const [cx,cz]=ctr(A+2,mid-1,2,2), it=newItem(cx,cz), tm=stone('#f2efe8');   // Transamerica Pyramid
+        const p=new THREE.CylinderGeometry(.03,.95,7.4,4,1); p.rotateY(Math.PI/4); addGeo(p,tm[4],cx,3.7,cz,it);
+        for(const o of [-.55,.55]) addGeo(boxGeo(.22,2.4,.5,0,1,1),tm,cx+o,3.0,cz,it);
+        addGeo(new THREE.CylinderGeometry(.01,.03,1,6),whiteM,cx,7.9,cz,it); }
+      { mark(B-3,B-3,2,2); const [cx,cz]=ctr(B-3,B-3,2,2), it=newItem(cx,cz);   // Salesforce Tower
+        addGeo(new THREE.CylinderGeometry(.6,.78,10,16),glassM,cx,5,cz,it);
+        const cap=new THREE.SphereGeometry(.6,16,8,0,Math.PI*2,0,Math.PI/2); cap.scale(1,.55,1); addGeo(cap,glassR,cx,10,cz,it); }
+      { mark(1,cN+2,3,3); const [cx,cz]=ctr(1,cN+2,3,3), it=newItem(cx,cz);   // Coit Tower on Telegraph Hill
+        const hill=new THREE.SphereGeometry(1.4,16,8,0,Math.PI*2,0,Math.PI/2); hill.scale(1,.45,1); addGeo(hill,ML(night?'#1a2a1f':'#c4d4b1'),cx,0,cz,it);
+        addGeo(new THREE.CylinderGeometry(.2,.22,1.5,12),ML('#efe9dc'),cx,1.38,cz,it); }
+      { const z=Z(mid+.5), it=newItem(N/2+2,z), sm=ML(night?'#3a4048':'#9aa1a8');   // Bay Bridge
+        addGeo(new THREE.BoxGeometry(4.0,.12,.55),sm,N/2+2,1.1,z,it);
+        for(const x of [N/2+1.2,N/2+3]){ for(const o of [-.22,.22]) addGeo(new THREE.BoxGeometry(.12,2.4,.12),sm,x,1.2,z+o,it); addGeo(new THREE.BoxGeometry(.12,.1,.56),sm,x,2.35,z,it); } }
+    },
+    seattle(){
+      { mark(1,cN+2,3,3); const [cx,cz]=ctr(1,cN+2,3,3), it=newItem(cx,cz), w=ML('#f2f2ef'), o=ML('#e98a2b');   // Space Needle
+        addGeo(new THREE.CylinderGeometry(.16,.42,3.2,6),w,cx,1.6,cz,it); addGeo(new THREE.CylinderGeometry(.36,.16,2.0,6),w,cx,4.2,cz,it);
+        addGeo(new THREE.CylinderGeometry(.95,.55,.32,24),w,cx,5.36,cz,it); addGeo(new THREE.CylinderGeometry(.6,.95,.18,24),o,cx,5.61,cz,it);
+        addGeo(new THREE.CylinderGeometry(.015,.04,.9,6),w,cx,6.15,cz,it); }
+      { mark(mid-1,mid,2,2); const [cx,cz]=ctr(mid-1,mid,2,2), it=newItem(cx,cz), dk=new THREE.MeshPhongMaterial({color:'#2c3038',shininess:70,specular:0x445566}), dkm=[dk,dk,dk,dk,dk,dk];   // Columbia Center
+        addGeo(boxGeo(1.6,7.5,1.3,0,1,1),dkm,cx,0,cz,it); addGeo(boxGeo(1.25,1.6,1.0,0,1,1),dkm,cx,7.5,cz,it); addGeo(boxGeo(.85,1.0,.7,0,1,1),dkm,cx,9.1,cz,it); }
+      { const x=N/2+2, z=N/2+2, it=newItem(x,z);   // Mount Rainier on the plinth corner
+        addGeo(new THREE.ConeGeometry(2.0,2.2,20),ML(night?'#2a2f3a':'#8d949c'),x,1.1,z,it);
+        addGeo(new THREE.ConeGeometry(.85,.95,20),ML(night?'#c9d2e6':'#ffffff'),x,1.73,z,it); }
+    },
+    la(){
+      { mark(mid-1,mid-1,2,2); const [cx,cz]=ctr(mid-1,mid-1,2,2), it=newItem(cx,cz);   // U.S. Bank Tower
+        addGeo(new THREE.CylinderGeometry(.82,.82,8.6,20),glassM,cx,4.3,cz,it);
+        for(let i=0;i<3;i++) addGeo(new THREE.CylinderGeometry(.7-i*.18,.74-i*.18,.35,20),ML('#e8ecef'),cx,8.78+i*.35,cz,it); }
+      { mark(A+2,B-3,2,2); const [cx,cz]=ctr(A+2,B-3,2,2), it=newItem(cx,cz);   // Wilshire Grand
+        addGeo(boxGeo(1.3,8,.8,0,1,1),gm,cx,0,cz,it); addGeo(new THREE.CylinderGeometry(.02,.4,1.6,3),ML('#eef1f3'),cx,8.8,cz,it);
+        addGeo(new THREE.CylinderGeometry(.01,.03,1.4,6),whiteM,cx,10.2,cz,it); }
+      { mark(B+2,mid-2,3,3); const [cx,cz]=ctr(B+2,mid-2,3,3), it=newItem(cx,cz), sm=new THREE.MeshPhongMaterial({color:'#d8dde3',shininess:110,specular:0xffffff});   // Walt Disney Concert Hall
+        for(const [ox,oz,ry,h] of [[-.6,-.4,.5,1.5],[.3,-.6,-.4,1.2],[.6,.3,1.1,1.7],[-.4,.5,2.1,1.0],[.05,0,-.9,1.9]]){ const g=new THREE.CylinderGeometry(.55,.75,h,10,1,false,0,Math.PI*1.1); g.rotateY(ry); addGeo(g,sm,cx+ox,h/2,cz+oz,it); } }
+    },
+  };
+  LM[cityKey]();
+
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+    if(!M[r][c]||used[r][c]) continue;
+    const mw = 1+Math.floor(rand(r,c)*3), mh = 1+Math.floor(rand(c,r)*3);
+    let w=1; while(w<mw&&c+w<N&&M[r][c+w]&&!used[r][c+w]) w++;
+    let h=1; grow: while(h<mh&&r+h<N){for(let k=0;k<w;k++) if(!M[r+h][c+k]||used[r+h][c+k]) break grow; h++;}
+    for(let i=0;i<h;i++)for(let k=0;k<w;k++) used[r+i][c+k]=true;
+    const cx=X(c+w/2), cz=Z(r+h/2), dist=Math.min(Math.hypot(cx,cz)/(N/2),1), it=newItem(cx,cz);
+    const r1 = rand(c*3,r*7), zone = dist + (rand(r*5,c*11)-.5)*.25;
+    const core = zone<.36 && !false;
+    let H = st.hs*(core ? (4.5+r1*4+(r1>.92?3:0))*(st.coreBoost||1) : zone<.72 ? 1.8+r1*2.4 : .7+r1*1.2);
+    const nearL = (rr,cc)=> rr>=A-1&&rr<=B+1&&cc>=A-1&&cc<=B+1 && (Math.abs(rr-A)<=1||Math.abs(rr-B)<=1||Math.abs(cc-A)<=1||Math.abs(cc-B)<=1);
+    let besideL=false; for(let i=0;i<h;i++)for(let k=0;k<w;k++) if(nearL(r+i,c+k)) besideL=true;
+    if(besideL) H = Math.min(H, 1.2 + r1*.3);
+    const W = w-GAP, D = h-GAP, bm = core ? coreMats : mats;
+    addGeo(box(c,r,W,D,H),bm,cx,0,cz,it);
+    let top = H;
+    if(st.setback && H>3.2 && rand(r,c*5)>.4){const h2=H*.35;addGeo(box(c+1,r,W*.62,D*.62,h2),bm,cx,H,cz,it);top=H+h2;}
+    if(st.canti && H>1.6 && rand(r*2,c)>.6){addGeo(box(c,r+1,W+.35,D*.7,.55),mats,cx,H-.75,cz,it);}
+    if(night && top>5) addGeo(new THREE.BoxGeometry(.12,.12,.12),redM,cx,top+.06,cz,it);
+    if(st.tanks && H>1.2 && rand(c,r*9)>.62){
+      const tx=cx+(rand(c,r)-.5)*W*.4, tz=cz+(rand(r,c)-.5)*D*.4;
+      addGeo(new THREE.CylinderGeometry(.13,.13,.14,8),steelM,tx,H+.07,tz,it);
+      addGeo(new THREE.CylinderGeometry(.17,.17,.32,12),woodM,tx,H+.3,tz,it);
+      addGeo(new THREE.ConeGeometry(.2,.16,12),steelM,tx,H+.54,tz,it);
+    }
+  }
+
+  const lampPos = [];
+  for(let r=-2;r<N+2;r++)for(let c=-2;c<N+2;c++){
+    const inside = r>=0&&c>=0&&r<N&&c<N;
+    if(inside&&(M[r][c]||used[r][c])) continue;
+    if(night && !wet(r,c) && rand(r*7,c*3)<.16){lampPos.push(X(c+.5),.35,Z(r+.5));continue;}
+    if(inside || rand(r*13,c*17)>.3) continue;
+    if(wet(r,c) || (cityKey==='seattle' && r>=N && c>=N)) continue;   // no trees in the water or on Rainier
+    plantTree(X(c+.5),Z(r+.5));
+  }
+
+  for(const [m,b] of buckets){
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position',new THREE.Float32BufferAttribute(b.pos,3));
+    geo.setAttribute('normal',new THREE.Float32BufferAttribute(b.nor,3));
+    geo.setAttribute('uv',new THREE.Float32BufferAttribute(b.uv,2));
+    geo.setAttribute('aDelay',new THREE.Float32BufferAttribute(b.it.map(i=>delays[i]),1));
+    riseMat(m);
+    const mesh = new THREE.Mesh(geo,m); mesh.castShadow = m!==redM && m!==railM && m!==tieM; mesh.receiveShadow = true; mesh.frustumCulled = false;
+    mesh.customDepthMaterial = riseMat(new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking}));
+    city.add(mesh);
+  }
+  if(edges.pos.length){
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position',new THREE.Float32BufferAttribute(edges.pos,3));
+    geo.setAttribute('aDelay',new THREE.Float32BufferAttribute(edges.it.map(i=>delays[i]),1));
+    const ln = new THREE.LineSegments(geo,riseMat(new THREE.LineBasicMaterial({color:st.edges,transparent:true,opacity:.45}))); ln.frustumCulled=false; city.add(ln);
+  }
+  // trains: three instanced meshes hold every car of every line
+  const n = LINES.length*CARS;
+  const body = new THREE.InstancedMesh(new THREE.BoxGeometry(1,.36,.36).translate(0,.21,0),new THREE.MeshLambertMaterial({color:'#ffffff'}),n);
+  const winb = new THREE.InstancedMesh(new THREE.BoxGeometry(.9,.1,.37).translate(0,.26,0),new THREE.MeshLambertMaterial({color:'#1d232b',emissive:night?'#ffd690':'#000000',emissiveIntensity:night?.9:0}),n);
+  const roof = new THREE.InstancedMesh(new THREE.BoxGeometry(.98,.07,.32).translate(0,.42,0),new THREE.MeshLambertMaterial({color:'#c7cbd0'}),n);
+  const col = new THREE.Color();
+  LINES.forEach(([nm,hex],li)=>{col.set(hex);for(let i=0;i<CARS;i++)body.setColorAt(li*CARS+i,col);});
+  [body,winb,roof].forEach(m=>{m.frustumCulled=false;m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);city.add(m);});
+  trainIM = [body,winb,roof]; placeTrains(false);
+  lamps = null;
+  if(lampPos.length){
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.Float32BufferAttribute(lampPos,3));
+    lamps = new THREE.Points(geo,new THREE.PointsMaterial({map:glowTex(),size:10,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));
+    lamps.frustumCulled=false; city.add(lamps);
+  }
+  resize(); uRise.value = t; sun.shadow.needsUpdate = true; dirty = true;
+}
+const dummy = new THREE.Object3D(), pv = new THREE.Vector3();
+function sampleRoute(rt,d){
+  const {pts,cum} = rt; let a=0, b=cum.length-1;
+  while(b-a>1){const m=(a+b)>>1; if(cum[m]<d) a=m; else b=m;}
+  const f=(d-cum[a])/((cum[b]-cum[a])||1), [x0,z0]=pts[a], [x1,z1]=pts[b];
+  return [x0+(x1-x0)*f, z0+(z1-z0)*f, Math.atan2(z1-z0,x1-x0)];
+}
+let trainS = 0;
+function placeTrains(show){
+  if(!trainIM || !routes) return;
+  const kx = clamp((t-.5)/.4), ky = 2.03*(kx<.5?4*kx*kx*kx:1-Math.pow(-2*kx+2,3)/2);
+  const EDGE = N/2+3.95, per = {N:[],W:[],S:[]};
+  LINES.forEach(([nm,,br],li)=>per[br].push(li));
+  LINES.forEach(([nm,,br],li)=>{
+    const rt = routes[br], P = rt.L + 6, list = per[br], k = list.indexOf(li);
+    const s0 = k<0 ? -1 : ((trainS + k*P/list.length) % P);
+    for(let i=0;i<CARS;i++){
+      const d = s0 - i*1.06; let ok = show && k>=0 && d>0 && d<rt.L;
+      if(ok){ const [x,z,a] = sampleRoute(rt,d); ok = Math.abs(x)<EDGE && Math.abs(z)<EDGE;
+        dummy.position.set(x,ky,z); dummy.rotation.set(0,-a,0); }
+      dummy.scale.setScalar(ok?1:0);
+      dummy.updateMatrix(); for(const m of trainIM) m.setMatrixAt(li*CARS+i,dummy.matrix);
+    }
+  });
+  for(const m of trainIM) m.instanceMatrix.needsUpdate = true;
+}
+
+// ---------- view + animation ----------
+let mode = 'qr', t = 0, az = 0, userAz = 0, last = performance.now();
+const ease = x => x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const clamp = x => Math.max(0,Math.min(1,x));
+function resize(){
+  const w = stage.clientWidth, h = stage.clientHeight, a = w/h;
+  renderer.setSize(w,h,false);
+  cam.left=-view*a;cam.right=view*a;cam.top=view;cam.bottom=-view;cam.updateProjectionMatrix();
+  if(lamps) lamps.material.size = w/(N+8)*1.8*renderer.getPixelRatio();
+  dirty = true;
+}
+new ResizeObserver(resize).observe(stage);
+
+let pending = null, baseAz = Math.PI/4;   // a style or link change waiting for the city to sink
+function swap(fn){ if(mode==='city' && t>.3) pending = ()=>{ fn(); build(); }; else { fn(); build(); } }
+let pr = Math.min(devicePixelRatio,1.75), ftAvg = 16, ftN = 0;
+let paused=false, looping=true, sentReady=false;
+function frame(now){
+  if(paused){ looping=false; return; }
+  requestAnimationFrame(frame);
+  const raw = now-last, dt = Math.min(raw/1000,.05); last = now;
+  if(t>0 && t<1 && raw<200){ ftAvg = ftAvg*.9 + raw*.1; if(++ftN>30 && ftAvg>21 && pr>1){ pr=Math.max(1,pr-.25); renderer.setPixelRatio(pr); resize(); ftN=0; } }
+  const target = pending ? .3 : mode==='city'?1:0, moving = t!==target || !!pending;
+  if(t!==target){ const step = dt/(pending?1.1:2.1); t = target>t ? Math.min(target,t+step) : Math.max(target,t-step); }
+  if(pending && t<=.3){ const fn = pending; pending = null; fn(); }
+  const flat = mode==='qr' && t===0;
+  if(flat !== stage.classList.contains('flat')){ stage.classList.toggle('flat',flat); if(flat) userAz = 0; }
+  if(flat && !moving && !dirty) return; // QR image is showing: nothing to draw
+  const spinning = mode==='city' && t>=1 && spinIn.checked && !drag;
+  if(spinning) userAz += dt*.12;
+  uRise.value = t; if(moving) sun.shadow.needsUpdate = true;
+  if(beacon){ beacon.color.setRGB(.35+.65*(Math.sin(now/260)>.6?1:0),.12,.1); }
+  const running = mode==='city' && t>=.97, trainsOn = t>.5;
+  if(running || moving){ if(trainsOn) trainS += dt*2.8; placeTrains(trainsOn); }
+  if(!(moving || spinning || drag || dirty || beacon || running)) return;
+  const e = ease(t);
+  if(qrPlane){const o = 1-ease(clamp(t/.3)); qrPlane.material.opacity = o; qrPlane.visible = o>.001;}
+  const azT = Math.PI*(CITIES[cityKey].az||.25); baseAz += (azT-baseAz)*Math.min(1,dt*2.5);
+  az = e*baseAz + userAz*e;
+  const polar = .002 + e*.95, R = 120;
+  cam.position.set(R*Math.sin(polar)*Math.sin(az), R*Math.cos(polar), R*Math.sin(polar)*Math.cos(az));
+  cam.lookAt(0,0,0);
+  const z0 = .74*2*view*Math.min(1,stage.clientWidth/stage.clientHeight)/(N+8); cam.zoom = z0 + (1.05-z0)*e; cam.updateProjectionMatrix();
+  renderer.render(scene,cam); dirty = false;
+  if(!sentReady && AUTO){ sentReady=true; paused = !wantPlay; try{ parent.postMessage({kd:'qrcity-ready'}, location.origin); }catch(e){} }
+  if(pin){ if(pinPos && t>.9){ pv.set(pinPos[0],pinPos[1],pinPos[2]).project(cam);
+      pin.style.transform=`translate(${(pv.x+1)/2*stage.clientWidth}px,${(1-pv.y)/2*stage.clientHeight}px) translate(-50%,-100%)`; pin.style.opacity=clamp((t-.9)*10); }
+    else pin.style.opacity=0; }
+}
+
+function toggle(){
+  mode = mode==='qr'?'city':'qr';
+  stage.classList.toggle('city',mode==='city');
+  hint.textContent = mode==='city'?'Tap the city to see the QR code':'Tap the code to build the city';
+  if(mode==='city') stage.classList.remove('flat');
+  else { const full = Math.PI*2; userAz = ((userAz+Math.PI)%full+full)%full-Math.PI; }
+}
+
+let down=null, drag=false;
+stage.addEventListener('pointerdown',e=>{down={x:e.clientX,az:userAz};drag=false;});
+stage.addEventListener('pointermove',e=>{
+  if(!down||mode!=='city') return;
+  const dx = e.clientX-down.x; if(Math.abs(dx)>6) drag=true;
+  if(drag) userAz = down.az - dx*.01;
+});
+stage.addEventListener('pointerup',()=>{if(down&&!drag) toggle(); down=null; setTimeout(()=>drag=false,0);});
+stage.addEventListener('pointercancel',()=>{down=null;drag=false;});
+
+// ---------- controls ----------
+const P = new URLSearchParams(location.search);
+if(P.get('link')) urlIn.value = P.get('link');
+if(CITIES[P.get('city')]) cityKey = P.get('city');
+if(P.get('night')==='1') isNight = true;
+if(P.get('embed')==='1') document.documentElement.classList.add('embed');
+const AUTO = P.get('auto')==='1'; let wantPlay=false;
+if(AUTO) document.documentElement.classList.add('auto');
+addEventListener('message', e=>{
+  if(e.source!==parent || e.origin!==location.origin || !e.data) return;
+  const m = e.data.kd;
+  if(m==='go'){ wantPlay=true; if(mode==='qr') toggle(); }
+  if(m==='go'||m==='play'){ wantPlay=true; paused=false; if(!looping){ looping=true; last=performance.now(); requestAnimationFrame(frame); } }
+  if(m==='pause'){ wantPlay=false; if(sentReady) paused=true; }
+});
+
+const chips = document.getElementById('chips');
+chips.innerHTML = Object.entries(CITIES).map(([k,c])=>`<button type="button" class="chip" data-k="${k}" aria-pressed="${k===cityKey}"><i style="background:${c.dot}"></i>${c.name}</button>`).join('')
+  + `<button type="button" class="chip nt" id="nightBtn" aria-pressed="${isNight}"><i style="background:#141a2e;border-color:#2a3350"></i>Night</button>`;
+chips.addEventListener('click',e=>{
+  const b = e.target.closest('.chip'); if(!b) return;
+  if(b.id==='nightBtn'){ isNight = !isNight; b.setAttribute('aria-pressed',isNight); }
+  else { const k = b.dataset.k; if(k===cityKey && !pending) return;
+    chips.querySelectorAll('.chip[data-k]').forEach(x=>x.setAttribute('aria-pressed',x===b)); swap(()=>{ cityKey = k; drawQR(); }); refreshEmbed(); return; }
+  swap(()=>drawQR()); refreshEmbed();
+});
+document.getElementById('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v = urlIn.value.trim(); if(!v) return;
+  swap(()=>{ encode(v); drawQR(); }); refreshEmbed();
+});
+
+// save, download and embed
+const note = document.getElementById('note'); let noteT = 0;
+const say = m => { note.textContent = m; clearTimeout(noteT); noteT = setTimeout(()=>note.textContent='',3200); };
+const home = () => /^https?:/.test(location.protocol) && !/claude|anthropic/.test(location.host) ? location.origin + location.pathname : 'https://qr-city.netlify.app/';
+function shareURL(extra){ const u = new URL(home()); u.searchParams.set('link',urlIn.value.trim()); u.searchParams.set('city',cityKey); if(isNight) u.searchParams.set('night','1'); if(extra) u.searchParams.set(extra,'1'); return u.toString(); }
+const embedCode = () => `<iframe src="${shareURL('embed')}" width="600" height="600" style="border:0;border-radius:16px;max-width:100%;aspect-ratio:1" loading="lazy" title="QR CITY"></iframe>`;
+const embedBox = document.getElementById('embed'), embedTA = document.getElementById('embedCode'), embedBtn = document.getElementById('embedBtn');
+function refreshEmbed(){ if(embedBox.classList.contains('open')) embedTA.value = embedCode(); }
+function download(url,name){
+  try{ const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); say('Saved '+name); }
+  catch(err){ say('Downloads are blocked here. Long-press the image to save it.'); }
+}
+async function copy(text,msg){
+  try{ await navigator.clipboard.writeText(text); say(msg); }
+  catch(err){ embedBox.classList.add('open'); embedTA.value = text; embedTA.focus(); embedTA.select(); say('Selected. Use Copy on your keyboard.'); }
+}
+const slug = () => cityKey + (isNight?'-night':'');
+document.getElementById('saveQR').addEventListener('click',()=>download(qrCanvas.toDataURL('image/png'),`qr-city-${slug()}-code.png`));
+document.getElementById('saveImg').addEventListener('click',()=>{
+  if(mode!=='city' || t<1){ if(mode!=='city') toggle(); say('Building the city. Tap Save image again once it is up.'); return; }
+  renderer.render(scene,cam);
+  const src = renderer.domElement, cv = document.createElement('canvas'); cv.width = src.width; cv.height = src.height;
+  const g = cv.getContext('2d'), st = look();
+  if(isNight){ const gr = g.createRadialGradient(cv.width/2,cv.height*1.05,0,cv.width/2,cv.height*1.05,cv.height*1.1); gr.addColorStop(0,'#3a3358'); gr.addColorStop(.4,'#1a1c34'); gr.addColorStop(1,'#080b16'); g.fillStyle = gr; }
+  else g.fillStyle = st.bg;
+  g.fillRect(0,0,cv.width,cv.height); g.drawImage(src,0,0);
+  download(cv.toDataURL('image/png'),`qr-city-${slug()}.png`);
+});
+embedBtn.addEventListener('click',()=>{ const open = !embedBox.classList.contains('open'); embedBox.classList.toggle('open',open); embedBtn.setAttribute('aria-expanded',open); if(open) embedTA.value = embedCode(); });
+document.getElementById('copyEmbed').addEventListener('click',()=>copy(embedCode(),'Embed code copied. Paste it into any website.'));
+document.getElementById('copyLink').addEventListener('click',()=>copy(shareURL(),'Link copied.'));
+
+encode(urlIn.value); drawQR(); build();
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

@@ -166,7 +166,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 .lane button:hover::after{opacity:1}
 .lane img{display:block;height:clamp(140px,18vw,210px);width:auto}
 
-.card .ph{position:relative}.card .ph .chip{position:absolute;left:12px;top:12px}.card .ph .chip.d{background:#0b1033;color:#fff}
+.card .ph{position:relative}.card .ph .live{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;opacity:0;transition:opacity .7s}.card .ph .live.on{opacity:1}.card .ph .chip{position:absolute;left:12px;top:12px}.card .ph .chip.d{background:#0b1033;color:#fff}
 .try{width:100%;height:min(70vh,620px);border:1px solid var(--line);border-radius:4px;background:#fff}
 .big{width:100%;border-radius:4px;background:#fff}
 @media(prefers-reduced-motion:reduce){.reel{overflow-x:auto}.lane{width:auto}}
@@ -225,9 +225,9 @@ footer a{color:var(--ink)}
 .pass .stub:before{top:-11px}.pass .stub:after{bottom:-11px}
 .pass .stub small{font:500 10px/1 var(--mono);letter-spacing:.14em;color:var(--mute)}
 .pass .stub b{font:600 34px/1 var(--disp)}
-.pass .bar{flex:none;width:auto;height:64px;margin-top:auto;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 7px,transparent 7px 9px,var(--ink) 9px 10px,transparent 10px 13px)}
+.pass .qr{flex:none;width:112px;height:112px;margin-top:auto}.pass .qr svg{display:block;width:100%;height:100%;shape-rendering:crispEdges}
 .pass .stub span{font:500 10px/1.3 var(--mono);color:var(--mute);overflow-wrap:anywhere}
-@media(max-width:600px){.pass{grid-template-columns:1fr}.pass .stub{border-left:0;border-top:2px dashed var(--line);flex-direction:row;align-items:center}.pass .stub:before,.pass .stub:after{top:-12px;left:auto}.pass .stub:before{left:-11px}.pass .stub:after{right:-11px;bottom:auto}.pass .bar{flex:none;width:96px;height:36px;margin:0 0 0 auto}.pass dl{grid-template-columns:repeat(2,auto)}.pass .stub span{display:none}}
+@media(max-width:600px){.pass{grid-template-columns:1fr}.pass .stub{border-left:0;border-top:2px dashed var(--line);flex-direction:row;align-items:center}.pass .stub:before,.pass .stub:after{top:-12px;left:auto}.pass .stub:before{left:-11px}.pass .stub:after{right:-11px;bottom:auto}.pass .qr{width:72px;height:72px;margin:0 0 0 auto}.pass dl{grid-template-columns:repeat(2,auto)}.pass .stub span{display:none}}
 .dep{background:#050a2e;border-radius:10px;padding:18px 18px 10px;box-shadow:0 24px 60px rgba(0,0,30,.35)}
 .dep .dh{display:grid;grid-template-columns:1fr auto;gap:10px;font:500 11px/1 var(--mono);letter-spacing:.14em;color:var(--chip);padding:0 4px 10px;border-bottom:1px solid #1f2557}
 .dep a{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px 4px;border-bottom:1px solid #1f2557;text-decoration:none;color:#fff}
@@ -329,7 +329,7 @@ footer a{color:var(--ink)}
 <div class="route"><div><small>FROM</small><b>YOU</b><i>Your idea</i></div><div class="fly"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" transform="rotate(90 12 12)"/></svg></div><div><small>TO</small><b>ORD</b><i>Chicago, IL</i></div></div>
 <dl><div><dt>Passenger</dt><dd>You</dd></div><div><dt>Gate</dt><dd>Inbox</dd></div><div><dt>Boards</dt><dd>Within 1 day</dd></div><div><dt>Seat</dt><dd>1A</dd></div></dl>
 <div class="acts"><a class="btn p" href="mailto:karshisdesigns@gmail.com?subject=Hello%20from%20your%20site">Email me</a><button class="btn" type="button" data-copy>Copy email</button><a class="btn" href="https://www.linkedin.com/in/alexkarshis/" target="_blank" rel="noopener">LinkedIn</a></div></div>
-<div class="stub"><small>FLIGHT KD101</small><b>ORD</b><div class="bar" aria-hidden="true"></div><span>karshisdesigns<wbr>@gmail.com</span></div>
+<div class="stub"><small>FLIGHT KD101</small><b>ORD</b><div class="qr"><svg viewBox="0 0 29 29" role="img" aria-label="QR code for karshisdesigns.com"><rect width="29" height="29" fill="#fff"/><path fill="#0b1033" d="M2 2h7v1h-7zM10 2h2v1h-2zM13 2h2v1h-2zM16 2h1v1h-1zM18 2h1v1h-1zM20 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM13 3h4v1h-4zM18 3h1v1h-1zM20 3h1v1h-1zM26 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM12 4h1v1h-1zM15 4h2v1h-2zM20 4h1v1h-1zM22 4h3v1h-3zM26 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM10 5h8v1h-8zM20 5h1v1h-1zM22 5h3v1h-3zM26 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM12 6h1v1h-1zM15 6h4v1h-4zM20 6h1v1h-1zM22 6h3v1h-3zM26 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM13 7h3v1h-3zM18 7h1v1h-1zM20 7h1v1h-1zM26 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h7v1h-7zM10 9h4v1h-4zM18 9h1v1h-1zM2 10h1v1h-1zM4 10h2v1h-2zM7 10h3v1h-3zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM23 10h1v1h-1zM25 10h2v1h-2zM2 11h1v1h-1zM4 11h1v1h-1zM7 11h1v1h-1zM10 11h1v1h-1zM12 11h3v1h-3zM18 11h1v1h-1zM21 11h1v1h-1zM25 11h1v1h-1zM3 12h3v1h-3zM8 12h2v1h-2zM12 12h1v1h-1zM15 12h1v1h-1zM18 12h2v1h-2zM21 12h1v1h-1zM2 13h1v1h-1zM6 13h2v1h-2zM9 13h1v1h-1zM11 13h1v1h-1zM13 13h7v1h-7zM21 13h4v1h-4zM2 14h5v1h-5zM8 14h3v1h-3zM14 14h7v1h-7zM22 14h1v1h-1zM24 14h3v1h-3zM3 15h2v1h-2zM6 15h2v1h-2zM9 15h1v1h-1zM13 15h1v1h-1zM15 15h4v1h-4zM20 15h3v1h-3zM26 15h1v1h-1zM3 16h1v1h-1zM5 16h1v1h-1zM7 16h4v1h-4zM12 16h1v1h-1zM14 16h1v1h-1zM16 16h1v1h-1zM22 16h1v1h-1zM24 16h2v1h-2zM2 17h1v1h-1zM5 17h3v1h-3zM9 17h2v1h-2zM17 17h1v1h-1zM21 17h2v1h-2zM26 17h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM10 18h1v1h-1zM15 18h1v1h-1zM17 18h10v1h-10zM10 19h1v1h-1zM12 19h5v1h-5zM18 19h1v1h-1zM22 19h1v1h-1zM24 19h1v1h-1zM26 19h1v1h-1zM2 20h7v1h-7zM10 20h2v1h-2zM15 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1zM22 20h1v1h-1zM24 20h3v1h-3zM2 21h1v1h-1zM8 21h1v1h-1zM10 21h2v1h-2zM14 21h1v1h-1zM17 21h2v1h-2zM22 21h1v1h-1zM25 21h2v1h-2zM2 22h1v1h-1zM4 22h3v1h-3zM8 22h1v1h-1zM11 22h3v1h-3zM18 22h6v1h-6zM26 22h1v1h-1zM2 23h1v1h-1zM4 23h3v1h-3zM8 23h1v1h-1zM10 23h2v1h-2zM13 23h1v1h-1zM15 23h1v1h-1zM17 23h1v1h-1zM19 23h2v1h-2zM22 23h5v1h-5zM2 24h1v1h-1zM4 24h3v1h-3zM8 24h1v1h-1zM10 24h6v1h-6zM18 24h1v1h-1zM20 24h1v1h-1zM22 24h1v1h-1zM24 24h2v1h-2zM2 25h1v1h-1zM8 25h1v1h-1zM11 25h1v1h-1zM13 25h1v1h-1zM15 25h1v1h-1zM22 25h1v1h-1zM24 25h1v1h-1zM2 26h7v1h-7zM10 26h1v1h-1zM12 26h1v1h-1zM14 26h3v1h-3zM19 26h1v1h-1zM21 26h6v1h-6z"/></svg></div><span>karshisdesigns<wbr>@gmail.com</span></div>
 </div></div>
 </div></div></section>
 </main>
@@ -355,12 +355,14 @@ const img=p=>CARD[p.id]?'_home/img/s/'+CARD[p.id]:D.shots[p.id]?'_home/img/s/'+D
 
 /* loader, every visit, about 2.5 seconds */
 const board=$('#board'),flaps=$('#flaps'),prog=$('#prog');
+let preN=0,preD=0;const pre=p=>{preN++;Promise.resolve(p).catch(()=>{}).then(()=>preD++)};
+const preImg=src=>pre(new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=src}));
 function runBoard(){
   board.classList.remove('gone');board.style.display='';
   flaps.innerHTML='KARSHIS|DESIGNS'.split('').map(c=>c==='|'?'<span class="sp"></span>':'<span class="f"></span>').join('');
   const tiles=[...flaps.querySelectorAll('.f')],word='KARSHISDESIGNS',t0=performance.now(),minT=2500;let raf;
   const done=()=>{cancelAnimationFrame(raf);prog.style.width='100%';setTimeout(()=>{board.classList.add('gone');setTimeout(()=>board.style.display='none',520)},120)};
-  const tick=now=>{const e=now-t0;tiles.forEach((f,i)=>{if(reduce||e>=250+i*110){f.textContent=word[i];f.classList.add('on')}else f.textContent=rnd()});prog.style.width=Math.min(100,e/minT*100)+'%';if(e<minT||(document.readyState!=='complete'&&e<4000))raf=requestAnimationFrame(tick);else done()};
+  const tick=now=>{const e=now-t0;tiles.forEach((f,i)=>{if(reduce||e>=250+i*110){f.textContent=word[i];f.classList.add('on')}else f.textContent=rnd()});const fr=preN?preD/preN:1;prog.style.width=Math.min(100,e/minT*100,10+90*fr)+'%';if((e<minT||preD<preN||document.readyState!=='complete')&&e<7000)raf=requestAnimationFrame(tick);else done()};
   $('#skip').onclick=done;raf=requestAnimationFrame(tick);
 }
 runBoard();
@@ -413,9 +415,9 @@ const B=[
   line:'A 1:200 airport apron for our studio wall, with magnetic planes, jet bridges and ground vehicles.',
   more:"A model I designed and 3D printed for the SCB aviation studio: aircraft stands at true 1:200 scale on a 5 ft wall, plus a third gate base built from a coworker's Rhino model. The floor prints in 12 numbered pieces that split along the stand lines, so the joints read as linework. Every plane, jet bridge and ground vehicle snaps onto hidden magnets, so the stands can be set up for different aircraft. Shown here with the vehicle set and print previews.",
   facts:[['Scale', '1:200'], ['Printed', '22 plates, about 328 printer hours, 3.6 kg of PLA'], ['Parts', 'Magnetic planes, jet bridges and 16 kinds of ground vehicles'], ['Built for', 'SCB Studio 2']]},
- {id:'qr-city',name:'QR City',st:'LIVE',img:'_home/img/m/qr-city.png',
-  line:'Scan the code and a 3D city pops up, with a Chicago L train on a loop.',
-  more:'A QR code that builds itself into a little city you can spin. The code on this card is real: scan it with your phone to try it. Anyone can save their own or embed it.',
+ {id:'qr-city',name:'QR City',st:'LIVE',img:'_home/img/m/qr-city.png',live:'x/qr-city.html?embed=1&auto=1&link=https%3A%2F%2Fqrcity.netlify.app%2F',
+  line:'A QR code that rises into a 3D city, with a Chicago L train on a loop.',
+  more:'A QR code that builds itself into a little city you can spin. Tap the city to flip it back into a code you can scan. Anyone can save their own or embed it.',
   facts:[['Try it','Scan the code or open the link']],
   href:'https://qrcity.netlify.app/',embed:'https://qrcity.netlify.app/'},
  {id:'field-set',name:'Field Set',st:'IPAD APP',d:1,img:'_home/img/m/field-set.jpg',gal:['_home/img/m/fs-plan.jpg','_home/img/m/fs-sheet-3.jpg','_home/img/m/fs-sheet-4.jpg'],
@@ -427,8 +429,11 @@ const B=[
   more:'A three-ring loop track made for the big studio table. Everyone scans a code and rolls from their phone, with no app and no sign-in. Prize squares give out coffee, sketchbooks and raffle tickets.',
   facts:[['Played at','SCB Studio 2, Chicago'],['Players','Roll from any phone']]}
 ];
+/* live 3D card: the loader waits for it, then it plays only while on screen */
+function kdLive(fr){return new Promise(res=>{let ready=false,vis=false,went=false;const send=m=>{try{fr.contentWindow.postMessage({kd:m},location.origin)}catch(e){}};const upd=()=>{if(!ready)return;if(vis){send(went?'play':'go');went=true}else send('pause')};addEventListener('message',e=>{if(e.source!==fr.contentWindow||e.origin!==location.origin||!e.data||e.data.kd!=='qrcity-ready')return;if(!ready){ready=true;fr.classList.add('on');res();upd()}});new IntersectionObserver(es=>{vis=es[0].isIntersecting;upd()},{threshold:.35}).observe(fr);setTimeout(res,9000)})}
 const ext=h=>/^https:/.test(h)?' target="_blank" rel="noopener"':'';
-$('#buildcards').innerHTML=B.map(b=>`<button class="card rv" data-open="b:${esc(b.id)}"><div class="ph"><img src="${esc(b.img)}" alt="${esc(b.name)}" loading="lazy"><span class="chip${b.d?' d':''}">${esc(b.st)}</span></div><div class="bd"><h3>${esc(b.name)}</h3><p>${esc(b.line)}</p><span class="more">Read more →</span></div></button>`).join('');
+$('#buildcards').innerHTML=B.map(b=>`<button class="card rv" data-open="b:${esc(b.id)}"><div class="ph"><img src="${esc(b.img)}" alt="${esc(b.name)}">${b.live&&!reduce?`<iframe class="live" src="${esc(b.live)}" title="${esc(b.name)} in 3D" tabindex="-1" aria-hidden="true"></iframe>`:''}<span class="chip${b.d?' d':''}">${esc(b.st)}</span></div><div class="bd"><h3>${esc(b.name)}</h3><p>${esc(b.line)}</p><span class="more">Read more →</span></div></button>`).join('');
+B.forEach(b=>preImg(b.img));document.querySelectorAll('#buildcards .live').forEach(f=>pre(kdLive(f)));
 function build(id){const b=B.find(x=>x.id===id);if(!b)return;
   openSheet(`<div class="gal">${[b.img,...(b.gal||[])].map(s=>`<img src="${esc(s)}" alt="${esc(b.name)}" loading="lazy">`).join('')}</div><h3 id="sh-t">${esc(b.name)}</h3><p>${esc(b.more)}</p>${kv(b.facts)}<div class="row" style="margin-top:0">${b.embed?`<button class="btn p" data-try="${esc(b.id)}">Try it here</button>`:''}${b.href?`<a class="btn" href="${esc(b.href)}"${ext(b.href)}>Open in a new tab</a>`:''}</div><div id="tryhere"></div>`,b.name)}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-try]');if(!t)return;const b=B.find(x=>x.id===t.dataset.try);$('#tryhere').innerHTML=`<iframe class="try" src="${esc(b.embed)}" title="${esc(b.name)}" loading="lazy" allow="fullscreen"></iframe>`;t.remove();$('#tryhere').scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})});
