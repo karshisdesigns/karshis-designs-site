@@ -1,50 +1,54 @@
 desktop 3dprints.html
   script errors: 0
   broken loads: 1
-    FAILED https://www.google-analytics.com/g/collect?v=2&tid=G-RRKYSY993L&gtm=45je6ce0h2v9245710549za208zd9245710549xf1&_p=1797305809771&gcd=13l3l3l3l
+    FAILED https://www.google-analytics.com/g/collect?v=2&tid=G-RRKYSY993L&gtm=45je6ce0h2v9245710549za208zd9245710549xf1&_p=1797306627658&gcd=13l3l3l3l
   outside sites: api.open-meteo.com, fonts.googleapis.com, fonts.gstatic.com, www.google-analytics.com, www.googletagmanager.com
+desktop 404.html
+  script errors: 0
+  broken loads: 0
+  outside sites: 
 desktop about.html
   script errors: 0
   broken loads: 1
-    FAILED https://www.google-analytics.com/g/collect?v=2&tid=G-RRKYSY993L&gtm=45je6cb1v9245710549za208zd9245710549xf1&_p=1797305816725&gcd=13l3l3l3l1l
+    FAILED https://www.google-analytics.com/g/collect?v=2&tid=G-RRKYSY993L&gtm=45je6cb1v9245710549za208zd9245710549xf1&_p=1797306637803&gcd=13l3l3l3l1l
   outside sites: api.open-meteo.com, fonts.googleapis.com, fonts.gstatic.com, www.google-analytics.com, www.googletagmanager.com
 desktop architecturaldesign.html
   script errors: 0
   broken loads: 2
-    FAILED https://www.google-analytics.com/g/collect?v=2&tid=G-RRKYSY993L&gtm=45je6cb1v9245710549za208zd9245710549xf1&_p=1797305821754&gcd=13l3l3l3l1l
+    FAILED https://www.google-analytics.com/g/collect?v=2&tid=G-RRKYSY993L&gtm=45je6cb1v9245710549za208zd9245710549xf1&_p=1797306642599&gcd=13l3l3l3l1l
     FAILED https://api.open-meteo.com/v1/forecast?latitude=41.8781&longitude=-87.6298&current=weather_code,is_day
   outside sites: api.open-meteo.com, fonts.googleapis.com, fonts.gstatic.com, www.google-analytics.com, www.googletagmanager.com
 desktop contact.html
   script errors: 0
   broken loads: 2
-    FAILED https://www.google-analytics.com/g/collect?v=2&tid=G-RRKYSY993L&gtm=45je6cb1v9245710549za208zd9245710549xf1&_p=1797305856914&gcd=13l3l3l3l1l
+    FAILED https://www.google-analytics.com/g/collect?v=2&tid=G-RRKYSY993L&gtm=45je6cb1v9245710549za208zd9245710549xf1&_p=1797306677633&gcd=13l3l3l3l1l
     FAILED https://api.open-meteo.com/v1/forecast?latitude=41.8781&longitude=-87.6298&current=weather_code,is_day
   outside sites: api.open-meteo.com, fonts.googleapis.com, fonts.gstatic.com, www.google-analytics.com, www.googletagmanager.com
 desktop graphicdesign.html
   script errors: 0
   broken loads: 1
-    FAILED https://www.google-analytics.com/g/collect?v=2&tid=G-RRKYSY993L&gtm=45je6cb1v9245710549za208zd9245710549xf1&_p=1797305891470&gcd=13l3l3l3l1l
+    FAILED https://www.google-analytics.com/g/collect?v=2&tid=G-RRKYSY993L&gtm=45je6cb1v9245710549za208zd9245710549xf1&_p=1797306712217&gcd=13l3l3l3l1l
   outside sites: api.open-meteo.com, fonts.googleapis.com, fonts.gstatic.com, www.google-analytics.com, www.googletagmanager.com
 desktop index.html
   script errors: 0
   broken loads: 1
-    FAILED https://www.google-analytics.com/g/collect?v=2&tid=G-RRKYSY993L&gtm=45je6cb1v9245710549za208zd9245710549xf1&_p=1797305896530&gcd=13l3l3l3l1l
+    FAILED https://www.google-analytics.com/g/collect?v=2&tid=G-RRKYSY993L&gtm=45je6cb1h1v9245710549za208zd9245710549xf1&_p=1797306717223&gcd=13l3l3l3l
   outside sites: api.open-meteo.com, fonts.googleapis.com, fonts.gstatic.com, www.google-analytics.com, www.googletagmanager.com
 desktop interiordesign.html
   script errors: 0
   broken loads: 1
-    FAILED https://www.google-analytics.com/g/collect?v=2&tid=G-RRKYSY993L&gtm=45je6cb1v9245710549za208zd9245710549xf1&_p=1797305901214&gcd=13l3l3l3l1l
+    FAILED https://www.google-analytics.com/g/collect?v=2&tid=G-RRKYSY993L&gtm=45je6cb1v9245710549za208zd9245710549xf1&_p=1797306722139&gcd=13l3l3l3l1l
   outside sites: api.open-meteo.com, fonts.googleapis.com, fonts.gstatic.com, www.google-analytics.com, www.googletagmanager.com
 desktop murals.html
   script errors: 0
   broken loads: 2
-    FAILED https://www.google-analytics.com/g/collect?v=2&tid=G-RRKYSY993L&gtm=45je6cb1h1v9245710549za208zd9245710549xf1&_p=1797305906515&gcd=13l3l3l3l
+    FAILED https://www.google-analytics.com/g/collect?v=2&tid=G-RRKYSY993L&gtm=45je6cb1v9245710549za208zd9245710549xf1&_p=1797306727435&gcd=13l3l3l3l1l
     FAILED https://api.open-meteo.com/v1/forecast?latitude=41.8781&longitude=-87.6298&current=weather_code,is_day
   outside sites: api.open-meteo.com, fonts.googleapis.com, fonts.gstatic.com, www.google-analytics.com, www.googletagmanager.com
 desktop productdesign.html
   script errors: 0
   broken loads: 2
-    FAILED https://www.google-analytics.com/g/collect?v=2&tid=G-RRKYSY993L&gtm=45je6cb1v9245710549za208zd9245710549xf1&_p=1797305941471&gcd=13l3l3l3l1l
+    FAILED https://www.google-analytics.com/g/collect?v=2&tid=G-RRKYSY993L&gtm=45je6cb1v9245710549za208zd9245710549xf1&_p=1797306762432&gcd=13l3l3l3l1l
     FAILED https://api.open-meteo.com/v1/forecast?latitude=41.8781&longitude=-87.6298&current=weather_code,is_day
   outside sites: api.open-meteo.com, fonts.googleapis.com, fonts.gstatic.com, www.google-analytics.com, www.googletagmanager.com
 desktop projects.html
@@ -86,50 +90,55 @@ desktop p/early-hand-drawings.html
 phone 3dprints.html
   script errors: 0
   broken loads: 1
-    FAILED https://www.google-analytics.com/g/collect?v=2&tid=G-RRKYSY993L&gtm=45je6cb1v9245710549za208zd9245710549xf1&_p=1797306043121&gcd=13l3l3l3l1l
+    FAILED https://www.google-analytics.com/g/collect?v=2&tid=G-RRKYSY993L&gtm=45je6cb1v9245710549za208zd9245710549xf1&_p=1797306865917&gcd=13l3l3l3l1l
   outside sites: api.open-meteo.com, fonts.googleapis.com, fonts.gstatic.com, www.google-analytics.com, www.googletagmanager.com
+phone 404.html
+  script errors: 0
+  broken loads: 0
+  outside sites: 
 phone about.html
   script errors: 0
   broken loads: 1
-    FAILED https://www.google-analytics.com/g/collect?v=2&tid=G-RRKYSY993L&gtm=45je6cb1v9245710549za208zd9245710549xf1&_p=1797306046870&gcd=13l3l3l3l1l
+    FAILED https://www.google-analytics.com/g/collect?v=2&tid=G-RRKYSY993L&gtm=45je6cb1v9245710549za208zd9245710549xf1&_p=1797306872837&gcd=13l3l3l3l1l
   outside sites: api.open-meteo.com, fonts.googleapis.com, fonts.gstatic.com, www.google-analytics.com, www.googletagmanager.com
 phone architecturaldesign.html
   script errors: 0
-  broken loads: 1
-    FAILED https://www.google-analytics.com/g/collect?v=2&tid=G-RRKYSY993L&gtm=45je6cb1v9245710549za208zd9245710549xf1&_p=1797306050351&gcd=13l3l3l3l1l
+  broken loads: 2
+    FAILED https://www.google-analytics.com/g/collect?v=2&tid=G-RRKYSY993L&gtm=45je6cb1h1v9245710549za208zd9245710549xf1&_p=1797306876336&gcd=13l3l3l3l
+    FAILED https://api.open-meteo.com/v1/forecast?latitude=41.8781&longitude=-87.6298&current=weather_code,is_day
   outside sites: api.open-meteo.com, fonts.googleapis.com, fonts.gstatic.com, www.google-analytics.com, www.googletagmanager.com
 phone contact.html
   script errors: 0
   broken loads: 2
-    FAILED https://www.google-analytics.com/g/collect?v=2&tid=G-RRKYSY993L&gtm=45je6cb1v9245710549za208zd9245710549xf1&_p=1797306053839&gcd=13l3l3l3l1l
+    FAILED https://www.google-analytics.com/g/collect?v=2&tid=G-RRKYSY993L&gtm=45je6cb1v9245710549za208zd9245710549xf1&_p=1797306909754&gcd=13l3l3l3l1l
     FAILED https://api.open-meteo.com/v1/forecast?latitude=41.8781&longitude=-87.6298&current=weather_code,is_day
   outside sites: api.open-meteo.com, fonts.googleapis.com, fonts.gstatic.com, www.google-analytics.com, www.googletagmanager.com
 phone graphicdesign.html
   script errors: 0
-  broken loads: 2
-    FAILED https://www.google-analytics.com/g/collect?v=2&tid=G-RRKYSY993L&gtm=45je6cb1v9245710549za208zd9245710549xf1&_p=1797306087257&gcd=13l3l3l3l1l
-    FAILED https://api.open-meteo.com/v1/forecast?latitude=41.8781&longitude=-87.6298&current=weather_code,is_day
+  broken loads: 1
+    FAILED https://www.google-analytics.com/g/collect?v=2&tid=G-RRKYSY993L&gtm=45je6cb1v9245710549za208zd9245710549xf1&_p=1797306943185&gcd=13l3l3l3l1l
   outside sites: api.open-meteo.com, fonts.googleapis.com, fonts.gstatic.com, www.google-analytics.com, www.googletagmanager.com
 phone index.html
   script errors: 0
-  broken loads: 2
-    FAILED https://www.google-analytics.com/g/collect?v=2&tid=G-RRKYSY993L&gtm=45je6cb1v9245710549za208zd9245710549xf1&_p=1797306120650&gcd=13l3l3l3l1l
-    FAILED https://api.open-meteo.com/v1/forecast?latitude=41.8781&longitude=-87.6298&current=weather_code,is_day
+  broken loads: 1
+    FAILED https://www.google-analytics.com/g/collect?v=2&tid=G-RRKYSY993L&gtm=45je6cb1h1v9245710549za208zd9245710549xf1&_p=1797306946695&gcd=13l3l3l3l
   outside sites: api.open-meteo.com, fonts.googleapis.com, fonts.gstatic.com, www.google-analytics.com, www.googletagmanager.com
 phone interiordesign.html
   script errors: 0
   broken loads: 1
-    FAILED https://www.google-analytics.com/g/collect?v=2&tid=G-RRKYSY993L&gtm=45je6cb1v9245710549za208zd9245710549xf1&_p=1797306153860&gcd=13l3l3l3l1l
+    FAILED https://www.google-analytics.com/g/collect?v=2&tid=G-RRKYSY993L&gtm=45je6cb1v9245710549za208zd9245710549xf1&_p=1797306950096&gcd=13l3l3l3l1l
   outside sites: api.open-meteo.com, fonts.googleapis.com, fonts.gstatic.com, www.google-analytics.com, www.googletagmanager.com
 phone murals.html
   script errors: 0
-  broken loads: 1
-    FAILED https://www.google-analytics.com/g/collect?v=2&tid=G-RRKYSY993L&gtm=45je6cb1v9245710549za208zd9245710549xf1&_p=1797306157487&gcd=13l3l3l3l1l
+  broken loads: 2
+    FAILED https://www.google-analytics.com/g/collect?v=2&tid=G-RRKYSY993L&gtm=45je6cb1v9245710549za208zd9245710549xf1&_p=1797306953717&gcd=13l3l3l3l1l
+    FAILED https://api.open-meteo.com/v1/forecast?latitude=41.8781&longitude=-87.6298&current=weather_code,is_day
   outside sites: api.open-meteo.com, fonts.googleapis.com, fonts.gstatic.com, www.google-analytics.com, www.googletagmanager.com
 phone productdesign.html
   script errors: 0
-  broken loads: 1
-    FAILED https://www.google-analytics.com/g/collect?v=2&tid=G-RRKYSY993L&gtm=45je6cb1v9245710549za208zd9245710549xf1&_p=1797306161007&gcd=13l3l3l3l1l
+  broken loads: 2
+    FAILED https://www.google-analytics.com/g/collect?v=2&tid=G-RRKYSY993L&gtm=45je6cb1v9245710549za208zd9245710549xf1&_p=1797306987121&gcd=13l3l3l3l1l
+    FAILED https://api.open-meteo.com/v1/forecast?latitude=41.8781&longitude=-87.6298&current=weather_code,is_day
   outside sites: api.open-meteo.com, fonts.googleapis.com, fonts.gstatic.com, www.google-analytics.com, www.googletagmanager.com
 phone projects.html
   script errors: 0
