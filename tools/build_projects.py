@@ -85,7 +85,7 @@ B = [
       gal=['_home/img/m/apron-wall.jpg', '_home/img/m/apron-gse.jpg', '_home/img/m/apron-tile.jpg', '_home/img/m/apron-777.jpg', '_home/img/m/apron-bridges.jpg', '_home/img/m/apron-glazing.jpg'],
       short='A 1:200 airport apron for our studio wall, with magnetic planes, jet bridges and ground vehicles.',
       desc="A model I designed and 3D printed for the SCB aviation studio: aircraft stands at true 1:200 scale on a 5 ft wall, plus a third gate base built from a coworker's Rhino model. The floor prints in 12 numbered pieces that split along the stand lines, so the joints read as linework. Every plane, jet bridge and ground vehicle snaps onto hidden magnets, so the stands can be set up for different aircraft. Shown here with the vehicle set and print previews.",
-      facts=[('Scale', '1:200'), ('Printed', '22 plates, about 328 printer hours, 3.6 kg of PLA'), ('Parts', 'Magnetic planes, jet bridges and 16 kinds of ground vehicles'), ('Where', 'SCB Studio 2, Chicago')]),
+      facts=[('Scale', '1:200'), ('Printed', '22 plates, about 328 printer hours, 3.6 kg of PLA'), ('Parts', 'Magnetic planes, jet bridges and 16 kinds of ground vehicles'), ('Built for', 'SCB Studio 2')]),
  dict(id='qr-city', title='QR City', group='Side builds', chip='LIVE', img='_home/img/m/qr-city.png',
       short='Scan the code and a 3D city pops up, with a Chicago L train on a loop.',
       desc='A QR code that builds itself into a little city you can spin. The code in the picture is real: scan it with your phone to try it. Anyone can save their own or embed it.',
