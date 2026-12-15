@@ -44,7 +44,7 @@ WHERE = {
  'vet-ground-up': ['aus'], 'vet-addition': ['aus'], 'private-school': ['aus'],
  'jp-dental': ['lea'], 'hope': ['dal'], 'office-suites': ['rr'], 'fontaine': ['bry'],
  'home-addition': ['naus'], 'tea-house': ['wlh'], 'kitchen-reno': ['wood'], 'woodlands-flip': ['wood'],
- 'early-castiglion': ['cf'], 'early-la-posta': ['cf'], 'early-nyeri': ['nye'],
+ 'early-castiglion': ['tamu'], 'early-la-posta': ['tamu'], 'early-nyeri': ['tamu'],  # his ask Dec 14: tag as College Station
  'little-ord': ['ord'], 'small-chicago': ['chi'], 'studio2': ['chi'],
  'bloom': ['tamu'], 'smoke': ['uh'],
 }
@@ -240,7 +240,7 @@ PEXTRA = """
 page = HEAD % dict(title='Projects · Alexander Karshis', desc='Projects by Alexander Karshis: architecture, products and side builds, on a map of where they are.', r='', css=CSS % dict(r=''), extra=PEXTRA)
 page += """<main>
 <div class="wrap top"><div class="kick">Alexander Karshis · %d projects</div><h1>Projects</h1>
-<p class="lede">Buildings, products and side builds. The map shows where they are. Scroll and it follows along, or tap a pin.</p>
+<p class="lede">Buildings, products and side builds. The map shows where they are. The pins light up as you scroll, or tap a pin to jump to its project.</p>
 <div class="jump">%s</div></div>
 <div class="mapbox"><div id="map" role="region" aria-label="Map of project locations"></div><div class="now" id="now" aria-live="polite">ALL PROJECTS</div></div>
 <div class="wrap">%s</div>
@@ -252,7 +252,7 @@ const PINS=%s,PLACES=%s,T=%s;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const map=kdMap('map');
 const all=Object.values(PLACES).map(p=>[p.lat,p.lon]);const allB=L.latLngBounds(all);
-map.fitBounds(allB,{padding:[24,24]});
+map.fitBounds(allB,{padding:[28,28]});addEventListener('resize',()=>map.fitBounds(allB,{padding:[28,28],animate:false}));
 const mk={};
 for(const [k,p] of Object.entries(PLACES)){
   mk[k]=L.circleMarker([p.lat,p.lon],{radius:7,color:'#fff',weight:2,fillColor:'#0115a8',fillOpacity:1}).addTo(map)
@@ -266,8 +266,6 @@ function show(id){if(id===cur)return;cur=id;
   for(const [k,p] of Object.entries(PLACES)){const on=id&&p.ids.includes(id);mk[k].setStyle({radius:on?11:7,fillColor:on?'#fbfd54':'#0115a8',color:on?'#0b1033':'#fff'});if(on)mk[k].bringToFront()}
   const pts=id&&PINS[id]||[];
   now.textContent=id?(T[id]+(pts.length?'':' · not on the map')).toUpperCase():'ALL PROJECTS';
-  const b=pts.length?L.latLngBounds(pts):allB;
-  map.flyToBounds(b,{padding:[40,40],maxZoom:pts.length?6:6,animate:!reduce,duration:.8});
 }
 const cards=[...document.querySelectorAll('.card')];
 const io=new IntersectionObserver(es=>{const v=es.filter(e=>e.isIntersecting);if(v.length)show(v[0].target.dataset.id)},{rootMargin:'-62%% 0px -30%% 0px'});
