@@ -43,6 +43,8 @@ PL = {
  'lew': ("Lewisville, Texas", 33.0462, -96.9942),
  'mck': ("McKinney, Texas", 33.1972, -96.6398),
  'wfw': ("West Fort Worth, Texas", 32.7596, -97.4581),
+ 'apo': ("Orlando North (Apopka), Florida", 28.6934, -81.5322),
+ 'nap': ("Naples, Florida", 26.1420, -81.7948),
  'cf': ("Castiglion Fiorentino, Italy", 43.3436, 11.9216),
  'nye': ("Nyeri County, Kenya", -0.4201, 36.9476),
 }
@@ -53,7 +55,8 @@ WHERE = {
  'jp-dental': ['lea'], 'hope': ['dal'], 'office-suites': ['rr'], 'fontaine': ['bry'],
  'home-addition': ['naus'], 'tea-house': ['wlh'], 'kitchen-reno': ['wood'], 'woodlands-flip': ['wood'],
  'early-castiglion': ['tamu'], 'early-la-posta': ['tamu'], 'early-nyeri': ['tamu'],  # his ask Dec 14: tag as College Station
- 'picklr': ['bur', 'dan', 'wfd', 'aus', 'rr', 'sat', 'den', 'hur', 'lew', 'mck', 'wfw'],  # his word Dec 14: the Boston-area and Texas clubs; list from a Picklr locations directory
+ 'picklr': ['bur', 'dan', 'wfd', 'aus', 'rr', 'sat', 'den', 'hur', 'lew', 'mck', 'wfw', 'apo', 'nap'],  # his word Dec 14: the Boston-area and Texas clubs; list from a Picklr locations directory
+ 'qr-city': ['chi'], 'field-set': ['chi'], 'grippy': ['chi'],  # his ask Dec 14: made in Chicago
  'little-ord': ['ord'], 'small-chicago': ['chi'], 'studio2': ['chi'],
  'bloom': ['tamu'], 'smoke': ['uh'],
 }
@@ -365,6 +368,8 @@ for base in (HOME, SITE):
     for f in os.listdir(LIBSRC):
         shutil.copy(os.path.join(LIBSRC, f), os.path.join(base, '_home', 'lib', f))
     for name, s in out.items():
+        canon = '<link rel="canonical" href="https://karshisdesigns.com/%s"><meta property="og:url" content="https://karshisdesigns.com/%s">' % (name, name)
+        s = s.replace('</title>', '</title>' + canon, 1)
         if base == SITE: s = s.replace('<head>', '<head>' + CSP, 1)
         open(os.path.join(base, name), 'w', encoding='utf-8').write(s)
 # every local file a page points at must exist
@@ -377,3 +382,11 @@ for name, s in out.items():
         if not os.path.exists(pth) and not os.path.exists(os.path.join(pth, 'index.html')): missing.add((name, u))
 print(len(out), 'pages;', len(L), 'projects;', len(places), 'places')
 for m in sorted(missing): print('MISSING', *m)
+
+# sitemap: add the Projects page and the project pages
+sm_path = os.path.join(SITE, 'sitemap.xml')
+sm = open(sm_path, encoding='utf-8').read()
+sm = re.sub(r'\s*<url><loc>https://karshisdesigns.com/(?:projects\.html|p/[^<]+)</loc>.*?</url>', '', sm)
+add = ''.join('\n  <url><loc>https://karshisdesigns.com/%s</loc><lastmod>2026-12-15</lastmod><priority>%s</priority></url>' % (n, '0.9' if n == 'projects.html' else '0.6') for n in sorted(out, key=lambda n: (n != 'projects.html', n)))
+sm = sm.replace('\n</urlset>', add + '\n</urlset>')
+open(sm_path, 'w', encoding='utf-8').write(sm)

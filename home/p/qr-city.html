@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>QR City · Alexander Karshis</title>
+<title>QR City · Alexander Karshis</title><link rel="canonical" href="https://karshisdesigns.com/p/qr-city.html"><meta property="og:url" content="https://karshisdesigns.com/p/qr-city.html">
 <meta name="description" content="Scan the code and a 3D city pops up, with a Chicago L train on a loop.">
 <meta property="og:title" content="QR City · Alexander Karshis">
 <meta property="og:description" content="Scan the code and a 3D city pops up, with a Chicago L train on a loop.">
@@ -81,7 +81,7 @@ footer b{color:var(--ink);font:600 18px/1 var(--disp);margin-right:auto}
 <div class="wrap"><div class="hero"><img src="../_home/img/m/qr-city.png" alt="QR City"></div>
 
 <div id="tryhere"></div>
-<div class="body"><div><p>A QR code that builds itself into a little city you can spin. The code in the picture is real: scan it with your phone to try it. Anyone can save their own or embed it.</p></div><div><dl class="kv"><div><dt>Try it</dt><dd>Scan the code or open the link</dd></div></dl></div></div>
+<div class="body"><div><p>A QR code that builds itself into a little city you can spin. The code in the picture is real: scan it with your phone to try it. Anyone can save their own or embed it.</p></div><div><dl class="kv"><div><dt>Try it</dt><dd>Scan the code or open the link</dd></div><div><dt>Where</dt><dd>Chicago</dd></div></dl><div id="mini" role="region" aria-label="Map"></div></div></div>
 <nav class="pn" aria-label="More projects"><a href="small-chicago.html"><span>← PREVIOUS</span><b>Small Chicago</b></a><a href="field-set.html"><span>NEXT →</span><b>Field Set</b></a></nav>
 </div>
 </main>
@@ -99,6 +99,7 @@ function kdMap(el,opt){
 }
 </script>
 <script>
+const P=[{"name": "Chicago", "lat": 41.8781, "lon": -87.6298}];const m=kdMap('mini',{zoomControl:false});const b=L.latLngBounds(P.map(p=>[p.lat,p.lon]));m.fitBounds(b,{padding:[30,30],maxZoom:4});P.forEach(p=>L.circleMarker([p.lat,p.lon],{radius:8,color:'#0b1033',weight:2,fillColor:'#fbfd54',fillOpacity:1}).addTo(m).bindTooltip(p.name));
 document.getElementById('trybtn').onclick=e=>{const t=document.getElementById('tryhere');t.innerHTML='<iframe class="try" title="QR City" loading="lazy" allow="fullscreen"></iframe>';t.firstChild.src=e.currentTarget.dataset.src;e.currentTarget.remove();t.scrollIntoView({behavior:'smooth',block:'nearest'})};
 </script>
 </body></html>

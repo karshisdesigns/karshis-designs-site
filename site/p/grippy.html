@@ -3,7 +3,7 @@
 <head><meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co"/><meta name="referrer" content="strict-origin-when-cross-origin"/>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grippy · Alexander Karshis</title>
+<title>Grippy · Alexander Karshis</title><link rel="canonical" href="https://karshisdesigns.com/p/grippy.html"><meta property="og:url" content="https://karshisdesigns.com/p/grippy.html">
 <meta name="description" content="A 3D-printed, hand-finished case that keeps a slippery bottle in hand. The QMM flagship.">
 <meta property="og:title" content="Grippy · Alexander Karshis">
 <meta property="og:description" content="A 3D-printed, hand-finished case that keeps a slippery bottle in hand. The QMM flagship.">
@@ -81,7 +81,7 @@ footer b{color:var(--ink);font:600 18px/1 var(--disp);margin-right:auto}
 <div class="wrap"><div class="hero"><img src="../_home/img/grippy.jpg" alt="Grippy"></div>
 
 <div id="tryhere"></div>
-<div class="body"><div><p>A 3D-printed, hand-finished case that keeps a slippery bottle in hand. The QMM flagship.</p></div><div><dl class="kv"><div><dt>Role</dt><dd>Product design and fabrication</dd></div><div><dt>Type</dt><dd>3D printed accessory</dd></div></dl></div></div>
+<div class="body"><div><p>A 3D-printed, hand-finished case that keeps a slippery bottle in hand. The QMM flagship.</p></div><div><dl class="kv"><div><dt>Role</dt><dd>Product design and fabrication</dd></div><div><dt>Type</dt><dd>3D printed accessory</dd></div><div><dt>Where</dt><dd>Chicago</dd></div></dl><div id="mini" role="region" aria-label="Map"></div></div></div>
 <nav class="pn" aria-label="More projects"><a href="smoke.html"><span>← PREVIOUS</span><b>Smoke alarm</b></a><a href="early-tom-daley-house.html"><span>NEXT →</span><b>Tom Daley House</b></a></nav>
 </div>
 </main>
@@ -99,5 +99,6 @@ function kdMap(el,opt){
 }
 </script>
 <script>
+const P=[{"name": "Chicago", "lat": 41.8781, "lon": -87.6298}];const m=kdMap('mini',{zoomControl:false});const b=L.latLngBounds(P.map(p=>[p.lat,p.lon]));m.fitBounds(b,{padding:[30,30],maxZoom:4});P.forEach(p=>L.circleMarker([p.lat,p.lon],{radius:8,color:'#0b1033',weight:2,fillColor:'#fbfd54',fillOpacity:1}).addTo(m).bindTooltip(p.name));
 </script>
 </body></html>
