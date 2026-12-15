@@ -91,6 +91,9 @@ html.embed .row,html.embed .chips,html.embed .acts,html.embed .embedbox,html.emb
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
+(function(){let ok=false;try{const c=document.createElement('canvas');ok=!!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){}
+if(!ok&&new URLSearchParams(location.search).get('auto')==='1'){try{parent.postMessage({kd:'qrcity-fail'},location.origin)}catch(e){}}})();
+addEventListener('error',()=>{if(new URLSearchParams(location.search).get('auto')==='1'){try{parent.postMessage({kd:'qrcity-fail'},location.origin)}catch(e){}}});
 // ---------- cities ----------
 const DAY = {bg:'#ebebe8', dark:['#0f0f0f','#262626','#1a1a1a'], light:'#ffffff', plinth:'#161616', ground:'#f3f3f1', wall:'#ffffff', roof:'#ffffff', tex:'model', hs:1, glassCore:true, setback:true, edges:'#7a7a7a', tree:'#ffffff', lawn:'#d5e2c5', river:'#4f8f8a', lake:'#7eaec4', hemi:[.78,'#ffffff','#a9a9a4'], sun:[.85,'#ffffff']};
 const NIGHT = {bg:'#0b1020', sky:'radial-gradient(120% 90% at 50% 105%,#3a3358 0%,#1a1c34 38%,#080b16 75%)', dark:['#141c33','#22305a','#1b2647'], light:'#eef0f6', plinth:'#05070c', ground:'#15171d', wall:'#181a21', roof:'#1a1c23', tex:'night', glassCore:false, edges:null, tree:'#14201a', lawn:'#121a15', river:'#13222e', lake:'#16263a', hemi:[.32,'#6e7fb6','#0a0b10'], sun:[.3,'#9fb2ff']};
