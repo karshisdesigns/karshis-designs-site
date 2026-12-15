@@ -35,6 +35,14 @@ PL = {
  'wood': ("The Woodlands, Houston", 30.1658, -95.4613),
  'tamu': ("Texas A&M, College Station", 30.6187, -96.3365),
  'uh': ("University of Houston", 29.7199, -95.3422),
+ 'bur': ("Burlington, Massachusetts", 42.5048, -71.1956),
+ 'dan': ("Danvers, Massachusetts", 42.5751, -70.9300),
+ 'wfd': ("Westfield, Massachusetts", 42.1251, -72.7495),
+ 'den': ("Denton, Texas", 33.2148, -97.1331),
+ 'hur': ("Hurst, Texas", 32.8235, -97.1706),
+ 'lew': ("Lewisville, Texas", 33.0462, -96.9942),
+ 'mck': ("McKinney, Texas", 33.1972, -96.6398),
+ 'wfw': ("West Fort Worth, Texas", 32.7596, -97.4581),
  'cf': ("Castiglion Fiorentino, Italy", 43.3436, 11.9216),
  'nye': ("Nyeri County, Kenya", -0.4201, 36.9476),
 }
@@ -45,6 +53,7 @@ WHERE = {
  'jp-dental': ['lea'], 'hope': ['dal'], 'office-suites': ['rr'], 'fontaine': ['bry'],
  'home-addition': ['naus'], 'tea-house': ['wlh'], 'kitchen-reno': ['wood'], 'woodlands-flip': ['wood'],
  'early-castiglion': ['tamu'], 'early-la-posta': ['tamu'], 'early-nyeri': ['tamu'],  # his ask Dec 14: tag as College Station
+ 'picklr': ['bur', 'dan', 'wfd', 'aus', 'rr', 'sat', 'den', 'hur', 'lew', 'mck', 'wfw'],  # his word Dec 14: the Boston-area and Texas clubs; list from a Picklr locations directory
  'little-ord': ['ord'], 'small-chicago': ['chi'], 'studio2': ['chi'],
  'bloom': ['tamu'], 'smoke': ['uh'],
 }
@@ -114,6 +123,14 @@ L += early
 for e in L:
     e['places'] = [dict(k=k, name=PL[k][0], lat=PL[k][1], lon=PL[k][2]) for k in WHERE.get(e['id'], [])]
     e['where'] = ' · '.join(x['name'] for x in e['places'])
+    if len(e['places']) > 3:
+        st = []
+        for x in e['places']:
+            t = x['name'].split(', ')[-1]
+            if t not in st: st.append(t)
+        e['where_short'] = '%d places in %s' % (len(e['places']), ' and '.join(st))
+    else:
+        e['where_short'] = e['where']
     e['facts'] = [f for f in e['facts'] if f[1]] + ([('Where', e['where'])] if e['where'] else [])
 GROUPS = []
 for e in L:
@@ -208,7 +225,7 @@ for g in GROUPS:
     cards.append('<section class="grp" id="g-%s"><h2>%s</h2><div class="cards">' % (E(re.sub(r'\W+', '-', g.lower()).strip('-')), E('Early work' if g.startswith('Early') else g)))
     for e in items:
         cards.append('<a class="card" id="%(id)s" href="p/%(id)s.html" data-id="%(id)s"><div class="ph"><img src="%(img)s" alt="" loading="lazy">%(chip)s</div><div class="bd"><h3>%(t)s</h3><p>%(s)s</p><span class="pl">%(w)s</span></div></a>' % dict(
-            id=E(e['id']), img=E(e['img']), chip=chip(e), t=E(e['title']), s=E(e['short']), w=E(e['where'] or 'Not on the map')))
+            id=E(e['id']), img=E(e['img']), chip=chip(e), t=E(e['title']), s=E(e['short']), w=E(e['where_short'] or 'Not on the map')))
     cards.append('</div></section>')
 pins = {e['id']: [[x['lat'], x['lon']] for x in e['places']] for e in L}
 places = {}
@@ -221,6 +238,7 @@ PEXTRA = """
 .mapbox{position:sticky;top:64px;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 #map{height:min(42vh,420px);min-height:240px}
 @media(max-width:700px){#map{height:34vh;min-height:200px}}
+.leaflet-tooltip.lbl{background:#fbfd54;color:#0b1033;border:1.5px solid #0b1033;border-radius:2px;box-shadow:none;font:600 12px/1.2 var(--mono);letter-spacing:.04em;padding:3px 6px}.leaflet-tooltip.lbl:before{display:none}
 .now{position:absolute;left:12px;bottom:12px;z-index:500;pointer-events:none;background:#0b1033;color:#fff;font:500 11px/1.3 var(--mono);letter-spacing:.1em;padding:8px 10px;border-radius:2px;max-width:calc(100% - 24px)}
 .grp{padding-top:40px}
 .cards{display:grid;gap:18px;margin-top:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
@@ -248,7 +266,7 @@ page += """<main>
 """ % (len(L), ''.join('<a href="#g-%s">%s</a>' % (re.sub(r'\W+', '-', g.lower()).strip('-'), E('Early work' if g.startswith('Early') else g)) for g in GROUPS), ''.join(cards))
 page += FOOT % dict(r='')
 page += """<script>
-const PINS=%s,PLACES=%s,T=%s;
+const PINS=%s,PLACES=%s,T=%s,WS=%s;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const map=kdMap('map');
 const all=Object.values(PLACES).map(p=>[p.lat,p.lon]);const allB=L.latLngBounds(all);
@@ -259,13 +277,14 @@ for(const [k,p] of Object.entries(PLACES)){
    .bindTooltip(p.name+' · '+p.ids.length+(p.ids.length>1?' projects':' project'))
    .on('click',()=>{const el=document.getElementById(p.ids[0]);el&&el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})});
 }
-const now=document.getElementById('now');let cur=null;
+const now=document.getElementById('now');let cur=null;const labels=L.layerGroup().addTo(map);
 function show(id){if(id===cur)return;cur=id;
   document.querySelectorAll('.card.on').forEach(c=>c.classList.remove('on'));
   const c=id&&document.getElementById(id);c&&c.classList.add('on');
-  for(const [k,p] of Object.entries(PLACES)){const on=id&&p.ids.includes(id);mk[k].setStyle({radius:on?11:7,fillColor:on?'#fbfd54':'#0115a8',color:on?'#0b1033':'#fff'});if(on)mk[k].bringToFront()}
-  const pts=id&&PINS[id]||[];
-  now.textContent=id?(T[id]+(pts.length?'':' · not on the map')).toUpperCase():'ALL PROJECTS';
+  labels.clearLayers();
+  for(const [k,p] of Object.entries(PLACES)){const on=id&&p.ids.includes(id);mk[k].setStyle({radius:on?11:7,fillColor:on?'#fbfd54':'#0115a8',color:on?'#0b1033':'#fff'});
+    if(on){mk[k].bringToFront();L.tooltip({permanent:true,direction:'right',offset:[12,0],className:'lbl',interactive:false}).setLatLng([p.lat,p.lon]).setContent(p.name).addTo(labels)}}
+  now.textContent=id?(T[id]+' · '+(WS[id]||'not on the map')).toUpperCase():'ALL PROJECTS';
 }
 const cards=[...document.querySelectorAll('.card')];
 const io=new IntersectionObserver(es=>{const v=es.filter(e=>e.isIntersecting);if(v.length)show(v[0].target.dataset.id)},{rootMargin:'-62%% 0px -30%% 0px'});
@@ -273,7 +292,7 @@ cards.forEach(c=>io.observe(c));
 addEventListener('scroll',()=>{if(scrollY<120&&cur)show(null)},{passive:true});
 </script>
 </body></html>
-""" % (json.dumps(pins), json.dumps(places), json.dumps(TITLES))
+""" % (json.dumps(pins), json.dumps(places), json.dumps(TITLES), json.dumps({e['id']: e['where_short'] for e in L}))
 out = {'projects.html': page}
 
 # ---------- one page per project ----------
