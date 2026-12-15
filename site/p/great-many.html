@@ -83,7 +83,7 @@ footer b{color:var(--ink);font:600 18px/1 var(--disp);margin-right:auto}
 <div class="wrap"><div class="hero"><img src="../_home/img/a/great-many.jpg" alt="The Great Many, 3 locations"></div>
 
 <div id="tryhere"></div>
-<div class="body"><div><p>Hair restoration clinic rollout. Construction document sets and site visits through permit for three locations.</p></div><div><dl class="kv"><div><dt>Role</dt><dd>Project designer</dd></div><div><dt>Year</dt><dd>2024–25</dd></div><div><dt>Tools</dt><dd>Revit</dd></div></dl></div></div>
+<div class="body"><div><p>Hair restoration clinic rollout. Construction document sets and site visits through permit for three locations.</p></div><div><dl class="kv"><div><dt>Role</dt><dd>Project designer</dd></div><div><dt>Year</dt><dd>2024–25</dd></div><div><dt>Tools</dt><dd>Revit</dd></div><div><dt>Where</dt><dd>Chicago · New York City</dd></div></dl><div id="mini" role="region" aria-label="Map"></div></div></div>
 <nav class="pn" aria-label="More projects"><a href="joe-juice.html"><span>← PREVIOUS</span><b>Joe &amp; The Juice, 2 locations</b></a><a href="toast.html"><span>NEXT →</span><b>Toast, 2 locations</b></a></nav>
 </div>
 </main>
@@ -101,5 +101,6 @@ function kdMap(el,opt){
 }
 </script>
 <script>
+const P=[{"name": "Chicago", "lat": 41.8781, "lon": -87.6298}, {"name": "New York City", "lat": 40.7128, "lon": -74.006}];const m=kdMap('mini',{zoomControl:false});const b=L.latLngBounds(P.map(p=>[p.lat,p.lon]));m.fitBounds(b,{padding:[30,30],maxZoom:4});P.forEach(p=>L.circleMarker([p.lat,p.lon],{radius:8,color:'#0b1033',weight:2,fillColor:'#fbfd54',fillOpacity:1}).addTo(m).bindTooltip(p.name));
 </script>
 </body></html>

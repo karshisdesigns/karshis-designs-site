@@ -45,6 +45,9 @@ PL = {
  'wfw': ("West Fort Worth, Texas", 32.7596, -97.4581),
  'apo': ("Orlando North (Apopka), Florida", 28.6934, -81.5322),
  'nap': ("Naples, Florida", 26.1420, -81.7948),
+ 'bos': ("Boston, Massachusetts", 42.3601, -71.0589),
+ 'hou': ("Houston, Texas", 29.7604, -95.3698),
+ 'cstx': ("College Station, Texas", 30.6280, -96.3344),
  'cf': ("Castiglion Fiorentino, Italy", 43.3436, 11.9216),
  'nye': ("Nyeri County, Kenya", -0.4201, 36.9476),
 }
@@ -57,6 +60,7 @@ WHERE = {
  'early-castiglion': ['tamu'], 'early-la-posta': ['tamu'], 'early-nyeri': ['tamu'],  # his ask Dec 14: tag as College Station
  'picklr': ['bur', 'dan', 'wfd', 'aus', 'rr', 'sat', 'den', 'hur', 'lew', 'mck', 'wfw', 'apo', 'nap'],  # his word Dec 14: the Boston-area and Texas clubs; list from a Picklr locations directory
  'qr-city': ['chi'], 'field-set': ['chi'], 'grippy': ['chi'],  # his ask Dec 14: made in Chicago
+ 'glowbar': ['nyc', 'bos'], 'great-many': ['chi', 'nyc'], 'custom-millwork': ['aus'], 'early-apartments': ['cstx'], 'hydralamp': ['hou'],  # his words Dec 15
  'little-ord': ['ord'], 'apron-wall': ['chi'], 'studio2': ['chi'],
  'bloom': ['tamu'], 'smoke': ['uh'],
 }
