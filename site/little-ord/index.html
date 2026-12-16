@@ -30,6 +30,43 @@ html,body{margin:0;height:100%;background:#d9e0e4;font-family:system-ui,-apple-s
   var A = SB + "/storage/v1/object/public/little-ord/site/v6a/";
   var PAGE = "index_j.html";
   window.LITTLE_ORD_CONFIG = { api: SB + "/functions/v1/little-ord/", assets: A, city: A + "tiles_city_ink3/", nightTiles: A + "tiles_city_night_ink/" };
+  /* Calmer lights (Dec 16, 2026): the blinking and flashing lights ran fast enough to feel harsh.
+     Each rule slows or softens one of them. A rule is applied only when it matches exactly once,
+     so if the source changes the original script simply loads as before. */
+  var CALM = {
+    "j/sky.js": [
+      // approach "rabbit" flashers: one run every ~1.7 s instead of twice a second, smaller and dimmer
+      [/t\s*=\s*frac\(\s*T\s*\*\s*2\s*\)/, "t = frac(T * 0.6)"],
+      [/r\s*=\s*px\s*\*\s*\(\s*j\s*\?\s*4\.5\s*:\s*7\.5\s*\)\s*\+\s*2/, "r = px * (j ? 3.4 : 5) + 2"],
+      [/g\.globalAlpha\s*=\s*n\s*\*\s*\(\s*j\s*\?\s*0\.5\s*:\s*1\s*\)/, "g.globalAlpha = n * (j ? 0.3 : 0.6)"]
+    ],
+    "j/app.js": [
+      // aircraft beacons, strobes and vehicle ambers: one cycle every ~2.6 s instead of 1.1 s
+      [/ph\s*=\s*reduced\(\)\s*\?\s*0\.5\s*:\s*t\s*%\s*1\.1/, "ph = reduced() ? 0.5 : (t / 2.4) % 1.1"],
+      // white wingtip strobes: smaller glow
+      [/clamp\(\s*k\s*\*\s*3\.4\s*,\s*4\s*,\s*13\s*\)/, "clamp(k * 2.2, 3, 8)"]
+    ],
+    "j/airops.js": [
+      // snow crew beacons: about half a turn per second instead of 1.3
+      [/frac\(\s*wall\s*\*\s*1\.3\s*\+\s*seed\s*\)/, "frac(wall * 0.5 + seed)"]
+    ]
+  };
+  var calmDone = window.LITTLE_ORD_CALM = {};
+  async function calmText(src) {
+    var rules = CALM[src.split("?")[0]];
+    if (!rules) return null;
+    try {
+      var r = await fetch(A + src);
+      if (!r.ok) return null;
+      var txt = await r.text(), n = 0;
+      rules.forEach(function (rule) {
+        var g = new RegExp(rule[0].source, "g"), m = txt.match(g);
+        if (m && m.length === 1) { txt = txt.replace(rule[0], rule[1]); n++; }
+      });
+      calmDone[src] = n + "/" + rules.length;
+      return n ? txt + "\n//# sourceURL=" + A + src : null;
+    } catch (e) { return null; }
+  }
   try {
     var res = await fetch(A + PAGE);
     if (!res.ok) throw new Error("HTTP " + res.status);
@@ -48,11 +85,25 @@ html,body{margin:0;height:100%;background:#d9e0e4;font-family:system-ui,-apple-s
     document.body.className = doc.body.className;
     document.body.innerHTML = doc.body.innerHTML;
     for (var i = 0; i < scripts.length; i++) {
+      var calm = await calmText(scripts[i]);
+      if (calm) {
+        var cs = document.createElement("script");
+        cs.textContent = calm;
+        document.body.appendChild(cs);
+        continue;
+      }
       await new Promise(function (ok, bad) {
         var s = document.createElement("script");
         s.src = A + scripts[i]; s.onload = ok; s.onerror = function () { bad(new Error("script " + scripts[i])); };
         document.body.appendChild(s);
       });
+    }
+    if (/[?&]calmcheck\b/.test(location.search)) {
+      var note = document.createElement("div");
+      note.setAttribute("role", "status");
+      note.style.cssText = "position:fixed;left:8px;bottom:8px;z-index:99999;background:#fff;color:#222;font:12px system-ui;padding:4px 8px;border-radius:6px";
+      note.textContent = "Calm lights: " + JSON.stringify(calmDone);
+      document.body.appendChild(note);
     }
   } catch (e) {
     var b = document.getElementById("boot") || document.body.appendChild(document.createElement("div"));
