@@ -1,0 +1,19 @@
+name: Loader test (temporary)
+on:
+  push:
+    branches: [loader-test]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: |
+          npm init -y >/dev/null
+          npm install playwright@1.49.1 >/dev/null
+          npx playwright install --with-deps webkit >/dev/null
+          rm -rf /tmp/old && cp -r site /tmp/old && cp .loader-test/old-index.html /tmp/old/index.html
+          node .loader-test/test.js /tmp/old OLD
+          node .loader-test/test.js site NEW
