@@ -50,7 +50,7 @@ html,body{margin:0;height:100%;background:#d9e0e4;font-family:system-ui,-apple-s
       // the city's edge: away from O'Hare the clouds feather in over several km with a ragged edge,
       // so the map dissolves into the night instead of ending as a hard rectangle (near O'Hare it stays as before)
       [/c\s*=\s*1\s*-\s*smooth\(\s*300\s*,\s*1000\s*,\s*ins\s*\+\s*w\s*\)\s*;\s*c\s*=\s*Math\.max\(\s*c\s*,\s*1\s*-\s*smooth\(\s*60\s*,\s*420\s*,\s*ins\s*\)\s*\)\s*;/,
-        "var fw = smooth(5000, 14000, Math.hypot(x, y)); w *= 1 + 2.2 * fw; c = 1 - smooth(300 + 2200 * fw, 1000 + 5200 * fw, ins + w); c = Math.max(c, 1 - smooth(60 + 300 * fw, 420 + 1800 * fw, ins));"],
+        "var fw = smooth(5000, 14000, Math.hypot(x, y)); w = w * (1 + 2.2 * fw) + (fbm(x / 9000 + 5, y / 9000 + 3, 41, 3, 0) - 0.5) * 7000 * fw; c = 1 - smooth(300 + 1700 * fw, 1000 + 4000 * fw, ins + w); c = Math.max(c, 1 - smooth(60 + 300 * fw, 420 + 1800 * fw, ins));"],
       // and the cloud pass is only skipped when the screen is clear of that wider edge
       [/insideCity\(\s*cam\.x\s*\+\s*hw\s*,\s*cam\.y\s*\+\s*hh\s*\)\s*\)\s*>\s*2200/,
         "insideCity(cam.x + hw, cam.y + hh)) > 2200 + 7600 * smooth(5000, 14000, Math.hypot(Math.abs(cam.x) + hw, Math.abs(cam.y) + hh))"],
