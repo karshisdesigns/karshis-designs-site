@@ -33,7 +33,9 @@ h2{font:600 clamp(30px,4.4vw,48px)/1.05 var(--disp);letter-spacing:-.015em;margi
 
 /* loader */
 #board{position:fixed;inset:0;z-index:60;background:#00063f;color:#fff;display:grid;place-items:center;transition:transform .5s cubic-bezier(.7,0,.2,1)}
-#board.gone{transform:translateY(-100%)}
+#board.gone{transform:translateY(-100%);pointer-events:none}
+#board.auto{animation:kdgo .5s cubic-bezier(.7,0,.2,1) 5s forwards}
+@keyframes kdgo{to{transform:translateY(-100%);visibility:hidden;pointer-events:none}}
 #board .in{display:grid;gap:18px;justify-items:center;padding:20px}
 .flaps{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:min(92vw,820px)}
 .flaps .sp{flex-basis:100%;height:0}
@@ -44,7 +46,6 @@ h2{font:600 clamp(30px,4.4vw,48px)/1.05 var(--disp);letter-spacing:-.015em;margi
 .meta{font:500 11px/1 var(--mono);letter-spacing:.16em;color:rgba(255,255,255,.65)}
 .bar{width:min(320px,70vw);height:2px;background:rgba(255,255,255,.15)}
 .bar i{display:block;height:100%;width:0;background:var(--y)}
-#skip{position:absolute;bottom:24px;background:none;border:0;color:rgba(255,255,255,.65);font:500 11px var(--mono);letter-spacing:.14em;min-height:44px;padding:0 12px}
 
 /* flight path progress */
 .path{position:fixed;left:0;right:0;top:0;height:3px;z-index:30;pointer-events:none}
@@ -250,9 +251,8 @@ footer a{color:var(--ink)}
 <link rel="canonical" href="https://karshisdesigns.com/"><meta property="og:url" content="https://karshisdesigns.com/"><meta property="og:site_name" content="Karshis Designs"><meta property="og:image" content="https://karshisdesigns.com/_home/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Glowbar treatment room in Chicago, a Karshis Designs project"><meta name="twitter:image" content="https://karshisdesigns.com/_home/img/share.jpg"><meta name="robots" content="index, follow, max-image-preview:large">
 </head>
 <body>
-<div id="board" role="status" aria-label="Loading Karshis Designs">
+<div id="board" class="auto" role="status" aria-label="Loading Karshis Designs">
 <div class="in"><div class="meta">DEPARTURES · ORD · CHICAGO</div><div class="flaps" id="flaps" aria-hidden="true"></div><div class="meta">FLIGHT KD101 · NOW BOARDING</div><div class="bar"><i id="prog"></i></div></div>
-<button id="skip">SKIP</button>
 </div>
 <div class="sky" aria-hidden="true"><div class="g"></div><svg viewBox="0 0 1000 3000" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M-60 120C320 260 640 160 1060 420"/><path vector-effect="non-scaling-stroke" d="M1060 700C700 820 260 900 -60 1260"/><path vector-effect="non-scaling-stroke" d="M-60 1500C380 1580 700 1820 1060 1760"/><path vector-effect="non-scaling-stroke" d="M1060 2150C640 2180 300 2420 -60 2600"/><path vector-effect="non-scaling-stroke" d="M120 2950C300 2700 760 2640 1060 2860"/></svg></div>
 <div class="path" aria-hidden="true"><i id="pathbar"></i><svg id="plane" width="20" height="20" viewBox="0 0 24 24"><path fill="currentColor" style="color:var(--acc)" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" transform="rotate(90 12 12)"/></svg></div>
@@ -353,23 +353,35 @@ const nm=p=>NAME[p.id]||p.title;
 const CARD={'vet-ground-up':'slide-vet.jpg','private-school':'slide-school.jpg'};
 const img=p=>CARD[p.id]?'_home/img/s/'+CARD[p.id]:D.shots[p.id]?'_home/img/s/'+D.shots[p.id][0]:'_home/img/a/'+p.id+'.jpg';
 
-/* loader, every visit, about 2.5 seconds */
+/* loader, every visit, about 2.5 seconds and never more than 4.
+   Timers back up the animation frames, so a busy or throttled phone still gets in,
+   and the CSS fallback on #board.auto lifts it at 5 seconds even if scripts stall. */
 const board=$('#board'),flaps=$('#flaps'),prog=$('#prog');
 let preN=0,preD=0;const pre=p=>{preN++;Promise.resolve(p).catch(()=>{}).then(()=>preD++)};
-const preImg=src=>pre(new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=src}));
+const preImg=src=>pre(new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=src;setTimeout(r,3000)}));
+let boardRun=0;
 function runBoard(){
-  board.classList.remove('gone');board.style.display='';
+  const run=++boardRun;
+  board.classList.remove('gone','auto');void board.offsetWidth;board.classList.add('auto');board.style.display='';
   flaps.innerHTML='KARSHIS|DESIGNS'.split('').map(c=>c==='|'?'<span class="sp"></span>':'<span class="f"></span>').join('');
-  const tiles=[...flaps.querySelectorAll('.f')],word='KARSHISDESIGNS',t0=performance.now(),minT=2500;let raf;
-  const done=()=>{cancelAnimationFrame(raf);prog.style.width='100%';setTimeout(()=>{board.classList.add('gone');setTimeout(()=>board.style.display='none',520)},120)};
-  const tick=now=>{const e=now-t0;tiles.forEach((f,i)=>{if(reduce||e>=250+i*110){f.textContent=word[i];f.classList.add('on')}else f.textContent=rnd()});const fr=preN?preD/preN:1;prog.style.width=Math.min(100,e/minT*100,10+90*fr)+'%';if((e<minT||preD<preN||document.readyState!=='complete')&&e<7000)raf=requestAnimationFrame(tick);else done()};
-  $('#skip').onclick=done;raf=requestAnimationFrame(tick);
+  const tiles=[...flaps.querySelectorAll('.f')],word='KARSHISDESIGNS',t0=performance.now(),minT=reduce?600:2500,maxT=4000;let raf=0,fin=false,iv=0,cap=0;
+  const done=()=>{if(fin)return;fin=true;cancelAnimationFrame(raf);clearInterval(iv);clearTimeout(cap);if(run!==boardRun)return;
+    tiles.forEach((f,i)=>{f.textContent=word[i];f.classList.add('on')});prog.style.width='100%';
+    setTimeout(()=>{if(run!==boardRun)return;board.classList.add('gone');setTimeout(()=>{if(run===boardRun)board.style.display='none'},520)},120);
+    document.dispatchEvent(new Event('kd-boarded'))};
+  const step=()=>{if(fin)return;const e=performance.now()-t0;tiles.forEach((f,i)=>{if(reduce||e>=250+i*110){f.textContent=word[i];f.classList.add('on')}else f.textContent=rnd()});const fr=preN?preD/preN:1;prog.style.width=Math.min(100,e/minT*100,10+90*fr)+'%';if(e>=maxT||(e>=minT&&preD>=preN))done()};
+  const tick=()=>{step();if(!fin)raf=requestAnimationFrame(tick)};
+  iv=setInterval(step,200);cap=setTimeout(done,maxT);
+  raf=requestAnimationFrame(tick);
 }
 runBoard();
 /* a tab brought back from memory (phone back button, reopened tab) plays it again too */
 addEventListener('pageshow',e=>{if(e.persisted)runBoard()});
 let last='';addEventListener('keydown',e=>{if(last==='6'&&e.key==='7')runBoard();last=e.key;if(e.key==='Escape')closeSheet()});
 
+/* Little ORD's picture follows day and night in Chicago: the sun over O'Hare, by the same formula the app uses */
+const LO_IMG=(()=>{let n=false;try{const r=Math.PI/180,d=Date.now()/864e5-10957.5,g=(357.529+.98560028*d)*r,L=(280.459+.98564736*d+1.915*Math.sin(g)+.02*Math.sin(2*g))*r,e=(23.439-36e-8*d)*r,ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L)),dec=Math.asin(Math.sin(e)*Math.sin(L)),ha=((18.697374558+24.06570982441908*d)*15-87.9048)*r-ra,la=41.9786*r;n=Math.asin(Math.sin(la)*Math.sin(dec)+Math.cos(la)*Math.cos(dec)*Math.cos(ha))/r<-2.5}catch(x){}return '_home/img/little-ord-'+(n?'night':'day')+'.jpg'})();
+D.slides.forEach(s=>{if(s.id==='little-ord')s.src=LO_IMG});
 /* slider: Little ORD, then the money shots */
 const S=D.slides,track=$('#track'),dots=$('#dots');
 track.innerHTML=S.map((s,i)=>`<figure class="slide" aria-label="${i+1} of ${S.length}"><img src="${esc(s.src)}" alt="${esc(s.name)}" ${i?'loading="lazy"':''}><figcaption class="cap">${s.href?`<a class="chip live" href="${esc(s.href)}">LIVE</a><a class="chip" href="${esc(s.href)}">${esc(s.name.toUpperCase())} · OPEN IT →</a>`:`<button class="chip d" data-open="${esc(s.id)}" style="border:0">${esc(s.name.toUpperCase())}</button><span class="chip">${esc(s.tag)}</span>`}</figcaption></figure>`).join('');
@@ -406,7 +418,7 @@ const BUY={hydralamp:['Buy on Amazon','https://www.amazon.com/s?k=HydraLamp'],gr
 const kv=rows=>`<dl class="kv">${rows.filter(r=>r[1]).map(r=>`<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl>`;
 /* side builds */
 const B=[
- {id:'little-ord',name:'Little ORD',st:'LIVE',img:'_home/img/little-ord.jpg',
+ {id:'little-ord',name:'Little ORD',st:'LIVE',img:LO_IMG,
   line:"An illustrated live model of O'Hare, with real flights moving on it.",
   more:"O'Hare as a little illustrated model, seen through a gap in the clouds. Planes come from volunteer flight-tracking networks, and the airfield is drawn from OpenStreetMap and public aerial imagery. Inspired by Tiny SFO. A personal project, not an official airport product.",
   facts:[['Data','Public flight tracking and OpenStreetMap'],['Runs in','Any browser, phone or desktop']],
@@ -429,11 +441,14 @@ const B=[
   more:'A three-ring loop track made for the big studio table. Everyone scans a code and rolls from their phone, with no app and no sign-in. Squares hold sketch prompts, aviation and architecture trivia, and coffee chats with someone from another team.',
   facts:[['Played at','SCB Studio 2, Chicago'],['Players','Roll from any phone']]}
 ];
-/* live 3D card: the loader waits for it, then it plays only while on screen */
+/* live 3D card: starts only after the loading screen, once it is near the screen, then plays only while on screen */
 function kdLive(fr){return new Promise(res=>{let ready=false,vis=false,went=false;const send=m=>{try{fr.contentWindow.postMessage({kd:m},location.origin)}catch(e){}};const upd=()=>{if(!ready)return;if(vis){send(went?'play':'go');went=true}else send('pause')};addEventListener('message',e=>{if(e.source!==fr.contentWindow||e.origin!==location.origin||!e.data)return;if(e.data.kd==='qrcity-fail'){if(!ready){fr.remove();res()}return}if(e.data.kd!=='qrcity-ready')return;if(!ready){ready=true;fr.classList.add('on');res();upd()}});new IntersectionObserver(es=>{vis=es[0].isIntersecting;upd()},{threshold:.35}).observe(fr);setTimeout(res,9000)})}
 const ext=h=>/^https:/.test(h)?' target="_blank" rel="noopener"':'';
-$('#buildcards').innerHTML=B.map(b=>`<button class="card rv" data-open="b:${esc(b.id)}"><div class="ph"><img src="${esc(b.img)}" alt="${esc(b.name)}">${b.live&&!reduce?`<iframe class="live" src="${esc(b.live)}" title="${esc(b.name)} in 3D" tabindex="-1" aria-hidden="true"></iframe>`:''}<span class="chip${b.d?' d':''}">${esc(b.st)}</span></div><div class="bd"><h3>${esc(b.name)}</h3><p>${esc(b.line)}</p><span class="more">Read more →</span></div></button>`).join('');
-B.forEach(b=>preImg(b.img));document.querySelectorAll('#buildcards .live').forEach(f=>pre(kdLive(f)));
+$('#buildcards').innerHTML=B.map(b=>`<button class="card rv" data-open="b:${esc(b.id)}"><div class="ph"><img src="${esc(b.img)}" alt="${esc(b.name)}">${b.live&&!reduce?`<iframe class="live" data-src="${esc(b.live)}" title="${esc(b.name)} in 3D" tabindex="-1" aria-hidden="true"></iframe>`:''}<span class="chip${b.d?' d':''}">${esc(b.st)}</span></div><div class="bd"><h3>${esc(b.name)}</h3><p>${esc(b.line)}</p><span class="more">Read more →</span></div></button>`).join('');
+B.forEach(b=>preImg(b.img));
+{const lives=[...document.querySelectorAll('#buildcards .live')];lives.forEach(f=>kdLive(f));
+ const wake=f=>{if(!f.getAttribute('src')&&f.dataset.src)f.src=f.dataset.src};
+ document.addEventListener('kd-boarded',()=>{if(!('IntersectionObserver' in window))return lives.forEach(wake);const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){wake(x.target);io.unobserve(x.target)}}),{rootMargin:'400px 0px'});lives.forEach(f=>io.observe(f))},{once:true});}
 function build(id){const b=B.find(x=>x.id===id);if(!b)return;
   openSheet(`<div class="gal">${[b.img,...(b.gal||[])].map(s=>`<img src="${esc(s)}" alt="${esc(b.name)}" loading="lazy">`).join('')}</div><h3 id="sh-t">${esc(b.name)}</h3><p>${esc(b.more)}</p>${kv(b.facts)}<div class="row" style="margin-top:0">${b.embed?`<button class="btn p" data-try="${esc(b.id)}">Try it here</button>`:''}${b.href?`<a class="btn" href="${esc(b.href)}"${ext(b.href)}>Open in a new tab</a>`:''}</div><div id="tryhere"></div>`,b.name)}
 document.addEventListener('click',e=>{const t=e.target.closest('[data-try]');if(!t)return;const b=B.find(x=>x.id===t.dataset.try);$('#tryhere').innerHTML=`<iframe class="try" src="${esc(b.embed)}" title="${esc(b.name)}" loading="lazy" allow="fullscreen"></iframe>`;t.remove();$('#tryhere').scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})});
