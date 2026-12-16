@@ -4,7 +4,7 @@ on:
     branches: [loader-test]
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -12,7 +12,7 @@ jobs:
         with: { node-version: 20 }
       - run: |
           npm init -y >/dev/null
-          npm install playwright@1.49.1 >/dev/null
+          npm install playwright@latest >/dev/null
           npx playwright install --with-deps webkit >/dev/null
           rm -rf /tmp/old && cp -r site /tmp/old && cp .loader-test/old-index.html /tmp/old/index.html
           node .loader-test/test.js /tmp/old OLD
