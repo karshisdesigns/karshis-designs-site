@@ -84,7 +84,7 @@ B = [
       short="An illustrated live model of O'Hare, with real flights moving on it.",
       desc="O'Hare as a little illustrated model, seen through a gap in the clouds. Planes come from volunteer flight-tracking networks, and the airfield is drawn from OpenStreetMap and public aerial imagery. Inspired by Tiny SFO. A personal project, not an official airport product.",
       facts=[('Data', 'Public flight tracking and OpenStreetMap'), ('Runs in', 'Any browser, phone or desktop')],
-      href='https://huggingface.co/spaces/Alexkarshis/little-ord', embed='https://alexkarshis-little-ord.static.hf.space/'),
+      href='https://karshisdesigns.com/little-ord/', embed='https://karshisdesigns.com/little-ord/'),
  dict(id='apron-wall', title='Apron Wall', group='Side builds', chip='3D PRINTED', img='_home/img/m/apron-wall-view.jpg',
       gal=['_home/img/m/apron-wall-view.jpg', '_home/img/m/apron-wall.jpg', '_home/img/m/apron-gse.jpg', '_home/img/m/apron-tile.jpg', '_home/img/m/apron-777.jpg', '_home/img/m/apron-bridges.jpg', '_home/img/m/apron-glazing.jpg'],
       short='A 1:200 airport apron for our studio wall, with magnetic planes, jet bridges and ground vehicles.',

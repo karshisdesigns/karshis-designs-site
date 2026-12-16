@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Little ORD</title>
+<meta name="description" content="A small illustrated live model of Chicago O'Hare and the city around it: real aircraft from volunteer ADS-B networks on a hand-styled 3D map. A personal project, not an official airport product.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://karshisdesigns.com/little-ord/">
+<meta property="og:title" content="Little ORD">
+<meta property="og:description" content="A small illustrated live model of Chicago O'Hare and the city around it, by Alexander Karshis.">
+<meta property="og:url" content="https://karshisdesigns.com/little-ord/">
+<meta property="og:site_name" content="Karshis Designs">
+<meta property="og:type" content="website">
+<style>
+html,body{margin:0;height:100%;background:#d9e0e4;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+#boot{position:fixed;inset:0;display:grid;place-items:center;color:#4d5a64;font-size:15px;letter-spacing:.02em}
+</style>
+</head>
+<body>
+<div id="boot">Loading Little ORD…</div>
+<script>
+/* Loader: the site's files (page markup, scripts, map tiles, data) live in a public storage bucket,
+   and the live picture comes from a small relay. This page pulls them in.
+   Moved here from Hugging Face on Dec 15, 2026. Keep PAGE and the tile folders in step with
+   whatever version is current in storage (site/v6a/).
+   Map style: ink. Previous versions are still in storage: index_i.html with tiles_city_ink/ (ink v1),
+   and tiles_city_r5/ + tiles_city_night_r5/ (the original style). */
+(async function () {
+  var SB = "https://wuhoalgplnougegvysuv.supabase.co";
+  var A = SB + "/storage/v1/object/public/little-ord/site/v6a/";
+  var PAGE = "index_j.html";
+  window.LITTLE_ORD_CONFIG = { api: SB + "/functions/v1/little-ord/", assets: A, city: A + "tiles_city_ink3/", nightTiles: A + "tiles_city_night_ink/" };
+  try {
+    var res = await fetch(A + PAGE);
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    var doc = new DOMParser().parseFromString(await res.text(), "text/html");
+    doc.head.querySelectorAll("style, link[rel=stylesheet], link[rel=preconnect]").forEach(function (n) {
+      document.head.appendChild(document.importNode(n, true));
+    });
+    var icon = document.createElement("link");
+    icon.rel = "icon"; icon.type = "image/svg+xml"; icon.href = A + "icon.svg";
+    document.head.appendChild(icon);
+    var scripts = [];
+    doc.body.querySelectorAll("script").forEach(function (s) {
+      if (s.getAttribute("src")) scripts.push(s.getAttribute("src"));
+      s.remove();
+    });
+    document.body.className = doc.body.className;
+    document.body.innerHTML = doc.body.innerHTML;
+    for (var i = 0; i < scripts.length; i++) {
+      await new Promise(function (ok, bad) {
+        var s = document.createElement("script");
+        s.src = A + scripts[i]; s.onload = ok; s.onerror = function () { bad(new Error("script " + scripts[i])); };
+        document.body.appendChild(s);
+      });
+    }
+  } catch (e) {
+    var b = document.getElementById("boot") || document.body.appendChild(document.createElement("div"));
+    b.id = "boot";
+    b.textContent = "Little ORD could not load right now. Please try again in a minute.";
+  }
+})();
+</script>
+</body>
+</html>
