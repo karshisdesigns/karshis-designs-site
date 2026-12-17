@@ -34,7 +34,7 @@ html,body{margin:0;height:100%;background:#d9e0e4;font-family:system-ui,-apple-s
 @media (prefers-reduced-motion:reduce){#boot .pl{animation:none}#boot{transition:none}}
 #lordBy{font-size:12.5px;line-height:1.45;color:var(--ink3,#6b7780);margin:-4px 0 9px}
 #lordBy a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:2px}
-@media (min-width:640px){#extrasRow{display:none}}
+@media (min-width:640px){#extrasRow{display:none!important}}
 </style>
 </head>
 <body>
@@ -176,16 +176,18 @@ html,body{margin:0;height:100%;background:#d9e0e4;font-family:system-ui,-apple-s
     var el = null;
     function find() {
       var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
-      while ((n = w.nextNode())) if (/^\s*trains:\s/i.test(n.nodeValue)) return n.parentElement;
+      while ((n = w.nextNode())) if (/^\s*(L\s+)?trains:\s/i.test(n.nodeValue)) return n.parentElement;
       return null;
     }
     function fix() {
       if (!el || !el.isConnected) el = find();
       if (!el) return;
-      var t = el.textContent, m = /^\s*trains:\s*(.*)$/i.exec(t);
+      var t = el.textContent, m = /^\s*(?:L\s+)?trains:\s*([^\u00b7]*)(.*)$/i.exec(t);
       if (!m) return;
       var k = m[1].trim().toLowerCase();
-      el.textContent = k === "timetable" ? "L trains: on CTA schedule" : k === "live" ? "L trains: live" : "L trains: " + m[1].trim();
+      var lab = k === "timetable" || k === "on cta schedule" ? "on CTA schedule" : m[1].trim();
+      var nt = "L trains: " + lab + (m[2] ? " " + m[2].trim() : "");
+      if (nt !== t) el.textContent = nt;
       el.title = k === "live" ? "L trains from the CTA's live train tracker" : "L trains are placed from the CTA's published timetable, not live tracking";
     }
     fix(); setInterval(fix, 1500);
