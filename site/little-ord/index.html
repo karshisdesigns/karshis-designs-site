@@ -40,8 +40,9 @@ html,body{margin:0;height:100%;background:#d9e0e4;font-family:system-ui,-apple-s
          Jackson the donkey, on a hilly field along the north edge, outside the fence of runway 9L/27R. Drawn as an
          animation: each animal walks a few steps, then grazes a while. Larger than life so they read on the map. */
       var s = cam.s, al = smooth(0.2, 0.32, s), m0 = ctx.getTransform(), G = window.__lordHerd, t, i, a, k, f, e, x, y, px, py, qx, qy, ux, uy, L, Wd, ang, sx, sy;
-      if (al <= 0) return;
       var CX = 120, CY = 3060, HWX = 165, HWY = 72; // the field: about 330 x 145 m (11.5 acres)
+      if (/goatdbg/.test(location.search)) { frameConsts(); toScr(CX, CY, 0); window.__goatN = (window.__goatN || 0) + 1; if (window.__goatN % 30 === 1) document.title = 'G s' + s.toFixed(3) + ' at ' + Math.round(QX) + ',' + Math.round(QY) + ' n' + window.__goatN; }
+      if (al <= 0) return;
       if (!G) {
         G = window.__lordHerd = [];
         for (i = 0; i < 30; i++) {
