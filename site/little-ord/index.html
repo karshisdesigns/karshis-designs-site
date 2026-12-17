@@ -41,7 +41,6 @@ html,body{margin:0;height:100%;background:#d9e0e4;font-family:system-ui,-apple-s
          animation: each animal walks a few steps, then grazes a while. Larger than life so they read on the map. */
       var s = cam.s, al = smooth(0.2, 0.32, s), m0 = ctx.getTransform(), G = window.__lordHerd, t, i, a, k, f, e, x, y, px, py, qx, qy, ux, uy, L, Wd, ang, sx, sy;
       var CX = 120, CY = 2768, HWX = 170, HWY = 42; // the field on the creek's south bank, outside the runway strip: about 360 x 115 m
-      if (/goatdbg/.test(location.search)) { frameConsts(); toScr(CX, CY, 0); window.__goatN = (window.__goatN || 0) + 1; if (window.__goatN % 30 === 1) document.title = 'G s' + s.toFixed(3) + ' at ' + Math.round(QX) + ',' + Math.round(QY) + ' n' + window.__goatN; }
       if (al <= 0) return;
       if (!G) {
         G = window.__lordHerd = [];
