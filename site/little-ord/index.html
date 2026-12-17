@@ -11,13 +11,34 @@
 <meta property="og:url" content="https://karshisdesigns.com/little-ord/">
 <meta property="og:site_name" content="Karshis Designs">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://karshisdesigns.com/little-ord/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Little ORD: an illustrated 3D map of Chicago O'Hare with aircraft at the gates">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Little ORD">
+<meta name="twitter:description" content="A small illustrated live model of Chicago O'Hare and the city around it, by Alexander Karshis.">
+<meta name="twitter:image" content="https://karshisdesigns.com/little-ord/og.jpg">
 <style>
 html,body{margin:0;height:100%;background:#d9e0e4;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-#boot{position:fixed;inset:0;display:grid;place-items:center;color:#4d5a64;font-size:15px;letter-spacing:.02em}
+#boot{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;background:#d9e0e4;color:#4d5a64;transition:opacity .5s ease}
+#boot.done{opacity:0;pointer-events:none}
+#boot .bx{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:24px}
+#boot .pl{width:44px;height:44px;color:#3a4853;animation:lordFly 2.4s ease-in-out infinite}
+#boot h1{margin:0;font-size:22px;font-weight:700;letter-spacing:.01em;color:#22303a}
+#boot .ms{font-size:14px}
+#boot .bar{width:180px;height:4px;border-radius:2px;background:rgba(58,72,83,.15);overflow:hidden}
+#boot .bar i{display:block;height:100%;width:6%;background:#3a4853;border-radius:2px;transition:width .35s ease}
+#boot .by{font-size:12px;color:#6b7780}
+@keyframes lordFly{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media (prefers-reduced-motion:reduce){#boot .pl{animation:none}#boot{transition:none}}
+#lordBy{font-size:12.5px;line-height:1.45;color:var(--ink3,#6b7780);margin:-4px 0 9px}
+#lordBy a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+@media (min-width:640px){#extrasRow{display:none}}
 </style>
 </head>
 <body>
-<div id="boot">Loading Little ORD…</div>
+<div id="boot" role="status"><div class="bx"><svg class="pl" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 15.5v-1.8l-8-5V3.5a1.5 1.5 0 0 0-3 0v5.2l-8 5v1.8l8-2.5v5.2l-2 1.5V21l3.5-1 3.5 1v-1.3l-2-1.5V13z"/></svg><h1>Little ORD</h1><div class="ms" id="bootMsg">Loading the map of O'Hare…</div><div class="bar"><i id="bootBar"></i></div><div class="by">By Alexander Karshis</div></div></div>
 <script>
 /* Loader: the site's files (page markup, scripts, map tiles, data) live in a public storage bucket,
    and the live picture comes from a small relay. This page pulls them in.
@@ -131,7 +152,9 @@ html,body{margin:0;height:100%;background:#d9e0e4;font-family:system-ui,-apple-s
       [/r\s*<\s*0\.89\s*\?\s*T_BUS\s*:\s*r\s*<\s*0\.94\s*\?\s*T_TRUCK\s*:\s*T_SEMI/, "r < 0.89 ? T_BUS : r < 0.94 ? T_TRUCK : r < 0.985 ? T_CAR : T_SEMI"],
       [/r\s*<\s*0\.99\s*\?\s*T_TRUCK\s*:\s*T_SEMI/, "r < 0.99 ? T_TRUCK : r < 0.997 ? T_CAR : T_SEMI"],
       // the grazing herd, drawn on the ground just before the road traffic
-      [/function\s+drawCars\s*\(\s*\)\s*\{/, String(lordGoats) + " function drawCars() { lordGoats();"]
+      [/function\s+drawCars\s*\(\s*\)\s*\{/, String(lordGoats) + " function drawCars() { lordGoats();"],
+      // night head and tail lights: about half as bright when zoomed out, so the roads round O'Hare do not outshine the airport
+      [/function\s+carLights\s*\(\s*g\s*,\s*n\s*\)\s*\{/, "function carLights(g, n) { n *= 0.45 + 0.55 * smooth(0.3, 0.9, cam.s);"]
     ],
     "j/airops.js": [
       // snow crew beacons: about half a turn per second instead of 1.3
@@ -139,6 +162,34 @@ html,body{margin:0;height:100%;background:#d9e0e4;font-family:system-ui,-apple-s
     ]
   };
   var calmDone = window.LITTLE_ORD_CALM = {};
+  /* the panel: a credit with a link home, and what the "~" before a flight means */
+  function lordPanel() {
+    var d = document.getElementById("desc");
+    if (!d || document.getElementById("lordBy")) return;
+    var p = document.createElement("p");
+    p.id = "lordBy";
+    p.innerHTML = 'By <a href="https://karshisdesigns.com/">Alexander Karshis</a>. A <b>~</b> before a flight means its position is estimated between radio reports.';
+    d.insertAdjacentElement("afterend", p);
+  }
+  /* the small trains note at the bottom read like debug text ("trains: timetable"): say it plainly */
+  function lordTrainsChip() {
+    var el = null;
+    function find() {
+      var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
+      while ((n = w.nextNode())) if (/^\s*trains:\s/i.test(n.nodeValue)) return n.parentElement;
+      return null;
+    }
+    function fix() {
+      if (!el || !el.isConnected) el = find();
+      if (!el) return;
+      var t = el.textContent, m = /^\s*trains:\s*(.*)$/i.exec(t);
+      if (!m) return;
+      var k = m[1].trim().toLowerCase();
+      el.textContent = k === "timetable" ? "L trains: on CTA schedule" : k === "live" ? "L trains: live" : "L trains: " + m[1].trim();
+      el.title = k === "live" ? "L trains from the CTA's live train tracker" : "L trains are placed from the CTA's published timetable, not live tracking";
+    }
+    fix(); setInterval(fix, 1500);
+  }
   async function calmText(src) {
     var rules = CALM[src.split("?")[0]];
     if (!rules) return null;
@@ -169,10 +220,25 @@ html,body{margin:0;height:100%;background:#d9e0e4;font-family:system-ui,-apple-s
       if (s.getAttribute("src")) scripts.push(s.getAttribute("src"));
       s.remove();
     });
+    var boot = document.getElementById("boot");
     document.body.className = doc.body.className;
     document.body.innerHTML = doc.body.innerHTML;
+    if (boot) document.body.appendChild(boot);
+    var bar = document.getElementById("bootBar");
+    function step(k) { if (bar) bar.style.width = Math.round(10 + 80 * k / (scripts.length || 1)) + "%"; }
+    step(0);
+    lordPanel();
+    /* every script is fetched at once (the patched ones as text, the rest as preloads), then run in order */
+    var calmP = scripts.map(function (src) {
+      if (CALM[src.split("?")[0]]) return calmText(src);
+      var pl = document.createElement("link");
+      pl.rel = "preload"; pl.as = "script"; pl.href = A + src;
+      document.head.appendChild(pl);
+      return Promise.resolve(null);
+    });
     for (var i = 0; i < scripts.length; i++) {
-      var calm = await calmText(scripts[i]);
+      var calm = await calmP[i];
+      step(i + 1);
       if (calm) {
         var cs = document.createElement("script");
         cs.textContent = calm;
@@ -185,6 +251,20 @@ html,body{margin:0;height:100%;background:#d9e0e4;font-family:system-ui,-apple-s
         document.body.appendChild(s);
       });
     }
+    lordPanel();
+    lordTrainsChip();
+    (function () {
+      var t0 = Date.now();
+      (function wait() {
+        var clk = document.querySelector('[aria-label="Time in Chicago"],[title="Time in Chicago"]');
+        var ready = clk && !/--/.test(clk.textContent);
+        if (!boot) return;
+        if (ready || Date.now() - t0 > 8000) {
+          if (bar) bar.style.width = "100%";
+          setTimeout(function () { boot.classList.add("done"); setTimeout(function () { boot.remove(); }, 600); }, ready ? 500 : 0);
+        } else setTimeout(wait, 150);
+      })();
+    })();
     if (/[?&]calmcheck\b/.test(location.search)) {
       var note = document.createElement("div");
       note.setAttribute("role", "status");
