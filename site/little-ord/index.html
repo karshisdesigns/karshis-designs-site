@@ -33,6 +33,67 @@ html,body{margin:0;height:100%;background:#d9e0e4;font-family:system-ui,-apple-s
   /* Calmer lights (Dec 16, 2026): the blinking and flashing lights ran fast enough to feel harsh.
      Each rule slows or softens one of them. A rule is applied only when it matches exactly once,
      so if the source changes the original script simply loads as before. */
+  /* Grazing herd (Dec 17, 2026): O'Hare's goats, sheep and donkey on the north field. Its source is put into city.js,
+     which draws it on the ground with the road traffic. Never called here. */
+  function lordGoats() {
+      /* O'Hare's grazing herd (flychicago.com, the airport's sustainability program since 2013): about 30 goats, sheep and
+         Jackson the donkey, on a hilly field along the north edge, outside the fence of runway 9L/27R. Drawn as an
+         animation: each animal walks a few steps, then grazes a while. Larger than life so they read on the map. */
+      var s = cam.s, al = smooth(0.2, 0.32, s), m0 = ctx.getTransform(), G = window.__lordHerd, t, i, a, k, f, e, x, y, px, py, qx, qy, ux, uy, L, Wd, ang, sx, sy;
+      if (al <= 0) return;
+      var CX = 120, CY = 3060, HWX = 165, HWY = 72; // the field: about 330 x 145 m (11.5 acres)
+      if (!G) {
+        G = window.__lordHerd = [];
+        for (i = 0; i < 30; i++) {
+          k = mix(i, 977);
+          G.push({ kind: i === 0 ? 2 : i < 10 ? 1 : 0, col: i === 0 ? '#8d857c' : i < 10 ? '#ece6d4' : ['#f2eee4', '#f2eee4', '#c9a57c', '#7b5b40', '#3b3632', '#e9e2d2'][k % 6],
+            ph: (k % 1000) / 1000, P: 18 + (k >>> 10) % 22, ox: ((k >>> 3) % 1000 / 1000 - 0.5), oy: ((k >>> 13) % 1000 / 1000 - 0.5) });
+        }
+      }
+      frameConsts();
+      toScr(CX, CY, 0); sx = QX; sy = QY;
+      if (sx < -400 || sx > vp.W + 400 || sy < -300 || sy > vp.H + 300) return;
+      t = Date.now() / 1000;
+      function at(o, seg) { // where animal o stands during step `seg` of its walk: around the slowly drifting middle of the herd
+        var r = mix(seg, Math.round(o.ph * 1e6)), hx = Math.sin(seg * o.P / 900) * 0.45, hy = Math.cos(seg * o.P / 1300) * 0.35;
+        return [CX + clamp(hx + o.ox * 0.7 + ((r % 1000) / 1000 - 0.5) * 0.25, -0.95, 0.95) * HWX, CY + clamp(hy + o.oy * 0.7 + (((r >>> 10) % 1000) / 1000 - 0.5) * 0.25, -0.92, 0.92) * HWY];
+      }
+      ctx.save();
+      // the field and its fence
+      ctx.globalAlpha = al * 0.55; ctx.strokeStyle = '#8a7a62'; ctx.lineWidth = Math.max(0.8, 0.35 * s); ctx.fillStyle = 'rgba(122,150,88,0.16)';
+      ctx.beginPath();
+      [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (c, j) { toScr(CX + c[0] * HWX, CY + c[1] * HWY, 0); if (j) ctx.lineTo(QX, QY); else ctx.moveTo(QX, QY); });
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+      L = Math.max(1.4 * s * 1.6, 3 + 3.5 * smooth(0.35, 2.2, s)); // body length in px
+      var D = [];
+      for (i = 0; i < G.length; i++) {
+        a = G[i]; e = (t / a.P) + a.ph * 7; k = Math.floor(e); f = e - k;
+        px = at(a, k); qx = at(a, k + 1);
+        f = smooth(0, 0.3, f); // walks for the first third of each step, then grazes
+        x = px[0] + (qx[0] - px[0]) * f; y = px[1] + (qx[1] - px[1]) * f;
+        ux = qx[0] - px[0]; uy = qx[1] - px[1];
+        if (Math.hypot(ux, uy) < 0.5) { ux = 1; uy = 0; }
+        toScr(x, y, 0);
+        D.push([QY, QX, a, Math.atan2(-FK * (ux * FSI + uy * FCO), ux * FCO - uy * FSI)]);
+      }
+      D.sort(function (p, q) { return p[0] - q[0]; });
+      for (i = 0; i < D.length; i++) {
+        a = D[i][2]; qx = D[i][1]; qy = D[i][0]; ang = D[i][3];
+        Wd = L * (a.kind === 2 ? 1.25 : 1); f = Wd * (a.kind === 1 ? 0.5 : 0.38);
+        ctx.setTransform(m0);
+        ctx.translate(qx, qy); ctx.rotate(ang);
+        ctx.globalAlpha = al * 0.3; ctx.fillStyle = '#1c232b'; // shadow
+        ctx.beginPath(); ctx.ellipse(Wd * 0.12, f * 0.55, Wd * 0.55, f * 0.6, 0, 0, 6.2832); ctx.fill();
+        ctx.globalAlpha = al; ctx.fillStyle = shade(a.col, 0.72); // legs and underside
+        ctx.beginPath(); ctx.ellipse(0, f * 0.25, Wd * 0.5, f * 0.62, 0, 0, 6.2832); ctx.fill();
+        ctx.fillStyle = a.col; // body
+        ctx.beginPath(); ctx.ellipse(0, -f * 0.2, Wd * 0.5, f * 0.62, 0, 0, 6.2832); ctx.fill();
+        ctx.fillStyle = a.kind === 1 ? '#5b4f46' : shade(a.col, 0.88); // head
+        ctx.beginPath(); ctx.ellipse(Wd * 0.52, -f * 0.05, Wd * 0.2, f * 0.42, 0, 0, 6.2832); ctx.fill();
+        if (a.kind === 2) { ctx.fillStyle = '#4a433d'; ctx.fillRect(-Wd * 0.1, -f * 0.85, Wd * 0.5, f * 0.22); } // the donkey's dark mane
+      }
+      ctx.restore();
+    }
   var CALM = {
     "j/sky.js": [
       // approach "rabbit" flashers: one run every ~1.7 s instead of twice a second, smaller and dimmer
@@ -64,6 +125,13 @@ html,body{margin:0;height:100%;background:#d9e0e4;font-family:system-ui,-apple-s
       // at night every aircraft is lit: a soft halo when it is small, and its own paint added back so it reads against the dark
       [/g\s*=\s*g\s*\|\|\s*ctx\s*;\s*for\s*\(\s*i\s*=\s*0\s*;\s*i\s*<\s*drawG\.length\s*;\s*i\+\+\s*\)\s*acLights\(\s*g\s*,\s*drawG\[i\]\s*,\s*n\s*\)\s*;/,
         "g = g || ctx; if (g === ctx) (function () { var sa = sceneAlpha, all = drawG.concat(drawA), j, b, px, r, h; var gm = window.__lordGlow, gq, gd, gA, gB, gk, gr, gp, gx, gy, gs, gc, gi, go; if (city && holeMask && (!gm || gm.src !== holeMask)) { gm = window.__lordGlow = { src: holeMask, img: null }; try { gq = holeMask.width; gd = holeMask.getContext(\'2d\').getImageData(0, 0, gq, gq).data; gA = new Float32Array(gq * gq); gB = new Float32Array(gq * gq); gr = Math.max(2, Math.round(gq / 60)); for (gk = 0; gk < gq * gq; gk++) gA[gk] = gd[gk * 4 + 3] / 255; for (gp = 0; gp < 3; gp++) { for (gy = 0; gy < gq; gy++) { gs = 0; for (gx = -gr; gx <= gr; gx++) gs += gA[gy * gq + clamp(gx, 0, gq - 1)]; for (gx = 0; gx < gq; gx++) { gB[gy * gq + gx] = gs / (2 * gr + 1); gs += gA[gy * gq + clamp(gx + gr + 1, 0, gq - 1)] - gA[gy * gq + clamp(gx - gr, 0, gq - 1)]; } } for (gx = 0; gx < gq; gx++) { gs = 0; for (gy = -gr; gy <= gr; gy++) gs += gB[clamp(gy, 0, gq - 1) * gq + gx]; for (gy = 0; gy < gq; gy++) { gA[gy * gq + gx] = gs / (2 * gr + 1); gs += gB[clamp(gy + gr + 1, 0, gq - 1) * gq + gx] - gB[clamp(gy - gr, 0, gq - 1) * gq + gx]; } } } gc = makeCanvas(gq, gq); gi = gc.getContext(\'2d\').createImageData(gq, gq); go = gi.data; for (gk = 0; gk < gq * gq; gk++) { gs = gA[gk] * (1 - gd[gk * 4 + 3] / 255); go[gk * 4] = 255; go[gk * 4 + 1] = 170; go[gk * 4 + 2] = 96; go[gk * 4 + 3] = 255 * Math.min(1, gs * 2.2); } gc.getContext(\'2d\').putImageData(gi, 0, 0); gm.img = gc; } catch (e) {} } if (gm && gm.img && holeIn > 0 && clearSky < 0.999) { ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.globalCompositeOperation = \'lighter\'; ctx.globalAlpha = 0.3 * n * sa * holeIn * (1 - clearSky); drawWorldImage(ctx, gm.img, 1); } var lmA = n * sa * holeIn * smooth(0.025, 0.07, cam.s), lmT = performance.now() / 1000, lmZ = +((/[?&]lmz=([0-9.]+)/.exec(location.search) || [0, 1])[1]) || 1, lmI, lmL, lmE, lmP, lmR, lmU, lmV, lmH, lmW; var lmGlow = function (x, y, rx, ry, col, a) { var gg; if (a < 0.01 || rx < 0.5 || ry < 0.5) return; ctx.setTransform(DPR * rx, 0, 0, DPR * ry, DPR * x, DPR * y); gg = ctx.createRadialGradient(0, 0, 0, 0, 0, 1); gg.addColorStop(0, 'rgba(' + col + ',' + Math.min(1, a) + ')'); gg.addColorStop(0.35, 'rgba(' + col + ',' + Math.min(1, a) * 0.45 + ')'); gg.addColorStop(1, 'rgba(' + col + ',0)'); ctx.fillStyle = gg; ctx.fillRect(-1, -1, 2, 2); }; if (city && lmA > 0.02) { lmL = window.__lordLM || (window.__lordLM = [[22678, -11087, 442, 68, '225,235,255', 0.5, 0, 0, 527, 24], [23784, -8825, 344, 50, '255,248,235', 0.7, 0, 0, 457, 18], [23489, -9940, 360, 40, '200,225,255', 0.6, '190,215,255', 0.25, 423, 0], [23911, -10346, 346, 58, '255,255,255', 0.55, '235,240,255', 0.22, 0, 0], [24199, -10121, 363, 40, '80,160,255', 0.7, '70,140,255', 0.2, 0, 0], [23624, -9906, 134, 45, '255,242,220', 0.5, '255,238,210', 0.55, 0, 0], [23751, -9771, 141, 35, '255,200,140', 0.6, '255,190,130', 0.35, 0, 0], [23242, -10067, 179, 32, '255,210,150', 0.35, '255,205,150', 0.22, 0, 0], [23296, -10039, 179, 32, '255,210,150', 0.35, '255,205,150', 0.22, 0, 0], [23370, -9990, 212, 50, '240,248,255', 0.45, 0, 0, 0, 0]]); ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 1; lmP = 0.55 + 0.45 * Math.sin(lmT * 2.1); for (lmI = 0; lmI < lmL.length; lmI++) { lmE = lmL[lmI]; scr(lmE[0], lmE[1], lmE[2] * lmZ); lmU = SX; lmV = SY; if (lmU < -200 || lmU > W + 200 || lmV < -200 || lmV > H + 400) continue; scr(lmE[0], lmE[1], 0); lmH = SY - lmV; lmW = Math.max(3, lmE[3] * cam.s); if (lmE[6]) { lmGlow(lmU, lmV + lmH * 0.45, lmW * 0.8, Math.max(3, lmH * 0.52), lmE[6], lmE[7] * lmA * 1.7); lmGlow(lmU, lmV + lmH * 0.2, lmW * 0.5, Math.max(3, lmH * 0.3), lmE[6], lmE[7] * lmA * 1.2); } lmGlow(lmU, lmV, Math.max(8, lmW * 1.5), Math.max(5, lmW * 0.65), lmE[4], lmE[5] * lmA * 1.3); lmGlow(lmU, lmV, Math.max(4, lmW * 0.6), Math.max(2.5, lmW * 0.25), lmE[4], Math.min(1, lmE[5] * lmA * 2)); if (/[?&]lmdbg=1/.test(location.search)) { ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = '#ff0'; ctx.font = 'bold 13px sans-serif'; ctx.fillText(lmI + (lmI ? '' : ' s=' + cam.s.toFixed(3) + ' a=' + lmA.toFixed(2)), lmU + 3, lmV - 3); ctx.fillRect(lmU - 2, lmV - 2, 4, 4); scr(lmE[0], lmE[1], 0); ctx.fillStyle = '#0ff'; ctx.fillRect(SX - 2, SY - 2, 4, 4); ctx.globalCompositeOperation = 'lighter'; } if (lmE[8]) { lmR = clamp(lmW * 0.14, 3, 7); for (lmH = -1; lmH <= 1; lmH += 2) { if (!lmE[9] && lmH > 0) break; scr(lmE[0] + lmH * lmE[9] / 2, lmE[1], lmE[8] * lmZ); lmGlow(SX, SY, lmR * 3, lmR * 3, '255,70,55', 0.35 * lmP * lmA); lmGlow(SX, SY, lmR, lmR, '255,120,100', 0.9 * lmP * lmA); } } } ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.globalAlpha = 1; }  ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.globalCompositeOperation = 'lighter'; for (j = 0; j < all.length; j++) { b = all[j]; if (!b.vis || !b.spr || b.isVehicle) continue; px = b.pk * b.spr.L; h = 0.34 * n * sceneAlpha * b.fade * (1 - smooth(22, 48, px)); if (h < 0.02) continue; r = clamp(px * 0.85, 9, 30); ctx.globalAlpha = h; ctx.drawImage(glow('175,208,255'), b.sx - r, b.sb - PR.e * b.pk * b.spr.bh - r, 2 * r, 2 * r); } try { for (j = 0; j < all.length; j++) { b = all[j]; if (!b.vis || !b.spr || b.isVehicle) continue; sceneAlpha = sa * n * 0.5; drawAcBody(b); } } finally { sceneAlpha = sa; } ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'lighter'; })(); for (i = 0; i < drawG.length; i++) acLights(g, drawG[i], n);"]
+    ],
+    "j/city.js": [
+      // fewer 18-wheelers: on expressways about 1 vehicle in 65 is a semi (was 1 in 16), on city streets 1 in 330 (was 1 in 100); the rest become cars, box trucks as before
+      [/r\s*<\s*0\.89\s*\?\s*T_BUS\s*:\s*r\s*<\s*0\.94\s*\?\s*T_TRUCK\s*:\s*T_SEMI/, "r < 0.89 ? T_BUS : r < 0.94 ? T_TRUCK : r < 0.985 ? T_CAR : T_SEMI"],
+      [/r\s*<\s*0\.99\s*\?\s*T_TRUCK\s*:\s*T_SEMI/, "r < 0.99 ? T_TRUCK : r < 0.997 ? T_CAR : T_SEMI"],
+      // the grazing herd, drawn on the ground just before the road traffic
+      [/function\s+drawCars\s*\(\s*\)\s*\{/, String(lordGoats) + " function drawCars() { lordGoats();"]
     ],
     "j/airops.js": [
       // snow crew beacons: about half a turn per second instead of 1.3
