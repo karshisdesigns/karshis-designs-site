@@ -1,0 +1,67 @@
+MDW  /  CHICAGO MIDWAY INTERNATIONAL AIRPORT
+Overall airport and west site     |     1 inch = 300 feet     |     1:3,600
+
+The two models are separate. The airport already includes the west proposal.
+Use the west model on its own for a closer look at the terminal and hangars.
+
+PRINTING
+
+1. Confirm the printer name on the machine. Choose one matching project folder
+   in Print. Each contains exactly two Bambu Studio projects.
+
+   P1S  /  256 mm            West     1 plate      Airport     6 plates
+   A1 mini  /  180 mm        West     2 plates     Airport    12 plates
+
+2. Open the West .3mf as a project in Bambu Studio. Confirm the machine,
+   nozzle, build plate and material match the office setup. Keep 100% scale,
+   plate positions and rotation. Slice locally and review the plate preview.
+   Make the first west plate before committing to the airport run.
+
+3. For a different printer, use the individual STL files in Print / STL.
+   Choose the grid that fits the actual usable bed and any excluded zones.
+   Import one tile at a time in millimeters. Center it flat on the plate at
+   100%. Do not rescale it to fit. Check the brim and first layer in preview.
+
+4. Remove the brims before joining the tiles. Follow MDW-Assembly-Maps.pdf.
+   Match the underside codes to the grid and align the arrows to the top of
+   the diagram. Two airport tiles are turned on the bed for slicing. The
+   arrows give their correct orientation for assembly. Dry-fit on a flat
+   surface before mounting.
+
+Test settings    Generic PLA, 0.4 mm nozzle, textured PEI, 0.20 mm layers,
+                 Arachne, 3 walls, 5 top and 4 bottom layers, 15% gyroid,
+                 3 mm outer brim, 0.1 mm brim gap, supports off.
+
+Estimated time and material for the supplied 3MF projects
+
+                    West site                  Overall airport
+   P1S              2 h 48 min,  99 g          19 h 43 min, 704 g
+   A1 mini          3 h 10 min, 100 g          21 h 57 min, 709 g
+
+These are slicer estimates. Allow extra time for plate changes. The plates
+passed six digital checks covering dimensions, closed solids, mesh
+intersections, tile alignment, bed clearance and layer continuity. All 21
+plates across both printer profiles were sliced in Bambu Studio. No physical
+test print was made.
+Check first-layer adhesion and edge lifting on the office printer.
+
+REFERENCE
+
+Airport      555.56 x 477.78 mm     21.87 x 18.81 in     North up
+West site    166.67 x 222.22 mm      6.56 x  8.75 in     CAD grid up
+
+Paper plan   Print the 36 x 24 in site sheet at actual size. Check the
+             300 ft bar segment with a ruler. It must measure one inch.
+             The assembly maps are diagrams only.
+Rhino        The layered 3DM files use millimeters at physical model scale.
+             Use the fused print files for manufacturing.
+Revit        Open the IFC2x3 files at full size and save as RVT in Revit.
+             Set a view scale of 1:3600 for the same plotted plan scale.
+
+West site from MDW_Site Plan_2026-3DPRINT.dwg, Option 1, three-phase final.
+Mapped context substitutes for the missing CAD background. Building heights
+are estimates. The printed base and pavement relief are schematic. Small
+markings are simplified for the nozzle. For design review only.
+
+Map data (c) OpenStreetMap contributors, ODbL
+https://www.openstreetmap.org/copyright

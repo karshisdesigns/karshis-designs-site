@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MDW Site Models · Karshis Designs</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f6f5f0">
+<meta name="description" content="Explore the overall airport and west site models for Chicago Midway. Choose the files you want for 3D printing, Rhino or Revit.">
+<link rel="canonical" href="https://karshisdesigns.com/mdw/">
+<meta name="author" content="Karshis Designs">
+<meta property="og:site_name" content="Karshis Designs">
+<meta property="og:title" content="Chicago Midway · Site Models">
+<meta property="og:url" content="https://karshisdesigns.com/mdw/">
+<meta property="og:description" content="Preview and download the overall airport and west site models at 1 inch to 300 feet.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://karshisdesigns.com/mdw/midway.jpg">
+<meta property="og:image:alt" content="Three-dimensional scale model of Chicago Midway International Airport">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://karshisdesigns.com/_ext/cdn.prod.website-files.com/62852c54dc476336828848c9/628659033e556b4acdb07d64_32x32.png">
+<link rel="apple-touch-icon" href="https://karshisdesigns.com/_ext/cdn.prod.website-files.com/62852c54dc476336828848c9/62865943d21a6cc548f3474a_256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+<script defer src="files.js"></script><script defer src="orbit.js"></script><script defer src="zip.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header>
+ <div class="inner bar"><a class="mark" href="https://karshisdesigns.com/">Alexander Karshis<small>KARSHIS DESIGNS · CHICAGO</small></a>
+ <nav aria-label="Project"><a class="portfolio" href="https://karshisdesigns.com/projects.html">Projects</a><button class="plain" id="notes" aria-label="Print guide"><i data-i="info"></i> <span>Print guide</span></button><button class="border" id="share"><i data-i="link"></i> <span>Copy link</span></button></nav>
+ </div>
+</header>
+<main class="inner">
+ <div class="titles"><div><div class="kick"><span>MDW</span> Airport site models</div><h1>Chicago Midway<span> International Airport</span></h1></div><div class="ruler"><i data-i="ruler"></i>1″ = 300′ <span>1:3,600</span></div></div>
+ <div class="grid">
+  <section class="left" aria-label="Preview a model">
+   <div class="modelTabs" role="group" aria-label="Choose site">
+    <button data-site="Airport" aria-pressed="true"><i data-i="airport"></i>Overall airport</button>
+    <button data-site="West" aria-pressed="false"><i data-i="box"></i>West site</button>
+   </div>
+   <div id="stage" tabindex="-1">
+    <div id="scene"><img id="image" decoding="async" alt="Overall airport relief model" draggable="false"><canvas id="canvas" aria-label="Interactive 3D model. Drag to rotate. Use the zoom controls below." hidden></canvas></div>
+    <div class="switch" role="group" aria-label="Preview mode">
+     <button data-mode="render" aria-pressed="true">Render</button>
+     <button data-mode="orbit" aria-pressed="false"><i data-i="cube"></i>3D</button>
+     <button data-mode="plan" aria-pressed="false">Plan</button>
+    </div>
+    <button id="expand" class="float" title="Enlarge view" aria-label="Enlarge view"><i data-i="expand"></i></button>
+    <div class="tip" id="hint"></div>
+    <div class="tools"><button id="minus" title="Zoom out" aria-label="Zoom out"><i data-i="minus"></i></button><button id="plus" title="Zoom in" aria-label="Zoom in"><i data-i="plus"></i></button><button id="home" title="Reset view" aria-label="Reset view"><i data-i="reset"></i></button></div>
+    <div id="busy" hidden role="status">Loading model…</div>
+   </div>
+   <div class="specs">
+    <div><span>Assembled size</span><strong id="dim"></strong></div>
+    <div><span>Print plates</span><strong id="plates"></strong></div>
+    <div><span>Est. time</span><strong id="time"></strong></div>
+    <div><span>Est. PLA</span><strong id="pla"></strong></div>
+   </div>
+  </section>
+  <section class="card" aria-label="Select downloads">
+   <div class="cardhead"><h2>Download files</h2><button class="inline" id="selectAll">Select all</button></div>
+   <label class="label" for="printer">Printer profile</label>
+   <div class="selectbox"><i data-i="printer"></i><select id="printer"><option value="256">Bambu Lab P1S  ·  256 mm</option><option value="180">Bambu Lab A1 mini  ·  180 mm</option></select><i data-i="chevron"></i></div>
+   <div id="choices"></div>
+   <label class="both"><input id="both" type="checkbox"><span id="bothText">Also include the west site</span></label>
+   <button id="download" class="primary"><i data-i="download"></i><span>Download selection</span></button>
+   <a id="all" class="all" href="MDW-Airport-West-1-3600.zip" download><i data-i="archive"></i>Full package <span>· 4.2 MB</span></a>
+  </section>
+ </div>
+ <div class="strip">
+  <div class="striptitle"><i data-i="paper"></i><strong>Project PDFs</strong></div>
+  <a data-file="sheet" download>Scaled site plans<i data-i="download"></i></a><a data-file="maps" download>Assembly maps<i data-i="download"></i></a>
+ </div>
+ <footer><span><a class="studio" href="https://karshisdesigns.com/">Karshis Designs</a> &nbsp; / &nbsp; Concept models with estimated heights and mapped context.</span><span>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a></span></footer>
+</main>
+<dialog id="guide" aria-labelledby="guideTitle">
+ <div class="cardhead"><h2 id="guideTitle">Print guide</h2><button class="plain" id="closeGuide" aria-label="Close guide"><i data-i="close"></i></button></div>
+ <h3>Choose the right profile</h3><p>Check the model name on your printer. Open the matching 3MF as a project in Bambu Studio. For a different printer, use the STL tiles with your own profile and check the usable bed size.</p>
+ <h3>Keep the scale at 100%</h3><p>One inch represents 300 feet. Use one tile per plate in millimeters, with the saved rotation. Try the first west tile before starting the airport.</p>
+ <h3>Print and assemble</h3><p>The test profiles use PLA, a 0.4 mm nozzle, 0.20 mm layers, three walls, 15% gyroid infill, a 3 mm outer brim and no supports. Trim brims and orient the underside arrows to the top of the assembly map.</p>
+ <p>Both printer profiles passed digital slicing. Time and material are estimates. Check adhesion and lifting on the first physical print.</p>
+ <h3>Model sources</h3><p>Both models show the final phase of west Option 1 from the CAD plan. The airport context is approximate. Heights and raised markings are schematic. For design review only.</p>
+ <div class="dialoglinks"><a data-file="maps" download>Assembly maps<i data-i="download"></i></a><a data-file="notes" download>Print notes<i data-i="download"></i></a></div>
+</dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+</body></html>
