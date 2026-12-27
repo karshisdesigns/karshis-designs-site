@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Umbra's Road Trip: the drive home</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Alexander and Umbra drive home from the Houston area to Chicago in two days. Ride along, stop by stop, in 3D.">
+<meta property="og:title" content="Umbra's Road Trip: the drive home">
+<meta property="og:description" content="Two days, about 1,140 miles, one very good co-pilot. Ride along in 3D.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://karshisdesigns.com/roadtrip/">
+<meta property="og:image" content="https://karshisdesigns.com/roadtrip/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A 3D model of the route from Texas to Chicago with a little car on it">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800;900&display=swap">
+<style>
+:root{color-scheme:light;--ink:#14201a;--green:#0b6b3a;--sun:#ffcc29;--paper:#fffdf6;--dusk:#7a4fb0;--car:#14171c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 Overpass,system-ui,sans-serif;overflow-x:clip}
+img,video{display:block;max-width:100%}
+h1,h2,h3{font-weight:900;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,5vw,46px)}
+p{margin:0}
+.w{max-width:1160px;margin:0 auto;padding-inline:max(16px,3vw)}
+.go{position:sticky;top:0;z-index:9;height:44px;background:#6b726e}
+.go::before{content:"";position:absolute;inset:21px 0 auto;border-top:3px dashed var(--sun)}
+.go svg{position:absolute;left:0;top:2px;width:58px;height:40px;transform:translateX(var(--x,8px))}
+.top{background:var(--sun)}
+.top .w{padding-top:clamp(28px,4vw,52px)}
+.top h1{font-size:clamp(40px,7.4vw,84px)}
+.top p{font-size:clamp(18px,2.2vw,22px);max-width:34em;margin-top:12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.b{font:800 17px/1.1 Overpass,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:10px;border:3px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;cursor:pointer}
+.b.two{background:transparent;color:var(--ink)}
+.b[hidden]{display:none}
+.b:focus-visible{outline:4px solid #1f4fa3;outline-offset:3px}
+.film{max-width:1500px;margin:0 auto;-webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.film video,.film img{width:100%;aspect-ratio:1200/600;object-fit:cover;object-position:50% 45%}
+.facts{background:var(--green);color:#fff}
+.facts .w{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 28px;padding-block:24px}
+.facts b{display:block;font-size:clamp(26px,3.6vw,40px);font-weight:900;line-height:1.1}
+.facts span{font-size:16px;color:#d9f0e3}
+.day{background:var(--green);color:#fff;padding-block:30px;text-align:center}
+.day p{font-size:18px;color:#d9f0e3;margin-top:4px}
+.s{position:relative;background:var(--c)}
+.s img{width:100%;aspect-ratio:16/9;max-height:92vh;object-fit:cover}
+.s div{background:var(--paper);border-radius:18px;padding:22px 24px;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.s picture{display:block}.s time{display:inline-block;background:var(--green);color:#fff;font-weight:800;font-size:16px;border-radius:7px;padding:4px 10px 2px}
+.s h3{font-size:clamp(26px,3vw,36px);margin:10px 0 6px}
+.s q{display:block;margin-top:12px;font-weight:800;color:var(--green);quotes:none}
+@media(min-width:820px){.s div{position:absolute;bottom:34px;width:min(410px,40vw)}.s.l div{left:max(24px,3vw)}.s.r div{right:max(24px,3vw)}.s.t div{bottom:auto;top:34px}}
+@media(max-width:819px){.film{-webkit-mask:none;mask:none}.film video,.film img{aspect-ratio:5/4;object-position:50% 50%}.s div{margin:-8px 14px 0;position:relative;box-shadow:none}.s{padding-bottom:26px}.s img{aspect-ratio:auto;height:auto;max-height:none}.facts .w{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sec{padding-block:clamp(40px,6vw,80px)}
+.sec>.w>p{max-width:38em;margin-top:8px}
+.bars{display:grid;gap:30px;margin-top:30px}
+.bars h3{font-size:22px;margin-bottom:10px}
+.bar{display:flex;height:54px;border-radius:12px;overflow:hidden;gap:3px}
+.bar i{font-style:normal;font-weight:800;display:grid;place-items:center;white-space:nowrap}
+.sunny{background:var(--sun)}.dark{background:var(--dusk);color:#fff}
+.ticks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:10px;font-size:15px;line-height:1.3}
+.ticks b{display:block;font-size:16px}
+@media(max-width:640px){.bar i{font-size:14px}.ticks{grid-template-columns:1fr;gap:0;font-size:17px}.ticks span{display:flex;gap:14px;padding:7px 0;border-bottom:1px solid #e4ddc8}.ticks b{width:88px;font-size:17px}.row{display:grid;grid-template-columns:1fr 1fr}.top .row{grid-template-columns:1fr}.b[hidden]{display:none}.send figure{display:none}.top .w{padding-top:22px}}
+.safe{background:#123d2a;color:#fff}
+.safe ul{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 36px}
+.safe li{font-size:17px;color:#d3e8dc}
+.safe b{display:block;font-size:22px;font-weight:900;color:#fff}
+.dogw{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;background:#123d2a}
+.dogw img{width:100%;height:100%;object-fit:cover}
+.dogw .safe{padding:clamp(28px,5vw,64px) clamp(18px,4vw,56px)}
+.dogw .safe ul{grid-template-columns:1fr;gap:16px}
+@media(max-width:900px){.dogw{grid-template-columns:1fr}.dogw img{height:auto}}
+.send{background:var(--sun)}
+.send .w{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:36px;align-items:center}
+.send img{width:210px;border-radius:12px}
+.send figure{margin:0;text-align:center;font-weight:800;font-size:15px}
+.send figcaption{margin-top:8px}
+#link{display:inline-block;padding:10px 0;color:var(--ink);margin-top:16px;font-weight:800;font-size:19px;overflow-wrap:anywhere}
+#said{min-height:1.5em;margin-top:8px;font-weight:800}
+@media(max-width:700px){.send .w{grid-template-columns:1fr}.send figure{justify-self:start}}
+footer{background:var(--ink);color:#fff;padding:34px 16px;text-align:center}
+footer b{display:block;font-size:26px;font-weight:900}
+footer span{font-size:15px;color:#b9c9c0}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="go" aria-hidden="true"><svg viewBox="0 0 64 44" id="mini"><path d="M3 21q0-4 4-5l5-9q1-2 4-2h16q3 0 5 2l9 8 11 2q5 1 5 6v7q0 3-3 3H6q-3 0-3-3z" fill="var(--car)"/><path d="M12 15l4-7h6v8H12z" fill="#5f7785"/><path d="M24 8h9l8 8H24z" fill="#e8c99b"/><path d="M6 31h54v4H6z" fill="#1b1c20"/><rect x="15" y="0" width="13" height="4" rx="1.6" fill="#d8502f"/><circle cx="39" cy="13" r="5" fill="#1b1c20"/><path d="m35 9 1-7 4 6z" fill="#1b1c20"/><path d="m40 8 3-6 1 7z" fill="#1b1c20"/><path d="M57 18l4 2v3h-5z" fill="#fff3c4"/><circle cx="16" cy="35" r="7" fill="#111"/><circle cx="16" cy="35" r="3.4" fill="#dfe4e8"/><circle cx="49" cy="35" r="7" fill="#111"/><circle cx="49" cy="35" r="3.4" fill="#dfe4e8"/></svg></div>
+
+<header class="top">
+  <div class="w">
+    <h1>Umbra and I are driving home</h1>
+    <p>The Houston area to Chicago in two days, by way of Little Rock and Memphis. Here's what I'm thinking.</p>
+    <div class="row"><a class="b" href="#ride">Ride along</a><a class="b two" href="#send">Send this to someone</a></div>
+  </div>
+  <div class="film"><video id="film" webkit-playsinline preload="auto" poster="route.jpg" muted loop playsinline autoplay aria-label="A 3D model of the route: a little black SUV drives from Texas, past the Arkansas pines, over the Mississippi and up to Chicago"><source media="(max-width:819px)" src="drive-m.mp4" type="video/mp4"><source src="drive.mp4" type="video/mp4"></video><script>if(matchMedia("(max-width:819px)").matches)document.getElementById("film").poster="route-m.jpg"</script></div>
+</header>
+
+<section class="facts"><div class="w">
+  <div><b>2 days</b><span>one night on the road</span></div>
+  <div><b>1,140 miles</b><span>through five states</span></div>
+  <div><b>18 hours</b><span>of driving, give or take</span></div>
+  <div><b>8 am start</b><span>so most of it is in daylight</span></div>
+</div></section>
+
+<main id="ride">
+<section class="day"><div class="w"><h2>Day one: Texas to the Mississippi</h2><p>About 600 miles, and the longer of the two days</p></div></section>
+
+<section class="s r t" style="--c:#c9a55a"><picture><source media="(max-width:819px)" srcset="texas-m.webp" width="1000" height="1000"><img src="texas.webp" srcset="texas-s.webp 900w, texas.webp 1760w" sizes="100vw" width="1760" height="990" alt="3D render: a black SUV with Umbra at the window passes a Texas gas station and a sign that reads Chicago 1,140 miles"></picture>
+<div><time>8:00 am</time><h3>Out of Texas</h3><p>Full tank and a walk for Umbra, then coffee and snacks at the Buc-ee's in Madisonville around 9:15. A quick stretch in Henderson before noon.</p><q>Umbra: Shotgun. Obviously.</q></div></section>
+
+<section class="s l t" style="--c:#7ea65a"><picture><source media="(max-width:819px)" srcset="texarkana-m.webp" width="1000" height="798"><img loading="lazy" src="texarkana.webp" srcset="texarkana-s.webp 900w, texarkana.webp 1760w" sizes="100vw" width="1760" height="990" alt="3D render: Umbra stands across the state line in front of the Texarkana post office, between signs for Texas and Arkansas"></picture>
+<div><time>1:40 pm</time><h3>Texarkana, in two states</h3><p>The post office sits right on the state line. Photo, lunch, gas and a good walk.</p><q>Umbra: Front paws Arkansas, back paws Texas.</q></div></section>
+
+<section class="s l" style="--c:#4a3a44"><picture><source media="(max-width:819px)" srcset="sunset-m.webp" width="1000" height="1000"><img loading="lazy" src="sunset.webp" srcset="sunset-s.webp 900w, sunset.webp 1760w" sizes="100vw" width="1760" height="990" alt="3D render: the car on a pine-lined Arkansas highway at sunset, with a sign for Memphis"></picture>
+<div><time>About 5 pm</time><h3>Sunset past Little Rock</h3><p>One last walk in daylight at 4:25, then headlights on. Memphis is about two hours from here.</p></div></section>
+
+<section class="s r" style="--c:#5a3f57"><picture><source media="(max-width:819px)" srcset="memphis-m.webp" width="1000" height="1000"><img loading="lazy" src="memphis.webp" srcset="memphis-s.webp 900w, memphis.webp 1760w" sizes="100vw" width="1760" height="990" alt="3D render: the car crosses the lit arches of the bridge into Memphis, with the pyramid and skyline behind"></picture>
+<div><time>6:45 pm</time><h3>Over the Mississippi</h3><p>The big bridge into Memphis. From here I'll stop for the night when I've had enough driving, so I'm not locked to one town.</p><q>Umbra: Is there a bed? I'd like the bed.</q></div></section>
+
+<section class="day"><div class="w"><h2>Day two: north to Chicago</h2><p>About 540 miles from Memphis, and less if I got further on day one</p></div></section>
+
+<section class="s l t" style="--c:#6f9f48"><picture><source media="(max-width:819px)" srcset="cross-m.webp" width="1000" height="798"><img loading="lazy" src="cross.webp" srcset="cross-s.webp 900w, cross.webp 1760w" sizes="100vw" width="1760" height="990" alt="3D render: Umbra plays on the grass by the giant white roadside cross in Effingham, Illinois"></picture>
+<div><time>Around lunch</time><h3>The giant cross in Effingham</h3><p>Gas in Missouri first, where it's cheaper. Then lunch and a long walk on the grass at the cross, right by the highway in Illinois.</p><q>Umbra: Finally, some grass.</q></div></section>
+
+<section class="s r t" style="--c:#4b4458"><picture><source media="(max-width:819px)" srcset="chicago-m.webp" width="1000" height="1000"><img loading="lazy" src="chicago.webp" srcset="chicago-s.webp 900w, chicago.webp 1760w" sizes="100vw" width="1760" height="990" alt="3D render: the car arrives in Chicago at dusk under the L train, with a sign that reads Welcome Home"></picture>
+<div><time>By evening</time><h3>Home</h3><p>One more stretch in Kankakee, then the skyline.</p><q>Umbra: My couch. My rules.</q></div></section>
+</main>
+
+<section class="sec"><div class="w">
+  <h2>Most of the driving is in daylight</h2>
+  <p>Times are for an 8 am start. Leaving at 9 moves everything an hour later.</p>
+  <div class="bars">
+    <div><h3>Day one, to Memphis</h3><div class="bar"><i class="sunny" style="flex:9">Daylight</i><i class="dark" style="flex:1.75">Dark</i></div>
+    <div class="ticks"><span><b>8:00 am</b>Leave</span><span><b>9:15 am</b>Madisonville</span><span><b>1:40 pm</b>Texarkana</span><span><b>4:25 pm</b>Little Rock</span><span><b>6:45 pm</b>Memphis</span></div></div>
+    <div><h3>Day two, if I start from Memphis</h3><div class="bar"><i class="sunny" style="flex:8.5">Daylight</i><i class="dark" style="flex:1.1">Dark</i></div>
+    <div class="ticks"><span><b>8:00 am</b>Leave</span><span><b>10:10 am</b>Sikeston</span><span><b>1:15 pm</b>Effingham</span><span><b>4:15 pm</b>Kankakee</span><span><b>5:35 pm</b>Chicago</span></div></div>
+  </div>
+</div></section>
+
+<div class="dogw"><img loading="lazy" src="umbra.webp" width="1200" height="960" alt="3D render: Umbra, a black dog with pointy ears, leans out of the car window">
+<section class="safe"><h2>How I'm keeping it easy</h2><ul>
+<li><b>Daylight first</b>I like driving with the sun up, so I'm leaving at 8.</li>
+<li><b>No fixed town for the night</b>I'll stop when I've had enough, in Memphis or farther on.</li>
+<li><b>Real breaks</b>Every stop is also a walk for Umbra.</li>
+</ul></section></div>
+
+<section class="send" id="send"><div class="w sec">
+  <div><h2>Send this to someone</h2><p>Anyone with the link can open it. No account or app needed.</p>
+  <div class="row"><button class="b" id="share" type="button" hidden>Share</button><a class="b" id="sms" href="#send">Text it</a><a class="b two" id="mail" href="#send">Email it</a><button class="b two" id="copy" type="button">Copy link</button></div>
+  <a id="link" href="https://karshisdesigns.com/roadtrip/">karshisdesigns.com/roadtrip</a><p id="said" role="status"></p></div>
+  <figure><img src="qr.svg" width="210" height="210" alt="QR code for karshisdesigns.com/roadtrip"><figcaption>Or scan it from my phone</figcaption></figure>
+</div></section>
+
+<footer><b>From Alexander and Umbra</b><span>Times and miles are approximate.</span></footer>
+
+<script>
+{
+const url='https://karshisdesigns.com/roadtrip/',msg="Here's my plan for the drive home with Umbra. Take a look and tell me what you think: ",$=i=>document.getElementById(i);
+$('sms').href='sms:?&body='+encodeURIComponent(msg+url);
+$('mail').href='mailto:?subject='+encodeURIComponent('The drive home with Umbra')+'&body='+encodeURIComponent(msg+'\n\n'+url);
+$('copy').onclick=()=>navigator.clipboard.writeText(url).then(()=>{$('said').textContent='Link copied.'},()=>{$('said').textContent='Press and hold the link above to copy it.'});
+if(navigator.share){$('share').hidden=false;$('share').onclick=()=>navigator.share({title:document.title,text:msg.trim(),url}).catch(()=>{})}
+const mini=$('mini');let busy=false;
+const move=()=>{busy=false;const d=document.documentElement,t=Math.min(1,scrollY/Math.max(1,d.scrollHeight-innerHeight));mini.style.setProperty('--x',8+t*(innerWidth-82)+'px')};
+const go=()=>{if(!busy){busy=true;requestAnimationFrame(move)}};
+addEventListener('scroll',go,{passive:true});addEventListener('resize',go);move();
+$('film').onclick=()=>$('film').play();
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){$('film').removeAttribute('autoplay');$('film').pause()}
+}
+</script>
+</body>
+</html>
