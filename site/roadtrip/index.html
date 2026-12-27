@@ -10,7 +10,7 @@
 <meta property="og:description" content="Two days, about 1,140 miles, one very good co-pilot. Ride along in 3D.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://karshisdesigns.com/roadtrip/">
-<meta property="og:image" content="https://karshisdesigns.com/roadtrip/og.jpg">
+<meta property="og:image" content="https://karshisdesigns.com/roadtrip/og2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="A 3D model of the route from Texas to Chicago with a little car on it">
@@ -50,7 +50,7 @@ p{margin:0}
 .s{position:relative;background:var(--c)}
 .s img{width:100%;height:auto;max-height:92vh;object-fit:cover}
 .s div{background:var(--paper);border-radius:18px;padding:22px 24px;box-shadow:0 10px 30px rgba(0,0,0,.28)}
-.s picture{display:block}.s time{display:inline-block;background:var(--green);color:#fff;font-weight:800;font-size:16px;border-radius:7px;padding:4px 10px 2px}
+.s picture{display:block}[data-v]{position:relative;display:block}[data-v] video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}[data-v] video.on{opacity:1}.s time{display:inline-block;background:var(--green);color:#fff;font-weight:800;font-size:16px;border-radius:7px;padding:4px 10px 2px}
 .s h3{font-size:clamp(26px,3vw,36px);margin:10px 0 6px}
 .s q{display:block;margin-top:12px;font-weight:800;color:var(--green);quotes:none}
 @media(min-width:820px){.s div{position:absolute;bottom:34px;width:min(410px,40vw)}.s.l div{left:max(24px,3vw)}.s.r div{right:max(24px,3vw)}.s.t div{bottom:auto;top:34px}}
@@ -70,10 +70,10 @@ p{margin:0}
 .safe li{font-size:17px;color:#d3e8dc}
 .safe b{display:block;font-size:22px;font-weight:900;color:#fff}
 .dogw{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;background:#123d2a}
-.dogw img{width:100%;height:100%;object-fit:cover}
+.dogw picture{height:100%}.dogw img{width:100%;height:100%;object-fit:cover}
 .dogw .safe{padding:clamp(28px,5vw,64px) clamp(18px,4vw,56px)}
 .dogw .safe ul{grid-template-columns:1fr;gap:16px}
-@media(max-width:900px){.dogw{grid-template-columns:1fr}.dogw img{height:auto}}
+@media(max-width:900px){.dogw{grid-template-columns:1fr}.dogw picture,.dogw img{height:auto}}
 .send{background:var(--sun)}
 .send .w{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:36px;align-items:center}
 .send img{width:210px;border-radius:12px}
@@ -89,7 +89,7 @@ footer span{font-size:15px;color:#b9c9c0}
 </style>
 </head>
 <body>
-<div class="go" aria-hidden="true"><svg viewBox="0 0 64 44" id="mini"><path d="M3 21q0-4 4-5l5-9q1-2 4-2h16q3 0 5 2l9 8 11 2q5 1 5 6v7q0 3-3 3H6q-3 0-3-3z" fill="var(--car)"/><path d="M12 15l4-7h6v8H12z" fill="#5f7785"/><path d="M24 8h9l8 8H24z" fill="#e8c99b"/><path d="M6 31h54v4H6z" fill="#1b1c20"/><rect x="15" y="0" width="13" height="4" rx="1.6" fill="#d8502f"/><circle cx="39" cy="13" r="5" fill="#1b1c20"/><path d="m35 9 1-7 4 6z" fill="#1b1c20"/><path d="m40 8 3-6 1 7z" fill="#1b1c20"/><path d="M57 18l4 2v3h-5z" fill="#fff3c4"/><circle cx="16" cy="35" r="7" fill="#111"/><circle cx="16" cy="35" r="3.4" fill="#dfe4e8"/><circle cx="49" cy="35" r="7" fill="#111"/><circle cx="49" cy="35" r="3.4" fill="#dfe4e8"/></svg></div>
+<div class="go" aria-hidden="true"><svg viewBox="0 0 64 44" id="mini"><path d="M3 21q0-4 4-5l5-9q1-2 4-2h16q3 0 5 2l9 8 11 2q5 1 5 6v7q0 3-3 3H6q-3 0-3-3z" fill="var(--car)"/><path d="M12 15l4-7h8v8H12z" fill="#e8c99b"/><path d="M26 8h8l8 8H26z" fill="#5f7785"/><circle cx="18" cy="11" r="5" fill="#1b1c20"/><path d="m14 8 0-8 4 6z" fill="#1b1c20"/><path d="m18 6 3-6 1 7z" fill="#1b1c20"/><path d="M14 15h8v2.4h-8z" fill="#e5392f"/><path d="M57 18l4 2v3h-5z" fill="#fff3c4"/><circle cx="16" cy="35" r="7" fill="#111"/><circle cx="16" cy="35" r="3.4" fill="#dfe4e8"/><circle cx="49" cy="35" r="7" fill="#111"/><circle cx="49" cy="35" r="3.4" fill="#dfe4e8"/></svg></div>
 
 <header class="top">
   <div class="w">
@@ -97,7 +97,7 @@ footer span{font-size:15px;color:#b9c9c0}
     <p>The Houston area to Chicago in two days, by way of Little Rock and Memphis. Here's what I'm thinking.</p>
     <div class="row"><a class="b" href="#ride">Ride along</a><a class="b two" href="#send">Send this to someone</a></div>
   </div>
-  <div class="film"><video id="film" webkit-playsinline preload="auto" poster="route.jpg" muted loop playsinline autoplay aria-label="A 3D model of the route: a little black SUV drives from Texas, past the Arkansas pines, over the Mississippi and up to Chicago"><source media="(max-width:819px)" src="drive-m.mp4" type="video/mp4"><source src="drive.mp4" type="video/mp4"></video><script>if(matchMedia("(max-width:819px)").matches)document.getElementById("film").poster="route-m.jpg"</script></div>
+  <div class="film"><video id="film" webkit-playsinline preload="auto" poster="route.jpg?3" muted loop playsinline autoplay aria-label="A 3D model of the route: a little black SUV drives from Texas, past the Arkansas pines, over the Mississippi and up to Chicago"><source media="(max-width:819px)" src="drive-m.mp4?3" type="video/mp4"><source src="drive.mp4?3" type="video/mp4"></video><script>if(matchMedia("(max-width:819px)").matches)document.getElementById("film").poster="route-m.jpg?3"</script></div>
 </header>
 
 <section class="facts"><div class="w">
@@ -110,24 +110,24 @@ footer span{font-size:15px;color:#b9c9c0}
 <main id="ride">
 <section class="day"><div class="w"><h2>Day one: Texas to the Mississippi</h2><p>About 600 miles, and the longer of the two days</p></div></section>
 
-<section class="s r t" style="--c:#c9a55a"><picture><source media="(max-width:819px)" srcset="texas-m.webp" width="1000" height="1000"><img src="texas.webp" srcset="texas-s.webp 900w, texas.webp 1760w" sizes="100vw" width="1760" height="990" alt="3D render: a black SUV with Umbra at the window passes a Texas gas station and a sign that reads Chicago 1,140 miles"></picture>
-<div><time>8:00 am</time><h3>Out of Texas</h3><p>Full tank and a walk for Umbra, then coffee and snacks at the Buc-ee's in Madisonville around 9:15. A quick stretch in Henderson before noon.</p><q>Umbra: Shotgun. Obviously.</q></div></section>
+<section class="s r t" style="--c:#c9a55a"><picture data-v="texas"><source media="(max-width:819px)" srcset="texas-m.webp?3" width="1000" height="1000"><img src="texas.webp?3" srcset="texas-s.webp?3 900w, texas.webp?3 1600w" sizes="100vw" width="1600" height="900" alt="3D render: a black SUV with Umbra at the window passes a Texas gas station and a sign that reads Chicago 1,140 miles"></picture>
+<div><time>8:00 am</time><h3>Out of Texas</h3><p>Full tank and a walk for Umbra, then coffee and snacks at the Buc-ee's in Madisonville around 9:15. A quick stretch in Henderson before noon.</p><q>Umbra: The whole back seat? Deal.</q></div></section>
 
-<section class="s l t" style="--c:#7ea65a"><picture><source media="(max-width:819px)" srcset="texarkana-m.webp" width="1000" height="798"><img loading="lazy" src="texarkana.webp" srcset="texarkana-s.webp 900w, texarkana.webp 1760w" sizes="100vw" width="1760" height="990" alt="3D render: Umbra stands across the state line in front of the Texarkana post office, between signs for Texas and Arkansas"></picture>
-<div><time>1:40 pm</time><h3>Texarkana, in two states</h3><p>The post office sits right on the state line. Photo, lunch, gas and a good walk.</p><q>Umbra: Front paws Arkansas, back paws Texas.</q></div></section>
+<section class="s l t" style="--c:#7ea65a"><picture data-v="texarkana"><source media="(max-width:819px)" srcset="texarkana-m.webp?3" width="1000" height="800"><img loading="lazy" src="texarkana.webp?3" srcset="texarkana-s.webp?3 900w, texarkana.webp?3 1600w" sizes="100vw" width="1600" height="900" alt="3D render: the black SUV with Umbra at the window crosses the state line in front of the Texarkana post office, between signs for Texas and Arkansas"></picture>
+<div><time>1:40 pm</time><h3>Texarkana, in two states</h3><p>The post office sits right on the state line. Photo, lunch, gas and a good walk.</p><q>Umbra: Nose in Arkansas, tail still in Texas.</q></div></section>
 
-<section class="s l" style="--c:#4a3a44"><picture><source media="(max-width:819px)" srcset="sunset-m.webp" width="1000" height="1000"><img loading="lazy" src="sunset.webp" srcset="sunset-s.webp 900w, sunset.webp 1760w" sizes="100vw" width="1760" height="990" alt="3D render: the car on a pine-lined Arkansas highway at sunset, with a sign for Memphis"></picture>
+<section class="s l" style="--c:#4a3a44"><picture data-v="sunset"><source media="(max-width:819px)" srcset="sunset-m.webp?3" width="1000" height="1000"><img loading="lazy" src="sunset.webp?3" srcset="sunset-s.webp?3 900w, sunset.webp?3 1600w" sizes="100vw" width="1600" height="900" alt="3D render: the car on a pine-lined Arkansas highway at sunset, with a sign for Memphis"></picture>
 <div><time>About 5 pm</time><h3>Sunset past Little Rock</h3><p>One last walk in daylight at 4:25, then headlights on. Memphis is about two hours from here.</p></div></section>
 
-<section class="s r" style="--c:#5a3f57"><picture><source media="(max-width:819px)" srcset="memphis-m.webp" width="1000" height="1000"><img loading="lazy" src="memphis.webp" srcset="memphis-s.webp 900w, memphis.webp 1760w" sizes="100vw" width="1760" height="990" alt="3D render: the car crosses the lit arches of the bridge into Memphis, with the pyramid and skyline behind"></picture>
+<section class="s r" style="--c:#5a3f57"><picture data-v="memphis"><source media="(max-width:819px)" srcset="memphis-m.webp?3" width="1000" height="1000"><img loading="lazy" src="memphis.webp?3" srcset="memphis-s.webp?3 900w, memphis.webp?3 1600w" sizes="100vw" width="1600" height="900" alt="3D render: the car crosses the lit arches of the bridge into Memphis, with the pyramid and skyline behind"></picture>
 <div><time>6:45 pm</time><h3>Over the Mississippi</h3><p>The big bridge into Memphis. From here I'll stop for the night when I've had enough driving, so I'm not locked to one town.</p><q>Umbra: Is there a bed? I'd like the bed.</q></div></section>
 
 <section class="day"><div class="w"><h2>Day two: north to Chicago</h2><p>About 540 miles from Memphis, and less if I got further on day one</p></div></section>
 
-<section class="s l t" style="--c:#6f9f48"><picture><source media="(max-width:819px)" srcset="cross-m.webp" width="1000" height="798"><img loading="lazy" src="cross.webp" srcset="cross-s.webp 900w, cross.webp 1760w" sizes="100vw" width="1760" height="990" alt="3D render: Umbra plays on the grass by the giant white roadside cross in Effingham, Illinois"></picture>
-<div><time>Around lunch</time><h3>The giant cross in Effingham</h3><p>Gas in Missouri first, where it's cheaper. Then lunch and a long walk on the grass at the cross, right by the highway in Illinois.</p><q>Umbra: Finally, some grass.</q></div></section>
+<section class="s l t" style="--c:#6f9f48"><picture data-v="cross"><source media="(max-width:819px)" srcset="cross-m.webp?3" width="1000" height="1000"><img loading="lazy" src="cross.webp?3" srcset="cross-s.webp?3 900w, cross.webp?3 1600w" sizes="100vw" width="1600" height="900" alt="3D render: the black SUV with Umbra at the window drives past the giant white roadside cross in Effingham, Illinois"></picture>
+<div><time>Around lunch</time><h3>The giant cross in Effingham</h3><p>Gas in Missouri first, where it's cheaper. Then lunch and a long walk on the grass at the cross, right by the highway in Illinois.</p><q>Umbra: Is that grass? Pull over.</q></div></section>
 
-<section class="s r t" style="--c:#4b4458"><picture><source media="(max-width:819px)" srcset="chicago-m.webp" width="1000" height="1000"><img loading="lazy" src="chicago.webp" srcset="chicago-s.webp 900w, chicago.webp 1760w" sizes="100vw" width="1760" height="990" alt="3D render: the car arrives in Chicago at dusk under the L train, with a sign that reads Welcome Home"></picture>
+<section class="s r t" style="--c:#4b4458"><picture data-v="chicago"><source media="(max-width:819px)" srcset="chicago-m.webp?3" width="1000" height="1000"><img loading="lazy" src="chicago.webp?3" srcset="chicago-s.webp?3 900w, chicago.webp?3 1600w" sizes="100vw" width="1600" height="900" alt="3D render: the car arrives in Chicago at dusk under the L train, with a sign that reads Welcome Home"></picture>
 <div><time>By evening</time><h3>Home</h3><p>One more stretch in Kankakee, then the skyline.</p><q>Umbra: My couch. My rules.</q></div></section>
 </main>
 
@@ -142,7 +142,7 @@ footer span{font-size:15px;color:#b9c9c0}
   </div>
 </div></section>
 
-<div class="dogw"><img loading="lazy" src="umbra.webp" width="1200" height="960" alt="3D render: Umbra, a black dog with pointy ears, leans out of the car window">
+<div class="dogw"><picture data-v="umbra"><img loading="lazy" src="umbra.webp?3" width="1000" height="800" alt="3D render: Umbra, a black dog with pointy ears, leans out of the car window"></picture>
 <section class="safe"><h2>How I'm keeping it easy</h2><ul>
 <li><b>Daylight first</b>I like driving with the sun up, so I'm leaving at 8.</li>
 <li><b>No fixed town for the night</b>I'll stop when I've had enough, in Memphis or farther on.</li>
@@ -170,7 +170,12 @@ const move=()=>{busy=false;const d=document.documentElement,t=Math.min(1,scrollY
 const go=()=>{if(!busy){busy=true;requestAnimationFrame(move)}};
 addEventListener('scroll',go,{passive:true});addEventListener('resize',go);move();
 $('film').onclick=()=>$('film').play();
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){$('film').removeAttribute('autoplay');$('film').pause()}
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches,small=matchMedia('(max-width:819px)').matches;
+if(!calm&&'IntersectionObserver' in window){
+const io=new IntersectionObserver(es=>es.forEach(e=>{const b=e.target;let v=b.querySelector('video');
+if(e.isIntersecting){if(!v){v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('aria-hidden','true');v.preload='auto';v.onplaying=()=>v.classList.add('on');v.src=b.dataset.v+(small&&b.dataset.v!=='umbra'?'-m':'')+'.mp4?3';b.append(v)}v.play().catch(()=>{})}else if(v)v.pause()}),{rootMargin:'120px 0px'});
+document.querySelectorAll('[data-v]').forEach(b=>io.observe(b))}
+if(calm){$('film').removeAttribute('autoplay');$('film').pause()}
 }
 </script>
 </body>
