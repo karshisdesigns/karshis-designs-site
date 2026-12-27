@@ -78,7 +78,11 @@ figure{margin:0}.ph{aspect-ratio:4/3;overflow:hidden}figcaption{font-size:13px;l
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .big{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:8px 18px;font-weight:800;background:var(--red);color:#fff;text-decoration:none;border-radius:6px;text-align:center}
 .big.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--rule)}
-.punch,.dirs{grid-column:1/-1}
+.punch{grid-column:1/-1}
+.near{display:grid;gap:8px;margin-top:5px}
+.near button{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:center;text-align:start;width:100%;min-height:60px;background:var(--card);box-shadow:0 0 0 1.5px light-dark(#10202b44,#a9c3d155)}
+.near .th{height:60px;display:grid;place-items:center;overflow:hidden}.near .win{width:72px}
+.near b{display:block;line-height:1.2}.near small{color:var(--soft);font-size:14px}
 .punch:disabled{opacity:.6}
 .punched .punch{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--rule)}
 .stamp{position:absolute;right:18px;bottom:-10px;width:112px;height:112px;border-radius:50%;display:none;place-content:center;text-align:center;font:400 25px/1 Limelight,Georgia,serif;color:var(--night);background:var(--gold);box-shadow:inset 0 0 0 4px var(--gold),inset 0 0 0 7px var(--night);transform:rotate(-14deg);z-index:2}
@@ -171,7 +175,7 @@ dialog[open]{animation:up .28s cubic-bezier(.2,.8,.3,1)}
  #deck>.stop .wk{justify-content:flex-start}
  #deck>.stop .ticket{grid-column:2;grid-row:3;margin:0;padding:20px 24px 18px;gap:10px}
  #deck>.stop .ticket dl{padding-block:9px;gap:3px 14px}
- #deck>.stop .acts{grid-template-columns:repeat(3,1fr)}#deck>.stop .dirs{grid-column:auto}
+ 
  #deck>.stop .stamp{right:4%;bottom:6%;width:150px;height:150px;font-size:34px}
  #chips{flex-wrap:wrap}
  #strip button{flex-basis:48px}

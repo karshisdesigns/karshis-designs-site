@@ -1,7 +1,7 @@
 {
 const $=i=>document.getElementById(i),YEAR=2027;
 const LINES={r:["Roscoe Village and Lincoln Square","#7a4526"],n:["Andersonville, Edgewater and Uptown","#b8122f"],p:["Northalsted, Lakeview and Lincoln Park","#57389c"],d:["Downtown and Gold Coast","#0b62ad"],w:["West Town, Logan and Garfield Park","#0a7a43"],s:["Pilsen and the South Side","#b8430a"]};
-const TAGS={free:"Free",lunch:"Cheap lunch",dog:"Dogs welcome"};
+const TAGS={free:"Free",dog:"Dogs welcome"};
 const fmt=(d,o)=>d.toLocaleDateString("en-US",o),md={month:"short",day:"numeric"};
 STOPS.forEach((o,i)=>{o.i=i+1;o.c=LINES[o.z][1];o.from=new Date(YEAR,0,4+i*7);o.to=new Date(YEAR,0,10+i*7);o.span=`${fmt(o.from,md)} to ${fmt(o.to,md)}`;
  const w=Math.max(...o.n.split(/[\s&]+/).map(x=>x.length));o.fit=126/w; // widest word sets the lettering size
@@ -24,11 +24,20 @@ const win=(o,x,w)=>`<div class="win" ${x?"data-shot":""}>${art(o)}${x?`<div clas
 const QS=["Not a queer spot","A queer thread","Queer-owned or regular queer nights","Queer through and through"];
 const meter=q=>`<span class="meter" role="img" aria-label="${q} out of 3">${[1,2,3].map(k=>`<i${k<=q?' class="on"':""}></i>`).join("")}</span>`;
 const pics=o=>"https://www.google.com/search?udm=2&q="+encodeURIComponent((o.g||o.n+" "+o.hood)+" Chicago");
+// Google Calendar link: the stop's own date, or the Saturday of its week
+const cal=o=>{const [d,a,z,last]=o.cal||[],pad=n=>String(n).padStart(2,"0"),ymd=t=>`${t.getFullYear()}${pad(t.getMonth()+1)}${pad(t.getDate())}`,day=d?new Date(YEAR,d.slice(0,2)-1,+d.slice(2)):new Date(YEAR,0,9+(o.i-1)*7);let from=ymd(day),to;
+ if(a){const e=new Date(day);if(z<a)e.setDate(e.getDate()+1);from+=`T${a}00`;to=`${ymd(e)}T${z}00`}else{const e=last?new Date(YEAR,last.slice(0,2)-1,+last.slice(2)):new Date(day);e.setDate(e.getDate()+1);to=ymd(e)}
+ return "https://calendar.google.com/calendar/render?action=TEMPLATE&ctz=America/Chicago&text="+encodeURIComponent(o.n+(/probably/i.test(o.when)?" (check the date)":""))+`&dates=${from}/${to}&location=`+encodeURIComponent(o.at+", Chicago")+"&details="+encodeURIComponent(`${o.why}\n\nWhen: ${o.when}\nCost: ${o.price}${o.chk?"\n"+o.chk:""}\n\nhttps://karshisdesigns.com/52/#week-${o.i}`)};
+// other stops you could walk to, leaving out events that only happen on certain dates
+const walk=(a,b)=>Math.round((Math.abs(a.xy[0]-b.xy[0])+Math.abs(a.xy[1]-b.xy[1]))/40); // 800 to the mile, 20 minutes a mile
+const near=o=>!o.xy?[]:STOPS.filter(p=>p!=o&&p.xy&&!p.ev&&walk(o,p)<=20).sort((p,r)=>walk(o,p)-walk(o,r)).slice(0,2);
+const nearby=o=>{const l=near(o);return l.length?`<section><h3>While you're there</h3><div class="near">${l.map(p=>{const m=walk(o,p);return `<button data-open="${p.i}" style="--c:${p.c}"><span class="th">${win(p,p.ph.find(x=>x.k!="l"),250)}</span><span><b>${p.n}</b><small>${m<3?"Right by it":`About ${m} min on foot`}</small></span></button>`}).join("")}</div></section>`:""};
 const dir=o=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent((/^(queen|pops|handbag|cgmc|aboutface|hambingo|charlies|falala|shedd|reeling|southside)$/.test(o.id)?"":o.n+", ")+o.at+", Chicago");
 const stamp='<div class="stamp"><span>Been</span><small></small></div>';
 const inner=o=>{const [x,...more]=o.ph;return `<div class="pic"><div class="hold">${win(o,x,960)}${stamp}</div>${x?`<p class="cred">${credit(x)}</p>`:""}</div><div class="name"><div class="wk"><span>Week ${o.i}</span><span>${o.span}</span></div><h2>${o.n}</h2><p class="what">${o.what}</p></div>
 <div class="ticket"><section><h3>Why go</h3><p class="why">${o.why}</p></section><section><h3>What you'll see</h3><ul class="see">${o.see.map(t=>`<li>${t}</li>`).join("")}</ul></section>${more.length?`<div class="more">${more.map(y=>`<figure data-shot><div class="ph">${img(y,500)}</div><figcaption>${credit(y)}</figcaption></figure>`).join("")}</div>`:""}<section class="queer q${o.q}"><h3>How queer is it? ${meter(o.q)}</h3><p>${o.q?`<b>${QS[o.q]}.</b> ${o.qw}`:"Not specifically. We found nothing queer about it, so it's here for its own sake."}</p></section><dl><dt>Go</dt><dd>${o.when}</dd><dt>Cost</dt><dd>${o.price}</dd><dt>Where</dt><dd>${o.at}${o.hood=="Citywide"?"":", "+o.hood}</dd></dl>${o.chk?`<p class="chk"><b>${o.ask?"Check first.":"Good to know."}</b> ${o.chk}</p>`:""}${o.t.length?`<div class="tags">${o.t.map(t=>`<span>${TAGS[t]}</span>`).join("")}</div>`:""}
-<div class="acts"><button class="big punch" data-punch="${o.i}" disabled>Punch this ticket</button><a class="big line" href="${pics(o)}" target="_blank" rel="noopener">More photos</a><a class="big line" href="${o.url}" target="_blank" rel="noopener">Website</a>${o.xy?`<a class="big line dirs" href="${dir(o)}" target="_blank" rel="noopener">Directions</a>`:""}</div></div>`};
+${nearby(o)}
+<div class="acts"><button class="big punch" data-punch="${o.i}" disabled>Punch this ticket</button><a class="big line" href="${pics(o)}" target="_blank" rel="noopener">More photos</a><a class="big line" href="${o.url}" target="_blank" rel="noopener">Website</a><a class="big line cal" href="${cal(o)}" target="_blank" rel="noopener">Add to calendar</a>${o.xy?`<a class="big line dirs" href="${dir(o)}" target="_blank" rel="noopener">Directions</a>`:""}</div></div>`};
 const sty=o=>`--c:${o.c};--fs:${o.fit.toFixed(1)}vw;--fd:${(o.fit*.43).toFixed(2)}vw;--fk:${(o.fit*4.6).toFixed(0)}px;--ps:${o.fit.toFixed(1)}cqw`;
 
 /* week */
@@ -47,7 +56,7 @@ let mon=-1;$("line").innerHTML=STOPS.map(o=>{let h="";if(o.from.getMonth()!=mon)
  return h+`<button class="row${o.i==now?" now":""}" data-w="${o.i}" data-open="${o.i}" style="--c:${o.c}"><span class="dot">${o.i}</span><span><b>${o.n}</b><small>${o.i==now?(started?"This week, ":"First stop, "):""}${o.span}</small>${o.q>1?meter(o.q):""}</span><span class="th">${win(o,o.ph.find(x=>x.k!="l"),250)}</span></button>`}).join("");
 
 /* posters */
-const FILT=[["all","All"],["todo","Not yet"],["been","Been"],["queer","Queer picks"],["q3","Most queer"],["free","Free"],["lunch","Cheap lunch"],["dog","Dogs welcome"],["chk","Check first"],...Object.entries(LINES).map(([k,v])=>[k,v[0]])];
+const FILT=[["all","All"],["todo","Not yet"],["been","Been"],["queer","Queer picks"],["q3","Most queer"],["free","Free"],["dog","Dogs welcome"],["chk","Check first"],...Object.entries(LINES).map(([k,v])=>[k,v[0]])];
 const fits=o=>filt=="all"||(filt=="todo"?!been[o.i]:filt=="been"?!!been[o.i]:filt=="chk"?o.ask:filt=="queer"?o.q>1:filt=="q3"?o.q==3:LINES[filt]?o.z==filt:o.t.includes(filt));
 $("chips").innerHTML=FILT.map(([k,v])=>`<button data-filt="${k}" aria-pressed="${k=="all"}">${v}</button>`).join("");
 $("wall").innerHTML=STOPS.map(o=>`<button class="post" data-w="${o.i}" data-open="${o.i}" style="${sty(o)}" aria-label="Week ${o.i}, ${o.n}, ${o.hood}. ${QS[o.q]}">${win(o,o.ph.find(x=>x.k!="l"),500)}<span class="cap"><b>${o.n}</b><small>${o.hood}</small>${o.q>1?meter(o.q):""}</span>${stamp}</button>`).join("");
@@ -64,8 +73,8 @@ function lucky(){let pool=STOPS.filter(o=>fits(o)&&!been[o.i]);if(!pool.length)p
 const SHORE=[[-1050,7600],[-1010,7000],[-960,6400],[-930,5750],[-700,5500],[-650,5000],[-620,4650],[-250,4600],[-200,4350],[-480,4150],[-420,3700],[-170,3300],[-130,2800],[-120,2400],[20,2000],[140,1650],[90,1350],[180,1080],[330,900],[380,620],[1050,600],[1050,520],[420,470],[420,260],[520,150],[500,-500],[560,-1000],[1000,-1180],[960,-1350],[640,-1500],[700,-2200],[860,-3000],[1000,-3600],[1350,-4400]];
 const RIVER=[[[420,340],[100,330],[-200,310],[-400,340],[-500,560],[-640,800],[-900,1150],[-960,1500],[-1350,1950],[-1700,2350],[-2050,2750],[-2500,3150],[-2720,3500],[-2850,4000],[-3000,4700],[-3080,5300],[-3150,6400],[-3150,20000]],[[-400,340],[-440,0],[-440,-800],[-330,-1300],[-480,-1750],[-950,-2250],[-1500,-2650],[-2300,-3000],[-3400,-3400],[-20000,-8000]]];
 const RAIL=[["#7a4526",[[-3600,4800],[-3100,4760],[-2400,4700],[-1850,4680],[-1800,4000],[-1720,3420],[-1400,3400],[-960,3400],[-950,2000],[-800,1650],[-400,1500],[-300,800],[-260,200],[-200,150]]],["#b8122f",[[-1650,7600],[-1200,6550],[-1150,5500],[-1150,4600],[-950,3900],[-930,1900],[-650,1550],[-100,1200],[0,900],[0,-1200],[-200,-2200],[-220,-9500]]],["#0b62ad",[[-20000,6200],[-5200,4750],[-3900,3900],[-3450,3200],[-3200,2600],[-2300,2000],[-1550,1200],[-850,500],[-540,220],[0,190],[0,-500],[-600,-740],[-20000,-760]]],["#0a7a43",[[-20000,200],[-200,200],[100,170],[100,-480],[0,-900],[0,-6300]]]];
-const HOODS=[["Rogers Park",-2500,6900],["Lincoln Square",-3750,5200],["Roscoe Village",-2150,3300],["Avondale",-3900,3150],["Logan Square",-3500,2050],["Garfield Park",-3450,-250],["West Town",-2100,900],["Bridgeport",-1700,-3150],["Bronzeville",-900,-3900]];
-const AREAS={city:[-4300,1150,7000,-5900],north:[-3700,250,6700,2200],down:[-560,480,1330,-560]};
+const HOODS=[["Rogers Park",-2500,6900],["Lincoln Square",-3750,5200],["Roscoe Village",-2150,3300],["Avondale",-3900,3150],["Logan Square",-3500,2050],["Garfield Park",-3450,-250],["Norwood Park",-6050,5550],["West Town",-2100,900],["Bridgeport",-1700,-3150],["Bronzeville",-900,-3900]];
+const AREAS={city:[-6250,1150,7000,-5900],north:[-3700,250,6700,2200],down:[-560,480,1330,-560]};
 let box=[...AREAS.city],cam=null,picked=null,area="city",anim;
 const map=$("map");
 function frame(a){const W=map.clientWidth||390,H=map.clientHeight||600,padT=70,padB=112;const s=Math.min((W-24)/(a[1]-a[0]),(H-padT-padB)/(a[2]-a[3]));return{s,x:(a[0]+a[1])/2-(W/2)/s,y:(a[2]+a[3])/2+(padT+(H-padT-padB)/2)/s}}
@@ -106,7 +115,7 @@ function hash(h){try{history.replaceState(null,"","#"+h)}catch{}}
 function show(v,quiet){view=v;VIEWS.forEach(k=>$("v-"+k).hidden=k!=v);document.querySelectorAll("#tabs a").forEach(a=>a.dataset.v==v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
  if(v=="week")jump(sel);if(v=="map"){if(!picked)pin(now==41?40:now);else draw()}if(v=="year"&&!quiet&&now>3&&!show.y){show.y=1;$("line").querySelector(".now").scrollIntoView({block:"center"})}if(v!="week"&&!quiet)hash(v)}
 function route(){const h=location.hash.slice(1),w=/^week-(\d+)$/.exec(h);if(/^been[-.]/.test(h))return offer(h);if(w){sel=Math.min(52,Math.max(1,+w[1]));show("week")}else show(VIEWS.includes(h)?h:"week")}
-function open(i){shown=i;const o=STOPS[i-1];$("sheetin").innerHTML=`<article class="stop" data-w="${i}" style="${sty(o)}">${inner(o)}</article>`;paint();if(!$("sheet").open)$("sheet").showModal();$("sheet").scrollTop=0}
+function open(i){shown=i;const o=STOPS[i-1];$("sheetin").innerHTML=`<article class="stop" data-w="${i}" style="${sty(o)}">${inner(o)}</article>`;paint();if(!$("sheet").open)$("sheet").showModal();$("sheet").scrollTop=0;$("sheet").querySelector("[data-close]").focus({preventScroll:true})}
 
 /* punches: this browser on the website, the owner's account inside Claude */
 const KEY="stops52-2027-places",OLDKEY="stops52-2027",iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
