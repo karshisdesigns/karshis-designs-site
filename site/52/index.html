@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>52 new stops</title>
+<meta name="claude:search" content="A phone-style app with one new Chicago place for every week of 2027. Swipe through 52 illustrated art deco tickets, ride the year as a train line, find stops on a hand-drawn city map, or browse the poster wall. Punch a ticket when you have been. Also a bucket list, city guide, weekly outing planner.">
+<meta name="description" content="One new Chicago place for every week of 2027. Swipe the tickets, ride the year, and punch each stop when you've been.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://karshisdesigns.com/52/">
+<meta property="og:title" content="52 new stops">
+<meta property="og:description" content="One new Chicago place for every week of 2027.">
+<meta property="og:url" content="https://karshisdesigns.com/52/">
+<meta property="og:site_name" content="Karshis Designs">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://karshisdesigns.com/52/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="52 new stops, in art deco lettering over a gold sunburst">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#10202b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="52 stops">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preload" href="fonts/limelight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header id="top">
+  <button class="mark" id="home" aria-label="Go to this week's stop"><b>52</b><span>new stops</span></button>
+  <div class="prog"><span id="count">0 punched</span><i><u id="bar"></u></i></div>
+  <button class="round" id="info" aria-label="About this app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 10.5V17M12 7v.2"/></svg></button>
+</header>
+
+<main>
+  <section id="v-week" class="view" aria-label="Week by week">
+    <div id="deck" tabindex="0" role="group" aria-label="52 tickets, swipe or use the arrow keys"></div>
+    <div id="strip" role="group" aria-label="Jump to a week"></div>
+  </section>
+  <section id="v-year" class="view" aria-label="The year as a train line" hidden><div class="col"><h1>The 2027 line</h1><p class="lede">Fifty-two stops, one a week, running from January to New Year's Eve.</p><div id="line"></div></div></section>
+  <section id="v-map" class="view" aria-label="Map" hidden>
+    <svg id="map" role="group" aria-label="Map of the stops, drawn on Chicago's street grid"></svg>
+    <div class="zoom" role="group" aria-label="Map area"><button data-area="city" aria-pressed="true">Whole city</button><button data-area="north" aria-pressed="false">North Side</button><button data-area="down" aria-pressed="false">Downtown</button></div>
+    <div id="mini" aria-live="polite"></div>
+  </section>
+  <section id="v-posters" class="view" aria-label="Poster wall" hidden><div class="wide">
+    <div class="wallhead"><div><h1>The poster wall</h1><p class="lede" id="found"></p></div><button class="big" id="lucky">Pick one for me</button></div>
+    <div id="chips" role="group" aria-label="Filter the posters"></div>
+    <div id="wall"></div>
+    <h2>Spares</h2><p class="lede">Been to one already, or a week falls through? Swap in one of these.</p><ul id="spares"></ul>
+  </div></section>
+</main>
+
+<nav id="tabs" aria-label="Views">
+  <a href="#week" data-v="week"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v3.5a1.8 1.8 0 0 0 0 3.6V18H4v-3.9a1.8 1.8 0 0 0 0-3.6zM14.5 7v11"/></svg>Week</a>
+  <a href="#year" data-v="year"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v18"/><circle cx="7" cy="7" r="2.6"/><circle cx="7" cy="17" r="2.6"/><path d="M13 7h7M13 17h7"/></svg>Year</a>
+  <a href="#map" data-v="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6.5-6.3 6.5-11.3a6.5 6.5 0 0 0-13 0C5.5 14.7 12 21 12 21z"/><circle cx="12" cy="9.7" r="2.3"/></svg>Map</a>
+  <a href="#posters" data-v="posters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v9H4zM14 4h6v6h-6zM4 16h7v4H4zM14 13h6v7h-6z"/></svg>Posters</a>
+</nav>
+
+<dialog id="sheet" aria-label="Stop"><button class="round shut" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="sheetin"></div></dialog>
+
+<dialog id="about" aria-labelledby="abh"><button class="round shut" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="pad">
+  <h2 id="abh">52 new stops</h2>
+  <p>One new Chicago place for every week of 2027. Go when you like, then punch the ticket.</p>
+  <div id="install"><h3>Put it on your phone</h3>
+  <p><b>iPhone:</b> open this page in Safari, tap Share, then <b>Add to Home Screen</b>.</p>
+  <p><b>Android:</b> open it in Chrome, tap the menu, then <b>Add to Home screen</b>.</p>
+  <p>Add it before you start punching, because the Home Screen app keeps its own tickets.</p></div>
+  <h3>Your punches</h3><p id="where"></p>
+  <button class="big line" id="copy">Copy a link with my punches</button><p id="copied" role="status"></p>
+  <h3>Before you go</h3><p>Hours, prices and dates were checked in December 2026. Anything marked <b>Check first</b> wasn't settled then. The map is drawn on Chicago's street grid, so use Directions to find the door.</p>
+  <p class="by">Made by <a href="https://karshisdesigns.com" target="_blank" rel="noopener">Alexander Karshis</a>. An independent project, not affiliated with any of the places in it.</p>
+</div></dialog>
+
+<div id="toast" role="status"></div>
+<script src="art.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
