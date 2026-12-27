@@ -30,7 +30,7 @@ const cal=o=>{const [d,a,z,last]=o.cal||[],pad=n=>String(n).padStart(2,"0"),ymd=
  return "https://calendar.google.com/calendar/render?action=TEMPLATE&ctz=America/Chicago&text="+encodeURIComponent(o.n+(/probably/i.test(o.when)?" (check the date)":""))+`&dates=${from}/${to}&location=`+encodeURIComponent(o.at+", Chicago")+"&details="+encodeURIComponent(`${o.why}\n\nWhen: ${o.when}\nCost: ${o.price}${o.chk?"\n"+o.chk:""}\n\nhttps://karshisdesigns.com/52/#week-${o.i}`)};
 // other stops you could walk to, leaving out events that only happen on certain dates
 const walk=(a,b)=>Math.round((Math.abs(a.xy[0]-b.xy[0])+Math.abs(a.xy[1]-b.xy[1]))/40); // 800 to the mile, 20 minutes a mile
-const near=o=>!o.xy?[]:STOPS.filter(p=>p!=o&&p.xy&&!p.ev&&walk(o,p)<=20).sort((p,r)=>walk(o,p)-walk(o,r)).slice(0,2);
+const near=o=>!o.xy?[]:STOPS.filter(p=>p!=o&&p.xy&&!p.ev&&(!p.sea||o.i>=p.sea[0]&&o.i<=p.sea[1])&&walk(o,p)<=20).sort((p,r)=>walk(o,p)-walk(o,r)).slice(0,2);
 const nearby=o=>{const l=near(o);return l.length?`<section><h3>While you're there</h3><div class="near">${l.map(p=>{const m=walk(o,p);return `<button data-open="${p.i}" style="--c:${p.c}"><span class="th">${win(p,p.ph.find(x=>x.k!="l"),250)}</span><span><b>${p.n}</b><small>${m<3?"Right by it":`About ${m} min on foot`}</small></span></button>`}).join("")}</div></section>`:""};
 const dir=o=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent((/^(queen|pops|handbag|cgmc|aboutface|hambingo|charlies|falala|shedd|reeling|southside)$/.test(o.id)?"":o.n+", ")+o.at+", Chicago");
 const stamp='<div class="stamp"><span>Been</span><small></small></div>';
