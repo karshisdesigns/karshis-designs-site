@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>52 new stops</title>
-<meta name="claude:search" content="A phone-style app with one new Chicago place for every week of 2027. Swipe through 52 illustrated art deco tickets, ride the year as a train line, find stops on a hand-drawn city map, or browse the poster wall. Punch a ticket when you have been. Also a bucket list, city guide, weekly outing planner.">
-<meta name="description" content="One new Chicago place for every week of 2027. Swipe the tickets, ride the year, and punch each stop when you've been.">
+<meta name="claude:search" content="A phone-style app with one new Chicago place for every week of 2027, and a lot of them queer. Swipe through 52 art deco tickets with photos, ride the year as a train line, find stops on a hand-drawn city map, or browse the poster wall. Punch a ticket when you have been. Also a bucket list, city guide, weekly outing planner.">
+<meta name="description" content="One new Chicago place for every week of 2027, with photos, why to go and how queer it is.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://karshisdesigns.com/52/">
@@ -26,7 +26,7 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preload" href="fonts/limelight.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="app.css?v=4">
+<link rel="stylesheet" href="app.css?v=5">
 </head>
 <body>
 <header id="top">
@@ -66,6 +66,8 @@
 <dialog id="about" aria-labelledby="abh"><button class="round shut" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="pad">
   <h2 id="abh">52 new stops</h2>
   <p>One new Chicago place for every week of 2027. Go when you like, then punch the ticket.</p>
+  <h3>How queer is it?</h3><p><span data-nq>31</span> of the 52 are queer spaces, queer events, queer-owned, or have regular queer nights. The bars on each ticket say how much:</p>
+  <ul class="key"><li><span class="meter"><i class="on"></i><i class="on"></i><i class="on"></i></span> A queer space or event</li><li><span class="meter"><i class="on"></i><i class="on"></i><i></i></span> Queer-owned, or regular queer nights</li><li><span class="meter"><i class="on"></i><i></i><i></i></span> A real but smaller link</li><li><span class="meter"><i></i><i></i><i></i></span> Nothing queer that we found</li></ul>
   <div id="install"><h3>Put it on your phone</h3>
   <p><b>iPhone:</b> open this page in Safari, tap Share, then <b>Add to Home Screen</b>.</p>
   <p><b>Android:</b> open it in Chrome, tap the menu, then <b>Add to Home screen</b>.</p>
@@ -73,12 +75,13 @@
   <h3>Your punches</h3><p id="where"></p>
   <button class="big line" id="copy">Copy a link with my punches</button><p id="copied" role="status"></p>
   <h3>Before you go</h3><p>Hours, prices and dates were checked in December 2026. Anything marked <b>Check first</b> wasn't settled then. The map is drawn on Chicago's street grid, so use Directions to find the door.</p>
+  <h3>The photos</h3><p>They come from Wikimedia Commons, with the photographer and license named under each one. When a photo isn't of the place itself, the line under it says so. Tap <b>More photos</b> for the real thing.</p>
   <p class="by">Made by <a href="https://karshisdesigns.com" target="_blank" rel="noopener">Alexander Karshis</a>. An independent project, not affiliated with any of the places in it.</p>
 </div></dialog>
 
 <div id="toast" role="status"></div>
-<script src="art.js?v=4"></script>
-<script src="data.js?v=4"></script>
-<script src="app.js?v=4"></script>
+<script src="art.js?v=5"></script>
+<script src="data.js?v=5"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
