@@ -5,7 +5,7 @@ const TAGS={free:"Free",lunch:"Cheap lunch",dog:"Dogs welcome"};
 const fmt=(d,o)=>d.toLocaleDateString("en-US",o),md={month:"short",day:"numeric"};
 STOPS.forEach((o,i)=>{o.i=i+1;o.c=LINES[o.z][1];o.from=new Date(YEAR,0,4+i*7);o.to=new Date(YEAR,0,10+i*7);o.span=`${fmt(o.from,md)} to ${fmt(o.to,md)}`;
  const w=Math.max(...o.n.split(/[\s&]+/).map(x=>x.length));o.fit=126/w; // widest word sets the lettering size
- o.hub=o.z=="d"&&!!o.xy&&o.xy[1]<1300;o.ask=/guess|posted|confirmed|check|guarantee|call|closed until|closed now|closed for winter|reopen|go first|book ahead/i.test(o.chk)});
+ o.hub=o.z=="d"&&!!o.xy&&o.xy[1]<1300;o.ask=/guess|posted|confirmed|check|guarantee|call|closed until|closed now|closed for winter|reopen|for sale|book ahead/i.test(o.chk)});
 const today=new Date();today.setHours(0,0,0,0);
 const now=STOPS.findIndex(o=>today<=o.to)+1||52,started=today>=STOPS[0].from;
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
