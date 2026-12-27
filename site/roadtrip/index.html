@@ -151,7 +151,7 @@ footer span{font-size:15px;color:#b9c9c0}
 .sk .g1{background:linear-gradient(#4a9fe6,#cfeafb 78%)}.sk .g2{background:linear-gradient(#5b4f9e,#ef8f6d 52%,#ffd27d 80%);opacity:var(--k,0)}.sk .g3{background:linear-gradient(#0c1440,#2b3474 82%);opacity:var(--n,0)}
 .sk .st{inset:0 0 25%;width:100%;height:75%;opacity:var(--n,0)}.sk .st circle{fill:#fff}
 .sk .so,.sk .mo{left:0;top:0;border-radius:50%;will-change:transform}
-.sk .so{width:calc(var(--u)*2.1);height:calc(var(--u)*2.1);margin:calc(var(--u)*-1.05);background:#ffd84a;box-shadow:0 0 calc(var(--u)*1.6) calc(var(--u)*.5) rgba(255,220,110,.6)}
+.sk .so{opacity:calc(1 - var(--n,0)*1.6);width:calc(var(--u)*2.1);height:calc(var(--u)*2.1);margin:calc(var(--u)*-1.05);background:#ffd84a;box-shadow:0 0 calc(var(--u)*1.6) calc(var(--u)*.5) rgba(255,220,110,.6)}
 .sk .mo{width:calc(var(--u)*1.5);height:calc(var(--u)*1.5);margin:calc(var(--u)*-.75);background:radial-gradient(circle at 34% 38%,#d8d3c0 0 9%,transparent 10%),radial-gradient(circle at 62% 60%,#d8d3c0 0 13%,transparent 14%),#f6f1df;box-shadow:0 0 calc(var(--u)*1) rgba(246,241,223,.35)}
 .sk .cl{left:0;top:0;width:calc(var(--u)*4);height:auto;opacity:calc(1 - var(--n,0)*.88);will-change:transform}
 .sk .wd{left:0;bottom:0;height:100%;width:calc(var(--u)*130);will-change:transform}
@@ -298,7 +298,7 @@ const drawRoute=m=>{const f=at(RM.k,cl(m,480,2495),1),L=f*RT;let i=1;while(i<RL.
 /* ---- sunlight and night ---- */
 {const sk=$('sk'),wd=$('wd'),cr=$('cr'),so=$('so'),mo=$('mo'),tr=$('tr'),pl=$('pl'),fd=$('fd'),cls=all('.cl',sk),whs=all('.wh2',cr);
 const BM=[[0,480],[.45,1125],[.48,1290],[.55,1920],[1,2495]],TB=[[0,0],[8.5,.45],[9.6,.48],[13.4,.55],[21,1],[24,1]],
- MX=[[480,0],[570,6],[820,14.6],[985,29],[1125,44],[1290,66.5],[1905,66.5],[2050,75],[2235,86],[2405,95],[2495,102]],
+ MX=[[480,0],[570,6],[820,14.6],[985,29],[1125,44],[1290,66.5],[1905,66.5],[2050,75],[2235,86],[2405,92],[2495,96.6]],
  NM=[[480,'Houston area'],[540,'Texas'],[790,'Texarkana'],[850,'Arkansas'],[960,'Little Rock'],[1005,'Arkansas at sunset'],[1095,'Memphis'],[1150,'Looking for a room'],[1280,'Asleep'],[1850,'Good morning'],[1935,'Day two'],[2030,'Missouri'],[2065,'Illinois'],[2205,'Effingham'],[2270,'Illinois'],[2440,'Chicago']];
 const up=(m,a,b)=>cl((m-a)/(b-a)),icon=p=>pl.firstElementChild.innerHTML=p?'<path d="M5 3h5v18H5zM14 3h5v18h-5z"/>':'<path d="M6 3l15 9-15 9z"/>';
 let t=0,x=null,last=0,play=on,seen=false,hold=false,drag=false,W=0,U=0;
@@ -306,8 +306,8 @@ const fit=()=>{W=sk.clientWidth;U=sk.clientHeight/11.5};
 const draw=(b,dt)=>{const m=at(BM,b,1),X=at(MX,m,1);if(x===null||dt<0)x=X;else x+=(X-x)*(1-Math.exp(-dt*7));
   const cx=W*(W<700?.42:.4),n=Math.max(up(m,1005,1105)*(1-up(m,1795,1870)),up(m,2425,2492)),k=Math.max(up(m,900,1000)*(1-up(m,1040,1120)),up(m,1780,1840)*(1-up(m,1875,1935)),up(m,2320,2415)*(1-up(m,2455,2495)*.6));
   sk.style.setProperty('--n',n.toFixed(3));sk.style.setProperty('--k',k.toFixed(3));sk.style.setProperty('--bm',(n*(1-up(m,1255,1285)*(1-up(m,1900,1915)))).toFixed(3));
-  wd.style.transform=`translate3d(${(cx-(x+17)*U).toFixed(2)}px,0,0)`;
-  const pk=ease(cl(1-Math.abs(x-66.5)/5)),mv=X-x;cr.style.transform=`translate3d(${(cx-2.7*U).toFixed(2)}px,${(-pk*.5*U+(Math.abs(mv)>.02?Math.sin(x*5)*.02*U:0)).toFixed(2)}px,0)`;whs.forEach(w=>w.style.transform=`rotate(${(x/.43).toFixed(3)}rad)`);
+  const cm=Math.min(x,113-(W-cx)/U),ox=(x-cm)*U;wd.style.transform=`translate3d(${(cx-(cm+17)*U).toFixed(2)}px,0,0)`;
+  const pk=ease(cl(1-Math.abs(x-66.5)/5)),mv=X-x;cr.style.transform=`translate3d(${(cx+ox-2.7*U).toFixed(2)}px,${(-pk*.5*U+(Math.abs(mv)>.02?Math.sin(x*5)*.02*U:0)).toFixed(2)}px,0)`;whs.forEach(w=>w.style.transform=`rotate(${(x/.43).toFixed(3)}rad)`);
   const d2=m>1500,s=d2?up(m,1850,2440):up(m,425,1030),H=11.5*U;so.style.transform=`translate3d(${(mix(.16,.9,s)*W).toFixed(1)}px,${((.8-.62*Math.sin(Math.PI*mix(.06,1,s)))*H).toFixed(1)}px,0)`;
   const l=m>2300?up(m,2440,3100):up(m,1050,1850);mo.style.transform=`translate3d(${(mix(.12,.95,l)*W).toFixed(1)}px,${((.82-.62*Math.sin(Math.PI*l))*H).toFixed(1)}px,0)`;
   cls.forEach((c,i)=>{const w=4*U,sp=W+w*2,p=(((.2+i*.37)*sp-x*U*.12-m*.02*(i+1))%sp+sp)%sp-w;c.style.transform=`translate3d(${p.toFixed(1)}px,${([.1,.27,.05][i]*H).toFixed(1)}px,0) scale(${[1,.7,.85][i]})`});
