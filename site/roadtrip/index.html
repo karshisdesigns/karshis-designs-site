@@ -118,7 +118,7 @@ footer span{font-size:15px;color:#b9c9c0}
 .on .s q{animation:none}.on .s.in q{animation:bark 3.6s 1.2s ease-in-out infinite}
 @keyframes bark{0%,86%,100%{rotate:0deg}90%{rotate:-2.4deg}95%{rotate:2.4deg}}
 @media(min-width:0px){.on .s{display:flex;flex-direction:column;min-height:calc(100vh - 44px)}.on .s .pic{flex:1;display:flex}.on .s .pic picture{width:100%;position:relative}.on .s .pic img{position:absolute;inset:0;width:100%;height:100%;max-height:none}}
-@media(max-width:819px){.on .s .pic{min-height:88vw;max-height:108vw}.on .s div.card{margin-top:-22px}}
+@media(max-width:819px){.on .s .pic{min-height:88vw;max-height:108vw}.on .s .pic:has([data-v=texarkana]){min-height:80vw;max-height:84vw}.on .s div.card{margin-top:-22px}}
 @media(min-width:820px){.on .s .pic{min-height:calc(100vh - 44px)}}
 /* the night between */
 .night{position:relative;height:360vh;background:#0d1740}
@@ -276,7 +276,7 @@ const drawMap=(p,now)=>{
   const intro=ease(cl((now-t0)/1500)),fr0=at(K,p,1)-8*(1-intro),fi0=cl(Math.round(fr0),0,L),f=F[fi0],n=at(K,p,4);
   const s0=Math.min(W/2330,H/1050),s1=Math.max(H*.68/1000,W/1650),se=Math.max(s0,s1*.52),z=ease(cl((p-.02)/.12))*(1-ease(cl((p-.92)/.07)));
   const s=mix(se,s1,z),vw=W/s,cy=mix(small?.7:.66,small?.63:.6,ease(cl(p/.12)));
-  let cx=mix(p>.5?1500:900,f[7]+vw*.08,Math.max(z,small?.0:0));cx=vw>=2250?1200:cl(cx,vw/2-40,2440-vw/2);
+  let cx=mix(p>.5?1500:900,f[7]+vw*.08,Math.max(z,small?.0:0));cx=vw>=2250?1200:cl(cx,vw/2-40-70*(1-z),2440-vw/2);
   const y0=mix(690,mix(690,f[8],.55),z),X=x=>(x-cx)*s+W/2,Y=y=>(y-y0)*s+H*cy;
   const c=at(sky,n,1),css=rgb(c);if(css!==shown){shown=css;trip.style.setProperty('--sky',css);trip.style.setProperty('--fg',n>.5?'#fff':'#14201a')}
   g.setTransform(D,0,0,D,0,0);g.globalCompositeOperation='source-over';g.globalAlpha=1;g.fillStyle=css;g.fillRect(0,0,W,H);
