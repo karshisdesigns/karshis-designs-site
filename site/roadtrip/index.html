@@ -247,6 +247,7 @@ const layPaws=()=>{pw.textContent='';paws.length=0;const n=Math.max(7,Math.round
 const party=box=>{for(let i=0;i<16;i++){const v=document.createElementNS('http://www.w3.org/2000/svg','svg');v.setAttribute('viewBox','0 0 32 32');v.setAttribute('class','pop');v.setAttribute('aria-hidden','true');v.innerHTML=paw;const a=Math.PI*(1.05+i/15*.9),r=110+(i%4)*38;v.style.cssText=`left:50%;top:30%;fill:${['#ffcc29','#fff','#e5392f','#7fd0a0'][i%4]};--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r}px;--r:${(i%5-2)*24}deg;animation-delay:${i%4*60}ms`;box.append(v);v.onanimationend=()=>v.remove()}};
 const size=()=>{
   S.flat().forEach(q=>{q.h=q.e.offsetHeight;q.ct=q.c.offsetTop;q.top=Math.min(44,innerHeight-q.h);q.e.style.setProperty('--top',q.top+'px')});if(paws.w!==innerWidth){paws.w=innerWidth;layPaws()}};
+const put=(e,t)=>{if(e.textContent!==t)e.textContent=t};
 const set=(e,k,v)=>e.style.setProperty(k,v);
 let homeDone=false,shot=false;
 const scroll=()=>{
