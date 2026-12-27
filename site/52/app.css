@@ -139,13 +139,14 @@ dialog[open]{animation:up .28s cubic-bezier(.2,.8,.3,1)}
 #toast.on{visibility:visible}
 
 @media(min-width:1000px){
- .stop h2{font-size:clamp(30px,var(--fd),60px)}
- #deck>.stop{--rx:28%;--ry:50%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:4vw;padding:20px max(4vw,calc(50vw - 640px))}
+ .stop h2{font-size:clamp(30px,var(--fd),54px)}
+ #deck>.stop{--rx:28%;--ry:50%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:4vw;padding:14px max(4vw,calc(50vw - 640px))}
  #deck>.stop .pic{grid-row:1/-1;padding:0}
  #deck>.stop .pic .art{width:100%;max-height:none}
- #deck>.stop .name{grid-column:2;grid-row:2;text-align:start;padding:0 0 22px}
+ #deck>.stop .name{grid-column:2;grid-row:2;text-align:start;padding:0 0 16px}
  #deck>.stop .wk{justify-content:flex-start}
- #deck>.stop .ticket{grid-column:2;grid-row:3;margin:0;padding:24px 26px 22px}
+ #deck>.stop .ticket{grid-column:2;grid-row:3;margin:0;padding:20px 24px 18px;gap:10px}
+ #deck>.stop .ticket dl{padding-block:9px;gap:3px 14px}
  #deck>.stop .stamp{right:4%;bottom:6%;width:150px;height:150px;font-size:34px}
  #chips{flex-wrap:wrap}
  #strip button{flex-basis:48px}
