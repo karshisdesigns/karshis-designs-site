@@ -100,6 +100,7 @@ footer span{font-size:15px;color:#b9c9c0}
 .pin.up i{transform:translateX(-50%) scale(1)}
 .nudge{position:absolute;left:0;right:0;bottom:max(96px,13vh);text-align:center;font-weight:800;font-size:17px;color:var(--ink);pointer-events:none}
 .nudge::after{content:"";display:block;width:14px;height:14px;margin:6px auto 0;border:solid var(--ink);border-width:0 4px 4px 0;rotate:45deg;animation:nod 1.3s ease-in-out infinite}
+@media(min-width:820px){.nudge{bottom:2.2vh}}
 @keyframes nod{50%{translate:0 8px}}
 /* stacked scenes */
 .on .s{position:sticky;top:var(--top,44px);overflow:hidden;box-shadow:0 -14px 34px rgba(0,0,0,.28)}
@@ -275,12 +276,12 @@ const drawMap=(p,now)=>{
   const intro=ease(cl((now-t0)/1500)),fr0=at(K,p,1)-8*(1-intro),fi0=cl(Math.round(fr0),0,L),f=F[fi0],n=at(K,p,4);
   const s0=Math.min(W/2330,H/1050),s1=Math.max(H*.68/1000,W/1650),se=Math.max(s0,s1*.52),z=ease(cl((p-.02)/.12))*(1-ease(cl((p-.92)/.07)));
   const s=mix(se,s1,z),vw=W/s,cy=mix(small?.7:.66,small?.63:.6,ease(cl(p/.12)));
-  let cx=mix(p>.5?1500:900,f[7]+vw*.08,Math.max(z,small?.0:0));cx=vw>=2400?1200:cl(cx,vw/2-40,2440-vw/2);
+  let cx=mix(p>.5?1500:900,f[7]+vw*.08,Math.max(z,small?.0:0));cx=vw>=2250?1200:cl(cx,vw/2-40,2440-vw/2);
   const y0=mix(690,mix(690,f[8],.55),z),X=x=>(x-cx)*s+W/2,Y=y=>(y-y0)*s+H*cy;
   const c=at(sky,n,1),css=rgb(c);if(css!==shown){shown=css;trip.style.setProperty('--sky',css);trip.style.setProperty('--fg',n>.5?'#fff':'#14201a')}
   g.setTransform(D,0,0,D,0,0);g.globalCompositeOperation='source-over';g.globalAlpha=1;g.fillStyle=css;g.fillRect(0,0,W,H);
   const cs=(x,y,k,sp)=>{if(!cloud.width)return;const span=2900,xx=((x+now*sp+p*k*900)%span+span)%span-250;g.drawImage(cloud,X(xx),Y(y),cloud.width*s*k,cloud.height*s*k)};
-  cs(500,215,1.5,.006);cs(1500,150,1.9,.009);
+  cs(1420,190,1.5,.006);cs(2250,130,1.9,.008);
   if(plate.complete&&plate.naturalWidth)g.drawImage(plate,X(0),Y(0),M.W*s,M.H*s);
   const sh=sheets[f[0]];if(sh.complete&&sh.naturalWidth)g.drawImage(sh,f[1],f[2],f[3],f[4],X(f[5]),Y(f[6]),f[3]*s,f[4]*s);
   cs(2050,640,1.25,.012);
