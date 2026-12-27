@@ -19,12 +19,12 @@ const art=o=>{const k="w"+(++uid),f="M12 0H188V6H194V12H200V128H194V134H188V140H
 const thumb=(s,w)=>s.replace("/960px-",`/${w}px-`);
 const NOT={n:"Close by, not the spot itself.",l:"Not theirs, just the idea."};
 const img=(x,w,extra="")=>`<img src="${thumb(x.s,w)}" alt="${x.a}" loading="lazy" decoding="async" style="object-position:${x.o}" ${extra}onerror="this.closest('[data-shot]').classList.add('gone')">`;
-const credit=x=>`${NOT[x.k]?`<b>${NOT[x.k]}</b> `:""}<a href="${x.p}" target="_blank" rel="noopener">Photo${x.y?" "+x.y:""}: ${x.b}, ${x.l}</a>`;
+const credit=x=>`${x.c||NOT[x.k]?`<b>${x.c||NOT[x.k]}</b> `:""}<a href="${x.p}" target="_blank" rel="noopener">Photo${x.y?" "+x.y:""}: ${x.b}, ${x.l}</a>`;
 const win=(o,x,w)=>`<div class="win" ${x?"data-shot":""}>${art(o)}${x?`<div class="shot">${img(x,w)}</div>`:""}</div>`;
 const QS=["Not a queer spot","A queer thread","Queer-owned or regular queer nights","Queer through and through"];
 const meter=q=>`<span class="meter" role="img" aria-label="${q} out of 3">${[1,2,3].map(k=>`<i${k<=q?' class="on"':""}></i>`).join("")}</span>`;
-const pics=o=>"https://www.google.com/search?udm=2&q="+encodeURIComponent(o.n+" "+o.hood+" Chicago");
-const dir=o=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(o.n+", "+o.at+", Chicago");
+const pics=o=>"https://www.google.com/search?udm=2&q="+encodeURIComponent((o.g||o.n+" "+o.hood)+" Chicago");
+const dir=o=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent((/^(queen|pops|handbag|cgmc|aboutface|hambingo|charlies|falala|shedd|reeling|southside)$/.test(o.id)?"":o.n+", ")+o.at+", Chicago");
 const stamp='<div class="stamp"><span>Been</span><small></small></div>';
 const inner=o=>{const [x,...more]=o.ph;return `<div class="pic"><div class="hold">${win(o,x,960)}${stamp}</div>${x?`<p class="cred">${credit(x)}</p>`:""}</div><div class="name"><div class="wk"><span>Week ${o.i}</span><span>${o.span}</span></div><h2>${o.n}</h2><p class="what">${o.what}</p></div>
 <div class="ticket"><section><h3>Why go</h3><p class="why">${o.why}</p></section><section><h3>What you'll see</h3><ul class="see">${o.see.map(t=>`<li>${t}</li>`).join("")}</ul></section>${more.length?`<div class="more">${more.map(y=>`<figure data-shot><div class="ph">${img(y,500)}</div><figcaption>${credit(y)}</figcaption></figure>`).join("")}</div>`:""}<section class="queer q${o.q}"><h3>How queer is it? ${meter(o.q)}</h3><p>${o.q?`<b>${QS[o.q]}.</b> ${o.qw}`:"Not specifically. We found nothing queer about it, so it's here for its own sake."}</p></section><dl><dt>Go</dt><dd>${o.when}</dd><dt>Cost</dt><dd>${o.price}</dd><dt>Where</dt><dd>${o.at}${o.hood=="Citywide"?"":", "+o.hood}</dd></dl>${o.chk?`<p class="chk"><b>${o.ask?"Check first.":"Good to know."}</b> ${o.chk}</p>`:""}${o.t.length?`<div class="tags">${o.t.map(t=>`<span>${TAGS[t]}</span>`).join("")}</div>`:""}

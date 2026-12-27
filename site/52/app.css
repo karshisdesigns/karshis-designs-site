@@ -114,7 +114,7 @@ figure{margin:0}.ph{aspect-ratio:4/3;overflow:hidden}figcaption{font-size:13px;l
 #line .now small{color:light-dark(#b00d28,#ff9aa7)}
 #line .th{height:60px;display:grid;place-items:center;overflow:hidden}
 #line .th .win{width:74px}
-#line .meter,#mini .meter{margin-top:5px}#line .meter{display:flex}
+#line .meter,#mini .meter{margin-top:5px}#line .meter,#mini .meter{display:flex}
 
 /* map */
 #v-map{overflow:hidden;background:var(--water)}
