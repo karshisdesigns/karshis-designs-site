@@ -43,7 +43,7 @@ main{position:relative;overflow:hidden}
 /* one stop */
 .stop{--ry:150px;color:var(--cream);position:relative;overflow:hidden}
 .stop .pic{position:relative;padding:14px 16px 0;display:grid;place-items:center}
-.stop .pic .art{width:min(100%,52dvh);max-height:34dvh}
+.stop .pic .art{width:min(100%,52dvh);max-height:28dvh}
 .stop .name{position:relative;padding:14px 20px 16px;text-align:center}
 .stop .wk{display:flex;justify-content:center;gap:10px;font-weight:700;font-size:15px}
 .stop h2{font-size:clamp(28px,var(--fs,9.5vw),52px);margin:5px 0 4px;text-wrap:balance}
@@ -60,7 +60,7 @@ main{position:relative;overflow:hidden}
 .punch{grid-column:1/-1}
 .punch:disabled{opacity:.6}
 .punched .punch{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--rule)}
-.stamp{position:absolute;right:16px;bottom:-14px;width:112px;height:112px;border-radius:50%;display:none;place-content:center;text-align:center;font:400 25px/1 Limelight,Georgia,serif;color:var(--night);background:var(--gold);box-shadow:inset 0 0 0 4px var(--gold),inset 0 0 0 7px var(--night);transform:rotate(-14deg);z-index:2}
+.stamp{position:absolute;right:18px;bottom:-10px;width:112px;height:112px;border-radius:50%;display:none;place-content:center;text-align:center;font:400 25px/1 Limelight,Georgia,serif;color:var(--night);background:var(--gold);box-shadow:inset 0 0 0 4px var(--gold),inset 0 0 0 7px var(--night);transform:rotate(-14deg);z-index:2}
 .stamp small{display:block;font:800 13px/1.2 Figtree,sans-serif;margin-top:4px}
 .punched .stamp{display:grid}
 .just .stamp{animation:hit .38s cubic-bezier(.2,1.6,.4,1)}
@@ -146,7 +146,8 @@ dialog[open]{animation:up .28s cubic-bezier(.2,.8,.3,1)}
  #deck>.stop .name{grid-column:2;grid-row:2;text-align:start;padding:0 0 22px}
  #deck>.stop .wk{justify-content:flex-start}
  #deck>.stop .ticket{grid-column:2;grid-row:3;margin:0;padding:24px 26px 22px}
- #deck>.stop .stamp{right:0;bottom:-20px}
+ #deck>.stop .stamp{right:4%;bottom:6%;width:150px;height:150px;font-size:34px}
+ #chips{flex-wrap:wrap}
  #strip button{flex-basis:48px}
  #tabs{grid-template-columns:repeat(4,140px);justify-content:center}
  #wall{grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:18px}
