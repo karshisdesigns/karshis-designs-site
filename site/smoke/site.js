@@ -13,7 +13,7 @@ all('dialog').forEach(d=>{d.querySelector('button').onclick=()=>d.close();d.oncl
 for(const [file,label] of [['Floating','Graphite'],['Chalk','Chalk'],['Fjord','Fjord'],['Underside','Test pad and vents']]){
  let b=document.createElement('button'),im=document.createElement('img');im.src=''+file+'.webp';im.alt='';im.loading='lazy';b.append(im,label);b.onclick=()=>{q('#photo img').src=im.src;q('#photo img').alt=label;q('#photo p').textContent=label+'  /  CAD render';$('photo').showModal()};$('gallery').append(b)
 }
-const states=[['OK','Normal supply','The bar stays dark. A local check would report the status of both reserves.'],['AC','Supply lost','A stationary power symbol and local message would identify an outage. The alarm and lighting branches would draw on separate reserves.'],['!','Cue battery fault','A named fault and local trouble signal would distinguish a failed light pack from a problem with the alarm. No directional sweep.'],['S','Service due','A stationary service mark and audible status would identify the affected part. An installer would reconfirm aim after service.']];
+const states=[['OK','Normal supply','The line stays dark. A local check would report the status of both batteries.'],['AC','Supply lost','Loss of charging power would trigger a local notice. The alarm would still use its own sealed cell.'],['!','Cue battery fault','A local fault indicator would identify the lighting pack. The line would stay dark. The alarm would have its own fault signal.'],['S','Blade removed','The fixed core would indicate that lighting is unavailable. Detection and sound must remain independent. Reconfirm aim when the blade returns.']];
 function showState(i){let a=states[i];$('signal').textContent=a[0];$('state').textContent=a[1];$('explain').textContent=a[2]}
 group('states',b=>showState(+b.dataset.s));showState(0);
 const canvas=$('canvas'),ctx=canvas.getContext('2d',{alpha:true}),geo=prepareMesh(parts);
@@ -278,4 +278,32 @@ $('shareAddress').onclick=()=>{$('shareAddress').select()};
  addEventListener('scroll',scrolling,{passive:true});addEventListener('resize',layout,{passive:true});
  addEventListener('pageshow',layout);reduced.addEventListener('change',layout);
  layout()
+})();
+
+;(()=>{
+ const root=document.getElementById('dStudy');
+ const elem=id=>document.getElementById(id);
+ const notes={
+  dock:{apart:'The blade would slide 10 mm before separating. The alarm core would stay attached.',together:'Studs and a sprung latch would retain the blade. Magnets would help align the two housings.'},
+  og:{apart:'Both systems would leave the ceiling together. The detachable latch is still a proposal.',together:'The OG print uses four screws inserted from above. It has no working ceiling latch.'}
+ };
+ function refresh(){
+  const {form,view}=root.dataset;
+  root.querySelector('.dDock').hidden=form!=='dock';
+  root.querySelector('.dOriginal').hidden=form!=='og';
+  elem('dFig').textContent=(form==='dock'?'Dock':'OG')+'  /  '+(view==='apart'?'Service view':'Assembled view');
+  elem('dStatus').textContent=notes[form][view];
+  for(const prop of ['form','view'])for(const b of root.querySelectorAll('button[data-'+prop+']')){
+   b.setAttribute('aria-pressed',String(root.dataset[prop]===b.dataset[prop]))
+  }
+ }
+ root.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+  if(b.dataset.form)root.dataset.form=b.dataset.form;
+  if(b.dataset.view)root.dataset.view=b.dataset.view;
+  refresh()
+ }));
+ elem('openOG').addEventListener('click',()=>document.querySelector('#views [data-view="open"]').click());
+ for(const id of ['print-study','kickstarter'])document.querySelectorAll('a[href="#'+id+'"]').forEach(a=>a.addEventListener('click',()=>{elem(id).open=true}));
+ function anchor(){if(['#kickstarter','#print-study'].includes(location.hash))elem(location.hash.slice(1)).open=true}
+ window.addEventListener('hashchange',anchor);anchor()
 })();
