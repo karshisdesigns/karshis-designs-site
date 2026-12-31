@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SMOKE | Validation roadmap</title>
+<meta name="description" content="What SMOKE may claim today, which rules apply to it, and the gated test stages that come before any safety or performance claim. A design concept by Karshis Designs. Nothing here has been physically tested.">
+<link rel="icon" href="icon.svg">
+<style>
+@font-face{font-family:Man;src:url(400Regular.ttf);font-display:swap}
+@font-face{font-family:Man;src:url(700Bold.ttf);font-weight:700;font-display:swap}
+:root{--ink:#151717;--paper:#fafaf8;--orange:#ffad62;--deep:#a44c0b;--edge:#d5d7d4;--muted:#59605f;--night:#0c0d0e;color-scheme:light;scroll-behavior:smooth}
+*{box-sizing:border-box}body,h1,h2,h3,p,figure,ol,ul,dl,dd{margin:0}ol,ul{padding:0;list-style:none}
+body{color:var(--ink);background:var(--paper);font:1.0625rem/1.6 Man,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:4px}a:hover{color:#bd550e}a:focus-visible{outline:3px solid #db762d;outline-offset:4px}
+.wrap{width:min(88%,1120px);margin-inline:auto}
+.top{background:var(--night);color:#fff}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px;border-bottom:1px solid #ffffff21;flex-wrap:wrap;padding-block:14px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.14em;font-size:1.1rem;text-decoration:none}
+.brand i,.brand i:before{display:block;width:25px;height:3px;border-radius:5px;background:var(--orange);position:relative;top:-4px}
+.brand i:before{content:"";top:9px;left:7px}
+.top a:hover{color:var(--orange)}
+.state{font-size:.82rem;color:#c4c6c6}
+.cap{font-weight:700;font-size:.76rem;text-transform:uppercase;letter-spacing:.15em;margin-bottom:18px}
+.amber{color:var(--orange)}.deep{color:var(--deep)}
+h1,h2,h3{font-weight:400;line-height:1.06;letter-spacing:-.055em;text-wrap:balance}
+h1{font-size:clamp(2.7rem,6vw,5rem)}h2{font-size:clamp(2rem,4vw,3.4rem)}h3{font-size:1.3rem;letter-spacing:-.03em;font-weight:700;line-height:1.25}
+.intro{padding-block:clamp(48px,7vw,104px)}
+.lead{max-width:34em;font-size:clamp(1.0625rem,1.5vw,1.3rem);color:#c4c6c6;margin-top:22px}
+section{padding-block:clamp(52px,7vw,104px);border-top:1px solid var(--edge)}
+.head{display:grid;gap:14px 48px;margin-bottom:clamp(26px,4vw,48px)}
+.head p{max-width:36em;color:var(--muted)}
+.pairs{display:grid;gap:0}
+.pairs li{display:grid;gap:6px 32px;padding:18px 0;border-top:1px solid var(--edge)}
+.pairs b{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.pairs .no{color:var(--muted)}
+.arch{display:grid;gap:14px}
+.box{border:1px solid var(--edge);border-radius:12px;padding:20px 22px;background:#fff}
+.box.core{border:2px solid var(--deep);background:#fff6ec}
+.box ul{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.box li{font-size:.86rem;border:1px solid var(--edge);border-radius:50px;padding:4px 12px;background:var(--paper)}
+.link{text-align:center;font-size:.86rem;color:var(--muted)}
+.rules{display:grid;gap:14px}
+.rule{border-top:1px solid var(--edge);padding-top:18px;display:grid;gap:6px 32px}
+.rule small,.note,figcaption{font-size:.875rem;line-height:1.5;color:var(--muted)}
+.rule p+p{margin-top:6px}
+.stages{counter-reset:s -1}
+.stages>li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:4px 14px;padding:18px 0;border-top:1px solid var(--edge)}
+.stages>li:before{content:counter(s);grid-row:span 3;width:36px;height:36px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;font-weight:700;font-size:.95rem}
+.stages>li.last:before{background:var(--ink);color:#fff}
+.stages p{color:var(--muted)}
+.gate{font-size:.875rem;color:var(--deep);font-weight:700}
+.risks li{padding:16px 0;border-top:1px solid var(--edge);display:grid;gap:4px 32px}
+.risks p{color:var(--muted)}
+.sources li{padding:10px 0;border-top:1px solid var(--edge);font-size:.95rem}
+.dark{background:#121414;color:#fff;border-top:0}.dark .head p,.dark .note{color:#c4c6c6}
+footer{background:#121414;color:#fff;padding-block:34px;font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+footer a{text-decoration:none}footer a:hover{color:var(--orange)}
+@media(min-width:820px){.head{grid-template-columns:1fr 1fr;align-items:end}.pairs li,.rule,.risks li{grid-template-columns:1fr 1fr}.arch{grid-template-columns:1fr auto 1fr;align-items:center}.link{writing-mode:vertical-rl;transform:rotate(180deg)}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
+</style></head>
+<body>
+<div class="top"><div class="wrap">
+<header><a class="brand" href="./" aria-label="Back to SMOKE"><i></i>SMOKE</a><span class="state">Design concept / Uncertified / Not for sale</span></header>
+<div class="intro">
+<p class="cap amber">Validation roadmap</p>
+<h1>What has to be proven.</h1>
+<p class="lead">SMOKE is a concept. Nothing on this page has been physically tested. This is the plan for finding out what is true, and the rule for what we may say until then.</p>
+</div></div></div>
+
+<main>
+<section class="wrap" id="claims">
+<div class="head"><div><p class="cap deep">Claims</p><h2>What SMOKE may say.</h2></div>
+<p>Until an accredited lab tests it, SMOKE may claim only the left side. Every result is labeled modeled, estimated or tested. Today none is tested.</p></div>
+<ul class="pairs">
+<li><p><b>Say</b>A directional light cue toward an exit chosen at install.</p><p class="no"><b>Do not say</b>It finds, checks or chooses a safe exit.</p></li>
+<li><p><b>Say</b>A supplementary reference beside listed alarms and an escape plan.</p><p class="no"><b>Do not say</b>It replaces a listed smoke alarm or an escape plan.</p></li>
+<li><p><b>Say</b>A light cue for clear air and light haze. Performance in smoke is untested.</p><p class="no"><b>Do not say</b>It is visible through smoke.</p></li>
+<li><p><b>Say</b>Concept, prototype, modeled, estimated.</p><p class="no"><b>Do not say</b>Certified, listed, proven or tested, until a lab report says so.</p></li>
+</ul>
+</section>
+
+<section class="wrap" id="architecture">
+<div class="head"><div><p class="cap deep">Engineering direction</p><h2>The alarm stays up. The light comes off.</h2></div>
+<p>A rechargeable light has to come down to charge. A smoke alarm should never leave the ceiling. So the engineering study splits SMOKE into two parts. This is a design intent in CAD, not a tested behavior.</p></div>
+<div class="arch">
+<div class="box core"><h3>Ceiling core</h3><p class="note">The whole smoke alarm. Fixed to the ceiling.</p><ul><li>Sensing chamber</li><li>Sounder</li><li>Sealed long-life cell</li><li>Alarm board</li></ul></div>
+<p class="link">alarm signal, one way</p>
+<div class="box"><h3>Light body</h3><p class="note">Only makes light. Comes off by hand to charge.</p><ul><li>Rechargeable pack</li><li>Line of light</li><li>Aimable end optics</li><li>Light controller</li></ul></div>
+</div>
+<p class="note" style="margin-top:18px">Intent: the core senses and sounds the same whether the light body is docked, removed, flat or charging.</p>
+</section>
+
+<section class="wrap" id="rules">
+<div class="head"><div><p class="cap deep">Standards map</p><h2>Two parts, two rule sets.</h2></div>
+<p>The ceiling core answers to smoke alarm standards. The light body answers to battery and lighting rules. An accredited lab confirms the categories. This is a first reading of public sources.</p></div>
+<div class="rules">
+<div class="rule"><h3>Smoke alarm standard (US)</h3><div><p><a href="https://www.nist.gov/node/1863081" target="_blank" rel="noopener">ANSI/UL 217</a> covers self-contained smoke alarms. Its 8th edition added flaming and smoldering polyurethane foam fires and a cooking test the alarm must ignore, in effect since June 30, 2024. <a href="https://www.ul.com/thecodeauthority/knowledge/ul-217-standard-smoke-alarms-published-new-technical-requirements" target="_blank" rel="noopener">Later editions</a> keep these.</p><p><small>For SMOKE: the ceiling core alone is meant to be the listed device.</small></p></div></div>
+<div class="rule"><h3>Alarm power (US)</h3><div><p><a href="https://fsc.ri.gov/media/156/download" target="_blank" rel="noopener">NFPA 72 section 29.9 (2019 text)</a> allows mains with a secondary source good for 7 days of standby then 4 minutes of alarm, or a nonrechargeable, nonreplaceable primary battery with at least 10 years of life for a single-station alarm.</p><p><small>For SMOKE: the core takes the sealed 10-year cell route. The rechargeable pack powers light only.</small></p></div></div>
+<div class="rule"><h3>State law example</h3><div><p><a href="https://sfm.illinois.gov/about/divisions/fire-prevention-and-building-safety/illinois-smoke-alarm-law.html" target="_blank" rel="noopener">Illinois</a> has required a 10-year sealed battery on newly installed alarms since January 1, 2023. Homes built after 1988 with hardwired alarms and wireless integrated alarms are exempt.</p><p><small>For SMOKE: a rechargeable-only alarm would not fit. The sealed core cell does.</small></p></div></div>
+<div class="rule"><h3>Battery shipping</h3><div><p><a href="https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-C/part-173/subpart-E/section-173.185" target="_blank" rel="noopener">49 CFR 173.185</a> requires lithium cells and batteries to be of a type proven to UN 38.3, with a test summary on request.</p><p><small>For SMOKE: buy cells that carry a test summary. The finished pack still needs its own.</small></p></div></div>
+<div class="rule"><h3>EU sale</h3><div><p><a href="https://www.kiwa.com/en/services/certification/en-14604-certification-smoke-alarm-devices/" target="_blank" rel="noopener">EN 14604</a> is mandatory under the Construction Products Regulation, shown by a certificate from an independent body.</p><p><small>For SMOKE: applies only if it sells in the EU.</small></p></div></div>
+<div class="rule"><h3>The guidance light</h3><div><p>No standard for a home exit-direction light has been identified in this review.</p><p><small>For SMOKE: an open question for the lab. Until answered, the light is not an exit sign and not emergency lighting.</small></p></div></div>
+</div>
+</section>
+
+<section class="dark" id="stages"><div class="wrap">
+<div class="head"><div><p class="cap amber">Test roadmap</p><h2>Six gates before the listing tests.</h2></div>
+<p>Each gate must pass before money goes into the next stage. None has started.</p></div>
+<ol class="stages">
+<li><h3>Printed prototype</h3><p>Fit, latch, docking and beam aiming on a printed shell.</p><p class="gate amber">Gate: the light body docks, locks and releases the same way every time.</p></li>
+<li><h3>Optical bench</h3><p>Beam spread and line brightness measured in clear air.</p><p class="gate amber">Gate: the cue reads across the target room in clear air.</p></li>
+<li><h3>Smoke chamber</h3><p>Cue visibility against measured smoke density.</p><p class="gate amber">Gate: the limit is recorded and stated in every claim.</p></li>
+<li><h3>Power and thermal</h3><p>Battery handoff, charge heat and the sealed-cell budget.</p><p class="gate amber">Gate: the alarm is unaffected by any state of the light body.</p></li>
+<li><h3>Detection</h3><p>Sensing and sounder checks at an independent lab, light body docked and removed.</p><p class="gate amber">Gate: the lab pre-scan shows a path to listing.</p></li>
+<li><h3>Reliability and human factors</h3><p>Latch cycling, drops, and wake-up trials with people.</p><p class="gate amber">Gate: no finding that the cue misleads or that the light body drops.</p></li>
+<li class="last"><h3>Formal listing tests</h3><p>The ceiling core goes to the smoke alarm standard. The battery pack goes to transport tests.</p></li>
+</ol>
+</div></section>
+
+<section class="wrap" id="risks">
+<div class="head"><div><p class="cap deep">Open risks</p><h2>What could prove it wrong.</h2></div>
+<p>The largest unknown is whether light from a ceiling device stays useful once smoke starts to layer there.</p></div>
+<ul class="risks">
+<li><h3>Smoke hides the cue</h3><p>Smoke gathers at the ceiling first. <a href="https://arxiv.org/html/2404.11439v1" target="_blank" rel="noopener">Published sign-visibility research</a> rates light-emitting signs above reflecting ones in white smoke. Estimated from that, a glowing line should outlast a spot projected on a door. Answered in the smoke chamber stage.</p></li>
+<li><h3>The cue points at a blocked exit</h3><p>The device cannot sense where a fire is. Answered by claim wording, setup rules and trials with people.</p></li>
+<li><h3>The light body changes smoke entry</h3><p>It hangs just below the inlet. Answered by sensitivity tests with it docked and removed.</p></li>
+<li><h3>Two parts, one listing</h3><p>A lab may treat the light body as part of the alarm. Answered in a scoping call before more design money is spent.</p></li>
+<li><h3>The light body falls</h3><p>It is an overhead part. Answered by latch cycling, drop tests and a second catch.</p></li>
+<li><h3>Pack heat</h3><p>Rechargeable cells sit near a smoke sensor and over a bed. Answered by thermal tests and cell-level protection.</p></li>
+<li><h3>Light confusion or discomfort</h3><p>Bright moving light on waking, and any likeness to an exit sign. Answered by trials, slow animation and specialist review of color.</p></li>
+</ul>
+</section>
+
+<section class="wrap" id="sources">
+<div class="head"><div><p class="cap deep">Sources</p><h2>Pages read for this roadmap.</h2></div>
+<p>As of December 31, 2026. The standards themselves were not purchased or read in full. Prepared with AI assistance and not yet reviewed by a qualified engineer.</p></div>
+<ul class="sources">
+<li><a href="https://www.nist.gov/node/1863081" target="_blank" rel="noopener">NIST, smoke alarm and smoke detector standards</a></li>
+<li><a href="https://www.ul.com/thecodeauthority/knowledge/ul-217-standard-smoke-alarms-published-new-technical-requirements" target="_blank" rel="noopener">UL Solutions, UL 217 fact sheet</a></li>
+<li><a href="https://fsc.ri.gov/media/156/download" target="_blank" rel="noopener">NFPA 72 (2019) section 29.9 excerpt, Rhode Island Fire Safety Code Board</a></li>
+<li><a href="https://sfm.illinois.gov/about/divisions/fire-prevention-and-building-safety/illinois-smoke-alarm-law.html" target="_blank" rel="noopener">Illinois State Fire Marshal, Illinois Smoke Alarm Law</a></li>
+<li><a href="https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-C/part-173/subpart-E/section-173.185" target="_blank" rel="noopener">eCFR, 49 CFR 173.185</a></li>
+<li><a href="https://www.kiwa.com/en/services/certification/en-14604-certification-smoke-alarm-devices/" target="_blank" rel="noopener">Kiwa, EN 14604 certification</a></li>
+<li><a href="https://arxiv.org/html/2404.11439v1" target="_blank" rel="noopener">A waypoint based approach to visibility in performance based fire safety design, arXiv 2404.11439</a></li>
+</ul>
+</section>
+</main>
+
+<footer><div class="wrap"><a class="brand" href="./"><i></i>SMOKE</a><p>Saving Moments On Knowing the Exit</p><a href="https://karshisdesigns.com/">Karshis Designs</a></div></footer>
+</body></html>
