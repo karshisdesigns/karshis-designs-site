@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>SMOKE | Ceiling mount study</title>
+<style>
+@font-face{font-family:Man;src:url(400Regular.ttf);font-display:swap}
+@font-face{font-family:Man;src:url(700Bold.ttf);font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;color:#151717;background:#fafaf8;font:1rem/1.55 Man,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{display:grid;grid-template-columns:1.55fr 1fr;align-items:center;gap:clamp(30px,5vw,92px)}
+figure,p{margin:0}figure{background:radial-gradient(ellipse at 60% 36%,#fafaf8,#ededea);overflow:hidden;border-radius:12px}
+#art{display:block;width:100%;height:auto}
+#art text{font:700 21px Man,Arial,sans-serif;fill:#333b3a;letter-spacing:-.02em}
+button{border:0;padding:0;background:none;color:inherit;cursor:pointer;touch-action:manipulation;font:inherit}
+button:focus-visible{outline:3px solid #d97d38;outline-offset:2px}
+.panel{padding:12px 0}
+.tools,.step{display:flex;align-items:center}
+.tools{justify-content:space-between;margin-bottom:15px}
+.tools span,.step span{font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:#565f5c}
+#play{display:flex;align-items:center;gap:8px;font-size:.88rem;min-height:44px;font-weight:700}
+#play:hover,.step:hover{color:#a44c0b}
+#play svg{width:15px;height:15px;fill:currentColor}
+.row{border-top:1px solid #d4d6d2}
+.step{gap:20px;text-align:left;width:100%;padding:16px 0;font-size:clamp(1.06rem,1.8vw,1.43rem);font-weight:700;letter-spacing:-.035em;line-height:1.25}
+.step:after{content:"";display:block;width:8px;height:8px;margin-left:auto;border-radius:50%;background:#d3d6d3}
+.step[aria-expanded=true]:after{background:#d07323;box-shadow:0 0 0 5px #f7e4cd}
+.step span{min-width:20px}
+.row p{padding:0 12px 19px 40px;font-size:clamp(.94rem,1.2vw,1.05rem);color:#48504d}
+aside{border-top:1px solid #d4d6d2;padding-top:17px;font-size:.88rem;color:#525957}
+aside strong{color:#151717}
+@media(max-width:880px){main{grid-template-columns:1.3fr 1fr;gap:24px}.step{gap:12px;padding:14px 0}.row p{padding-left:0}.tools{margin-bottom:6px}}
+@media(max-width:730px){main{display:block}.panel{padding:12px 2px 2px}.step{padding:13px 1px}.row p{padding:0 0 15px 33px}.tools span{font-size:.72rem}#art text{font-size:24px}}
+@media(max-width:440px){#art text{font-size:27px}.row p{padding-left:0}}
+html.embedded{overflow:hidden}</style></head>
+<body><main>
+<figure>
+<svg id="art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 560" role="img" aria-labelledby="drawing description">
+<title id="drawing">The proposed SMOKE ceiling mount, viewed from below</title>
+<desc id="description">The ceiling plate and fasteners sit above a rectangular graphite housing with a luminous amber bar and two round end lenses. Magnets align the housing, and a dedicated latch would retain it.</desc>
+<defs>
+<linearGradient id="metal"><stop stop-color="#757e7c"/><stop offset=".23" stop-color="#e0e1df"/><stop offset=".5" stop-color="#fafaf9"/><stop offset=".98" stop-color="#787e7e"/></linearGradient>
+<linearGradient id="c" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#e1e1db"/><stop offset="1" stop-color="#fcfcfa"/></linearGradient>
+<linearGradient id="face" x1="0" x2="1" y1="0" y2=".4"><stop stop-color="#343939"/><stop offset=".42" stop-color="#1d2021"/><stop offset="1" stop-color="#303334"/></linearGradient>
+<linearGradient id="floor" x2=".7" y2=".6"><stop stop-color="#555a5a"/><stop offset="1" stop-color="#2a2e2e"/></linearGradient>
+<radialGradient id="glass" cx=".38" cy=".35"><stop stop-color="#fff9e1"/><stop offset=".14" stop-color="#ffcb8b"/><stop offset=".37" stop-color="#a56235"/><stop offset=".7" stop-color="#3c2c23"/><stop offset="1" stop-color="#0f0f0e"/></radialGradient>
+<filter id="glow" x="-50%" y="-300%" width="200%" height="700%"><feGaussianBlur stdDeviation="2.5"/></filter>
+<filter id="soft" x="-35%" y="-50%" width="170%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
+</defs>
+<g id="scene">
+<g id="ceiling"></g>
+<g id="tracks"></g>
+<g id="mount"></g>
+<g id="fasteners"></g>
+<g id="shell"></g>
+</g>
+<g id="notes"></g>
+</svg></figure>
+<div class="panel">
+<div class="tools"><span id="count">01 / 04</span><button id="play" type="button"></button></div>
+<div id="steps"></div>
+<aside><strong>Tabletop model only.</strong> The printable kit has no ceiling attachment or working latch. Never hang it overhead. This sequence illustrates a future design, pending engineering and testing.</aside>
+</div>
+</main>
+<script>if(parent!==window)document.documentElement.classList.add("embedded");
+const el=id=>document.getElementById(id)
+const steps=[
+['Secure the plate','Mechanical fasteners would hold a slim plate to the ceiling. The ceiling construction would determine the fixing design.'],
+['Align the housing','An offset key would orient the housing. Magnets would guide it into place. They would carry no safety-critical load.'],
+['Engage the latch','A captive latch would catch behind a lip on the plate and hold the housing independently of the magnets. A room-side indicator would confirm engagement.'],
+['Release for service','With the housing supported, a recessed release would free the latch from below. The plate would stay in place. After service, the installer would recheck the latch and light direction.']
+]
+el('steps').innerHTML=steps.map(([name,body],i)=>`<div class="row"><button class="step" type="button" id="step${i}" aria-controls="copy${i}" aria-expanded="${i===0}"><span>0${i+1}</span>${name}</button><p id="copy${i}" ${i?'hidden':''}>${body}</p></div>`).join('')
+const X=(x,y)=>370+2.02*x-1.8*y, Y=(x,y,z=0)=>136+.48*x+.57*y+z, pt=(x,y,z=0)=>X(x,y)+' '+Y(x,y,z)
+const pos=(x,y,z=0)=>`translate(${pt(x,y,z)})`
+const plane=z=>`matrix(2.02 .48 -1.8 .57 370 ${136+z})`
+const dot=(x,y,r,fill,stroke='none',w=.5)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>`
+const rect=(x,y,w,h,r,fill,stroke='none',sw=.45)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`
+const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+const base=(a,b,h,e,f,s)=>`<path fill="${e}" stroke="${s}" stroke-width=".85" d="M${pt(-a,b)} v${h} L${pt(-a,-b,h)} L${pt(a,-b,h)} v-${h} L${pt(-a,-b)}Z"/><path d="M${pt(-a,-b)} v${h}" stroke="#fff" stroke-opacity=".65"/><g transform="${plane(h)}">${rect(-a,-b,2*a,2*b,0,f,s,.42)}</g>`
+const holes=[[-74,0],[74,0]], magnets=[[-48,-21],[48,-21],[-48,21],[48,21]]
+el('ceiling').innerHTML=`<g transform="translate(0 -15)">${base(127,49,15,'#d4d6d2','url(#c)','#b9bfbb')}</g><g transform="${plane(0)}"><rect x="-99" y="-27" width="198" height="54" rx="3" stroke="#909991" fill="none" stroke-dasharray="3 3" stroke-width=".55"/>${holes.map(([x,y])=>dot(x,y,2,'#858982')).join('')}</g><g id="shade" transform="${plane(0)}" opacity=".18" filter="url(#soft)">${rect(-98,-26,200,55,4,'#181b1b')}</g>`
+el('mount').innerHTML=base(99,27,13,'#666d6b','#adb3b2','#5e6766')+`<g transform="${plane(13)}">${rect(-94,-23,188,46,2,'none','#e2e4df')}${holes.map(([x,y])=>dot(x,y,5,'#565e5e','#d8ddda')+dot(x,y,2.7,'#2f3434')).join('')}${magnets.map(([x,y])=>dot(x,y,4.8,'url(#metal)','#566061')+dot(x,y,3.4,'#fbbe78','#fff9e6')).join('')}${rect(-39,15,10,7,.5,'#3d4343','#fff')}${rect(13,-23,17,6,1,'#4d5353','#d1d6d5')}</g>`
+el('mount').innerHTML+='<g id="fitted">'+holes.map(([x,y])=>`<g transform="${pos(x,y,13)}"><ellipse rx="9" ry="4.3" cy="1.5" fill="#bfc6c5" stroke="#606868"/><path d="M-5 1l10 1M-2 4L2 -1" stroke="#48504e" stroke-width="1.8"/></g>`).join('')+'</g>'
+el('fasteners').innerHTML=holes.map(([x,y])=>`<g transform="${pos(x,y,13)}"><path d="M-4 -30L0 -39L4 -30V0H-4Z" fill="url(#metal)" stroke="#717978" stroke-width=".65"/>${repeat(6,i=>`<path d="M-4 ${-8-i*4}l8 -2" stroke="#7c8482" stroke-width=".85"/>`)}<path d="M-9 -4Q0 -10 9 -4V1H-9Z" fill="url(#metal)" stroke="#666d6b"/><ellipse rx="9" ry="4.3" cy="1.5" fill="#bfc6c5" stroke="#606868"/><path d="M-5 1l10 1M-2 4L2 -1" stroke="#48504e" stroke-width="1.8"/></g>`).join('')
+const optic=y=>`<g transform="translate(${y} 14)">${dot(0,0,10.6,'#0b0e0f','#545958')}${dot(0,0,9,'url(#glass)','#80725f')}${repeat(6,i=>dot(0,0,3.2+i*.88,'none',i%2?'#ce956344':'#221b1899',.3))}<path d="M-7 1Q-7 -5 -2 -7" fill="none" stroke="#ffe6bd" stroke-opacity=".75" stroke-width=".65" stroke-linecap="round"/></g>`
+el('shell').innerHTML=`<path d="M${pt(-105,33)} L${pt(-105,-33)} L${pt(105,-33)}V${Y(105,-33,65.6)}L${pt(105,33,65.6)}L${pt(-105,33,65.6)}Z" fill="#262929"/>
+<g transform="matrix(-1.8 .57 0 2.05 ${pt(-105,0)})">${rect(-33,0,66,32,1.8,'#1b1e1e','#393d3e')}${optic(-16)}${optic(16)}</g>
+<g transform="matrix(2.02 .48 0 2.05 ${pt(0,-33)})">${rect(-105,0,210,32,1.3,'url(#face)','#4b5050')}${rect(-93,6,186,4,.9,'#100d0a')}<g filter="url(#glow)">${rect(-92,6.5,184,3,.8,'#fe8318')}</g>${rect(-92,6.5,184,3,.55,'#ffb55b')}${rect(-91.5,7.2,183,1.6,.45,'#ffedb0')}</g>
+<g transform="${plane(65.6)}">${rect(-105,-33,210,66,2.2,'url(#floor)','#5d6160')}${[-1,1].map(side=>repeat(10,i=>repeat(4,j=>dot(side*(19+2.35*i),j*3-4.5,.74,'#0a1011','#69706f',.19)))).join('')}${dot(0,0,8.3,'#1b1d1e','#797d7a')}${dot(0,0,7.5,'#414645','#272a28')}${rect(13,-24,17,6,2.5,'#191b1c','#838786')}<g id="tab">${rect(14,-23,9,4,1.8,'#abb0aa')}${rect(16,-22.5,1,3,.4,'#444c4b')}</g></g>`
+const line=(x,y,a,b)=>`<path fill="none" stroke="#727d7b" stroke-width="1.4" d="M${x} ${y}L${a} ${b}"/>${dot(x,y,5,'#dc761f','#fff',1.9)}`
+const note=(text,x,y,a,b,align='middle')=>line(x,y,a,b>y?b-25:b+10)+`<text text-anchor="${align}" x="${a}" y="${b}">${text}</text>`
+const callouts=[
+note('Ceiling',486,130,550,51)+note('Plate',187,180,95,251)+note('Fasteners',519.5,306,619,277)+note('Housing',286,441,234,522),
+note('Magnets',505,160,576,57)+note('Offset key',268,143,96,202)+note('Housing',275,344,207,475),
+note('Latch',456,271,595,362)+`<g transform="translate(370 420)"><path d="M-170 0H170V23H-64V61H-20V79H-84V23H-170Z" fill="#929b99"/><path d="M-170 90H170V47H68V28H-50V48H40V72H-170Z" fill="#303636"/><path d="M-49 38H54V76" fill="none" stroke="#ffaf61" stroke-width="8"/><text x="-174" y="-16">Plate</text><text x="170" y="-16" text-anchor="end">Section detail</text></g>`,
+note('Plate stays',515,170,554,59)+note('Service release',444,373,514,490)
+]
+const tracks=points=>points.map(([x,y])=>`<path d="M${pt(x,y,0)}v220" stroke="#848d89" stroke-width="1.2" stroke-dasharray="4 6"/>`).join('')
+const guides=[tracks(holes),tracks(magnets), '',tracks(magnets)]
+const poses=[[58,121,233,0,0],[0,0,139,0,0],[0,0,13,58,6],[0,0,173,0,0]]
+function draw([plate,screw,body,move,slide]){
+ for(const [k,y] of Object.entries({mount:plate,fasteners:screw,shell:body,scene:move}))el(k).setAttribute('transform','translate(0 '+y+')')
+ el('tab').setAttribute('transform','translate('+slide+' 0)')
+ el('shade').setAttribute('opacity',.15+.28*(1-plate/58))
+ el('fasteners').setAttribute('opacity',Math.min(1,screw/25));el('fitted').setAttribute('opacity',Math.max(0,1-screw/25))
+}
+let current=0,playing=false,timer,raf,pose=poses[0]
+const calm=matchMedia('(prefers-reduced-motion: reduce)')
+const buttons=Array.from(document.querySelectorAll('.step'))
+function show(n,instant=false){
+ current=n;cancelAnimationFrame(raf)
+ buttons.forEach((btn,i)=>{btn.setAttribute('aria-expanded',n===i);el('copy'+i).hidden=n!==i})
+ el('count').textContent='0'+(n+1)+' / 04'
+ const target=poses[n],from=pose,start=performance.now()
+ el('notes').innerHTML=callouts[n]
+ el('tracks').innerHTML=guides[n]
+ function render(now){
+  let t=instant||calm.matches?1:Math.max(0,Math.min(1,(now-start)/840))
+  pose=target.map((v,i)=>{let j=i===4?(v?Math.max(0,(t-.72)/.28):Math.min(1,t/.23)):t;return from[i]+(v-from[i])*(.5-.5*Math.cos(Math.PI*j))})
+  draw(pose)
+  for(const id of ['notes','tracks'])el(id).setAttribute('opacity',Math.max(0,(t-.8)*5))
+  if(t<1)raf=requestAnimationFrame(render)
+ }
+ render(start)
+}
+function playback(on){
+ playing=on;clearTimeout(timer)
+ el('play').innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="'+(on?'M3 2h4v12H3zM9 2h4v12H9z':'M3 1L15 8L3 15Z')+'"/></svg>'+(on?'Pause':'Play sequence')
+ if(on)timer=setTimeout(()=>{show(current+1);playback(current<3)},4700)
+}
+buttons.forEach((btn,i)=>btn.onclick=()=>{playback(false);show(i)})
+el('play').onclick=()=>{if(playing){playback(false);return}show(current===0?1:0);playback(true)}
+show(0,true);playback(false)
+let old=0
+function size(){let h=Math.ceil(document.querySelector('main').getBoundingClientRect().height);if(h!==old){old=h;parent.postMessage({mountHeight:h},'*')}}
+new ResizeObserver(size).observe(document.querySelector('main'));size()
+</script></body></html>
