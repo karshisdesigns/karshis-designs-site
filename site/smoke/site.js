@@ -13,7 +13,7 @@ all('dialog').forEach(d=>{d.querySelector('button').onclick=()=>d.close();d.oncl
 for(const [file,label] of [['Floating','Graphite'],['Chalk','Chalk'],['Fjord','Fjord'],['Underside','Test pad and vents']]){
  let b=document.createElement('button'),im=document.createElement('img');im.src=''+file+'.webp';im.alt='';im.loading='lazy';b.append(im,label);b.onclick=()=>{q('#photo img').src=im.src;q('#photo img').alt=label;q('#photo p').textContent=label+'  /  CAD render';$('photo').showModal()};$('gallery').append(b)
 }
-const states=[['OK','Normal supply','The line stays dark. A local check would report the status of both batteries.'],['AC','Supply lost','Loss of charging power would trigger a local notice. The alarm would still use its own sealed cell.'],['!','Cue battery fault','A local fault indicator would identify the lighting pack. The line would stay dark. The alarm would have its own fault signal.'],['S','Blade removed','The fixed core would indicate that lighting is unavailable. Detection and sound must remain independent. Reconfirm aim when the blade returns.']];
+const states=[['OK','Normal supply','The core would monitor its own supply and 9V backup. The blade would report its charge separately.'],['9V','Primary supply lost','The core would switch to its 9V backup for sensing and sound and signal the outage locally. The side lights use the blade’s own pack.'],['!','Cue battery fault','A local fault indicator would identify the lighting pack. The line would stay dark. The alarm would have its own fault signal.'],['S','Blade removed','The fixed core would indicate that lighting is unavailable. Detection and sound must remain independent. Reconfirm aim when the blade returns.']];
 function showState(i){let a=states[i];$('signal').textContent=a[0];$('state').textContent=a[1];$('explain').textContent=a[2]}
 group('states',b=>showState(+b.dataset.s));showState(0);
 const canvas=$('canvas'),ctx=canvas.getContext('2d',{alpha:true}),geo=prepareMesh(parts);
@@ -124,11 +124,25 @@ shape.onpointerup=shape.onlostpointercapture=shape.onpointercancel=()=>{dragForm
 shape.onkeydown=e=>{if(!e.key.startsWith('Arrow'))return;e.preventDefault();shapeSettings.az+=e.key==='ArrowRight'?.15:e.key==='ArrowLeft'?-.15:0;shapeSettings.el=Math.max(-1.57,Math.min(1.57,shapeSettings.el+(e.key==='ArrowUp'?.15:e.key==='ArrowDown'?-.15:0)));adjustForm()}
 
 const mountDemo=$('mountDemo');
+const dockTitle=document.querySelector('#mounting h2'),dockLead=document.querySelector('#mounting .split > p');
+const mountTitle=dockTitle.textContent,mountLead=dockLead.textContent;
+let lastDockView='';
+addEventListener('message',e=>{
+ const view=e.data?.mountView;
+ if(e.source!==mountDemo.contentWindow||!['light','mount'].includes(view)||lastDockView===view)return;
+ lastDockView=view;
+ const lit=view==='light';
+ $('ceiling').textContent=lit?'Dock  /  Lighting study':'Dock  /  Mount study';
+ dockTitle.textContent=lit?'Look up.':mountTitle;
+ dockLead.textContent=lit?'Watch the ceiling above the two long edges. The amber light travels toward the end you choose when you mount SMOKE.':mountLead;
+});
 addEventListener('message',ev=>{
  if(ev.source===mountDemo.contentWindow&&Number.isFinite(ev.data?.mountHeight))
  mountDemo.height=Math.max(240,Math.min(1800,Math.ceil(ev.data.mountHeight)+3))
 });
-mountDemo.addEventListener('load',()=>{try{mountDemo.height=Math.ceil(mountDemo.contentDocument.querySelector('main').getBoundingClientRect().height)+3}catch{}});
+mountDemo.addEventListener('load',()=>{
+ mountDemo.contentWindow.postMessage({dockMode:location.hash==='#ceiling'?'light':'mount'},'*');
+ try{mountDemo.height=Math.ceil(mountDemo.contentDocument.querySelector('main').getBoundingClientRect().height)+3}catch{}});
 const shareURL=(location.protocol.startsWith('http') ? new URL('.',location.href).href : 'https://karshisdesigns.com/smoke/');
 const shareTitle='SMOKE | Karshis Designs',shareText='Saving Moments On Knowing the Exit. Explore the SMOKE design concept.';
 $('shareAddress').value=shareURL;
@@ -286,14 +300,14 @@ $('shareAddress').onclick=()=>{$('shareAddress').select()};
  const root=document.getElementById('dStudy');
  const elem=id=>document.getElementById(id);
  const notes={
-  dock:{apart:'The blade would slide 10 mm to release for charging.',together:'Studs and a sprung latch would retain the blade. Magnets would help align the two housings.'},
+  dock:{apart:'The earlier Dock used a 10 mm slide. The rotary study uses two recessed releases.',together:'Studs and a sprung latch would retain the blade. Magnets would help align the two housings.'},
   og:{apart:'Both systems would leave the ceiling together. The detachable latch is still a proposal.',together:'The OG print uses four screws inserted from above. It has no working ceiling latch.'}
  };
  function refresh(){
   const {form,view}=root.dataset;
   root.querySelector('.dDock').hidden=form!=='dock';
   root.querySelector('.dOriginal').hidden=form!=='og';
-  elem('dFig').textContent=(form==='dock'?'Dock':'OG')+'  /  '+(view==='apart'?'Service view':'Assembled view');
+  elem('dFig').textContent=(form==='dock'?'Earlier Dock':'OG')+'  /  '+(view==='apart'?'Service view':'Assembled view');
   elem('dStatus').textContent=notes[form][view];
   for(const prop of ['form','view'])for(const b of root.querySelectorAll('button[data-'+prop+']')){
    b.setAttribute('aria-pressed',String(root.dataset[prop]===b.dataset[prop]))
@@ -313,7 +327,7 @@ $('shareAddress').onclick=()=>{$('shareAddress').select()};
  function change(hash,move=false){
   const target=$(hash.slice(1));
   if(!target||!root.contains(target))return false;
-  const panel=target.closest('.workpane')||$('service');
+  const panel=target.closest('.workpane')||$('mounting');
   for(const el of panes)el.hidden=el!==panel;
   for(const a of links){
    if(a.dataset.pane===panel.id)a.setAttribute('aria-current','location');
@@ -323,6 +337,7 @@ $('shareAddress').onclick=()=>{$('shareAddress').select()};
   if(detail)detail.open=true;
   if(panel.id==='mounting'){
    const m=$('mountDemo');
+   m.contentWindow.postMessage({dockMode:hash==='#ceiling'?'light':'mount',restart:move&&hash!=='#ceiling'},'*');
    requestAnimationFrame(()=>{try{const h=m.contentDocument.querySelector('main').getBoundingClientRect().height;if(h>0)m.height=Math.ceil(h)+3}catch{}});
   }
   if(move){
