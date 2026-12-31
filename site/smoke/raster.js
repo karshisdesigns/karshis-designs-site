@@ -12,9 +12,9 @@ function view3D(mesh,W,H){
  let d=Math.round(243-14*((x/W-.5)**2+(y/H-.42)**2)-7*y/H);
  back[y*W+x]=0xff000000|d<<16|d+2<<8|d+2
  }
- return function draw({az=-.63,el=-.35,explode=0,cut=0,tint=0x323639,mode='cue',side=-1,phase=0,bright=.9,zoom=1}={}){
- let ca=Math.cos(az),sa=Math.sin(az),se=Math.sin(el),ce=Math.cos(el),s=Math.min(W/(277+105*explode),H/(146+157*explode))*zoom,cz=18+48*explode;
- grid.set(back);Z.fill(-1e5);
+ return function draw({az=-.63,el=-.35,explode=0,cut=0,tint=0x323639,mode='cue',side=-1,phase=0,bright=.9,zoom=1,clear=false}={}){
+ let ca=Math.cos(az),sa=Math.sin(az),se=Math.sin(el),ce=Math.cos(el),s=Math.min(W/(277+105*explode),H/(146+157*explode))*zoom,cz=(mesh[0].form==='Delta'?25:mesh[0].form==='Capsule'?29:18)+48*explode;
+ if(clear)grid.fill(0);else grid.set(back);Z.fill(-1e5);
  for(let m of mesh){
  let {p,q,idx,e,g,side:b}=m,xx=e[0]*explode,yy=e[1]*explode,zz=e[2]*explode-cz;
  if(cut>.985&&['lid','lock','board'].includes(g))continue;
@@ -55,8 +55,8 @@ function view3D(mesh,W,H){
  if(mode==='boot')value=Math.min(1,Math.max(0,(phase*1.3-Math.abs(frac-.5)*2)*5))*Math.min(1,(1-phase)*5)
  }else{
  let px=p[a]+u*(p[k]-p[a])+v*(p[j]-p[a]),py=p[a+1]+u*(p[k+1]-p[a+1])+v*(p[j+1]-p[a+1]),ly=Math.abs(py)-16,lz=p[a+2]+u*(p[k+2]-p[a+2])+v*(p[j+2]-p[a+2])-18;if(mesh.length===6){let sign=m.name.endsWith('_-1')?-1:1;
-if(mesh[0].form==='Delta'){ly=-.258819*px-.965926*py-(10+12.5*sign)}
-else{let pill=mesh[0].form==='Capsule',theta=(200+sign*(pill?17.5:11))*Math.PI/180;ly=-(px+(pill?59:0))*Math.sin(theta)+py*Math.cos(theta)}
+if(mesh[0].form==='Delta'){ly=py-14*sign;lz-=14}
+else{let pill=mesh[0].form==='Capsule',theta=(200+sign*(pill?17.5:11))*Math.PI/180;if(pill)lz-=23;ly=-(px+(pill?59:0))*Math.sin(theta)+py*Math.cos(theta)}
 }
 let r=Math.sqrt(ly*ly+lz*lz)*(mesh.length===6?1.25:1);
  shine=.36+.33*(Math.cos(r*4.8)+1)+Math.pow(Math.max(0,(-ly+lz)/13.9),5);

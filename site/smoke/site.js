@@ -66,30 +66,59 @@ new ResizeObserver(request).observe(canvas);
 let first=true;new IntersectionObserver(v=>{vis=v[0].isIntersecting;if(vis){if(first){first=false;sample()}else request()}},{rootMargin:'100px'}).observe(canvas);
 explain()
 const formInfo={
- All:['Form studies','A shared detail','The upper row pairs OG with Delta. Below them, Orbit and Capsule soften the edges. Capsule is the next candidate for a fit study. It keeps the long sweep of light while softening both ends.'],
- OG:['210 × 66 × 38 mm','OG','The original long rectangle gives the light its longest run. Two cradles let a host select the end that faces the planned doorway. This is the only version with a full fit model.'],
- Delta:['160 mm nominal side · 38 mm deep','Delta','A fillet softens each corner of the triangular extrusion. The two lenses share one flat face, with the light on the next. Test whether a viewer follows the light or the opposite point.'],
- Orbit:['128 mm diameter · 38 mm deep','Orbit','A round housing sits quietly among familiar ceiling fixtures. A short arc leads to the lens pair. Check whether the curve reads as a direction or as a status ring.'],
- Capsule:['194 × 76 × 38 mm','Capsule','Semicircular ends soften the outline while the long side gives the light room to travel. Keep the lenses on one end. The curved windows would need a new optical study.']
+ All:['Form studies','One line, four profiles.','The upper row pairs the original OG with Delta. Below them, Orbit curves the light around a disc, and Capsule wraps a soft arc under a straight line.'],
+ OG:['210 × 66 × 38 mm','OG','The original rectangle carries a line of light along each side. At either end, two flush windows sit over adjustable optics.'],
+ Delta:['206 × 86 × 50 mm','Delta','A triangle runs the full length of the housing. Two lenses sit just below the ceiling, and two sloped faces meet in a soft ridge underneath.'],
+ Orbit:['128 mm diameter · 38 mm deep','Orbit','A circular footprint gives Orbit the proportions of a familiar ceiling fixture. A short arc of amber light traces the rim toward the two lenses.'],
+ Capsule:['194 × 76 × 58 mm','Capsule','A continuous curve sweeps under the housing and rounds both ends. A straight amber line follows the narrow shoulder above the curve.']
 };
 const shape=$('shapeCanvas'),shapeCtx=shape.getContext('2d'),cache={OG:geo};let form='All',loadForms,dragForm=null,formRequest=0,formPolish=0,shapeSettings={};
-function useForms(){if(!loadForms)loadForms=new Promise((ok,fail)=>{const src=document.createElement('script');src.onload=ok;src.onerror=fail;src.src='family.js';document.head.append(src)});return loadForms}
+function useForms(){if(!loadForms)loadForms=new Promise((ok,fail)=>{const src=document.createElement('script');src.onload=ok;src.onerror=fail;src.src='family.js?v=2';document.head.append(src)});return loadForms}
 function formDraw(fast=false){if(!cache[form]||shape.hidden)return;cancelAnimationFrame(formRequest);formRequest=requestAnimationFrame(()=>{
  if(!cache[form]||shape.hidden)return;const w=fast?540:1272,h=Math.round(w/1.5);shape.width=w;shape.height=h;
  const draw=view3D(cache[form],w,h);shapeCtx.putImageData(new ImageData(draw({...shapeSettings,mode:'cue',phase:.79,side:-1}),w,h),0,0)
  })}
-function setAngle(flat=false){$('portrait').hidden=true;shape.hidden=$('modelHint').hidden=false;shapeSettings={tint:({Delta:0xe5dfd3,Capsule:0x79938c,Orbit:0xd2d0c6,OG:0x3c4043})[form],az:flat?0:form==='Delta'?-.8:-.62,el:flat?-Math.PI/2:form==='Delta'?-.8:-.60,zoom:flat?.96:1};select('angle',all('#angle button')[flat?1:0]);formDraw()}
-async function showForm(name){
- form=name;$('portrait').src='family.webp';$('portrait').alt='OG and Delta above Orbit and Capsule';let [size,title,idea]=formInfo[form];$('size').textContent=size;$('formTitle').textContent=title;$('formIdea').textContent=idea;
- $('angle').hidden=name==='All';
+let activeAngle=3,renderToken=0;
+const angles=all('#angle button');
+async function setAngle(n){
+ activeAngle=n;
+ const name=form,token=++renderToken;
+ const file=name==='All'?'family':name==='OG'?'Floating':name;
+ $('portrait').src=''+file+'.webp?v=2';
+ $('portrait').alt=name==='All'?'OG and triangular Delta above round Orbit and curved Capsule':name+' finish study';
  $('portrait').hidden=false;shape.hidden=$('modelHint').hidden=true;
- if(name==='All')return;
- if(!cache[name]){try{await useForms();if(form!==name)return;cache[name]=prepareMesh(newForms[name]);cache[name][0].form=name}catch{loadForms=null;$('formIdea').textContent+=' The 3D view could not load. Select the form to try again.';return}}
- $('portrait').hidden=true;shape.hidden=$('modelHint').hidden=false;setAngle(false)
+ select('angle',angles[n]);
+ if(name==='All'||n===3)return;
+ if(!cache[name]){
+  try{await useForms();if(token!==renderToken)return;cache[name]=prepareMesh(newForms[name]);cache[name][0].form=name}
+  catch{if(token!==renderToken)return;loadForms=null;$('modelHint').textContent='3D unavailable. Select Rotate to retry.';$('modelHint').hidden=false;select('angle',angles[3]);return}
+ }
+ const end=n===1,below=n===2,orbit=name==='Orbit';
+ shapeSettings={
+  tint:({Delta:0xe5dfd3,Capsule:0x79938c,Orbit:0xd2d0c6,OG:0x3c4043})[name],
+  az:end?(orbit?-70*Math.PI/180:-Math.PI/2):below?0:name==='Delta'?-.91:-.72,
+  el:end?0:below?-Math.PI/2:name==='Delta'?-.25:orbit?-.57:-.38,
+  zoom:end?({Delta:2.23,Capsule:2.14,OG:2.56,Orbit:1.55})[name]:orbit?1.14:1.05
+ };
+ $('modelHint').textContent='Drag to rotate';
+ $('portrait').hidden=true;shape.hidden=$('modelHint').hidden=false;formDraw()
 }
-group('formMenu',b=>showForm(b.textContent));group('angle',b=>{if(b.textContent!=='Render'){setAngle(b.textContent==='From below');return}shape.hidden=$('modelHint').hidden=true;$('portrait').src=''+(form==='OG'?'Floating':form)+'.webp';$('portrait').alt=form+' finish study';$('portrait').hidden=false});showForm('All');
+function showForm(name){
+ form=name;dragForm=null;
+ const [size,title,idea]=formInfo[name];
+ $('size').textContent=size;$('formTitle').textContent=title;$('formIdea').textContent=idea;
+ $('formHotspots').hidden=name!=='All';$('angle').hidden=name==='All';
+
+ setAngle(name==='All'?3:activeAngle)
+}
+all('#formHotspots button').forEach((b,i)=>b.onclick=()=>{
+ const tab=all('#formMenu button')[i+1];tab.click();if(b.matches(':focus-visible'))tab.focus({preventScroll:true})
+});
+group('formMenu',b=>showForm(b.textContent));
+group('angle',b=>setAngle(angles.indexOf(b)));
+showForm('All');
 shape.onpointerdown=e=>{shape.setPointerCapture(e.pointerId);dragForm=[e.clientX,e.clientY,shapeSettings.az,shapeSettings.el]};
-function adjustForm(){select('angle',null);clearTimeout(formPolish);formDraw(true);formPolish=setTimeout(()=>formDraw(),165)}
+function adjustForm(){activeAngle=0;shapeSettings.zoom=form==='Orbit'?1.14:1.05;select('angle',angles[0]);clearTimeout(formPolish);formDraw(true);formPolish=setTimeout(()=>formDraw(),165)}
 shape.onpointermove=e=>{if(!dragForm)return;shapeSettings.az=dragForm[2]-(e.clientX-dragForm[0])*.012;shapeSettings.el=Math.max(-1.57,Math.min(1.55,dragForm[3]+(e.clientY-dragForm[1])*.012));adjustForm()};
 shape.onpointerup=shape.onlostpointercapture=shape.onpointercancel=()=>{dragForm=null;formDraw()};
 shape.onkeydown=e=>{if(!e.key.startsWith('Arrow'))return;e.preventDefault();shapeSettings.az+=e.key==='ArrowRight'?.15:e.key==='ArrowLeft'?-.15:0;shapeSettings.el=Math.max(-1.57,Math.min(1.57,shapeSettings.el+(e.key==='ArrowUp'?.15:e.key==='ArrowDown'?-.15:0)));adjustForm()}
@@ -115,3 +144,138 @@ $('copy').onclick=async()=>{
  catch{$('shareAddress').focus();$('shareAddress').select();$('shareFeedback').textContent='Copy the selected link to share it.'}
 };
 $('shareAddress').onclick=()=>{$('shareAddress').select()};
+
+;
+/* The interactive study uses the OG geometry. While the ray-traced sequence loads
+   or when data saving is on, draw the equivalent CAD pose with the existing viewer. */
+(()=>{
+ const panel=$('inside'),frame=$('unpack'),g=frame.getContext('2d'),indicator=panel.querySelector('.progress i');
+ const buttons=all('.unpack-nav button'),chapters=all('.beat'),inf=$('scrollCue');
+ const minimal=matchMedia('(max-height:520px), (max-width:650px) and (orientation:landscape)');
+ const available=()=>!reduced.matches&&!minimal.matches&&innerHeight>=550;
+ const ramp=(v,a,b)=>{const z=Math.max(0,Math.min(1,(v-a)/(b-a)));return z*z*(3-2*z)};
+ const limit=n=>Math.max(0,Math.min(n,1)),degrees=Math.PI/180;
+ const alt=['The closed graphite housing and two flush optical windows.','The back plate lifts above the open enclosure.','Twin lenses and adjustable cradles separate from both ends of the housing.','The lighting pack, reserve, sensor and sounder below the circuit board.','The parts return to the long rectangular housing.'];
+ let index=-1,p=0,tracked=false,near=false,raf=0,activeFrame=-1,desired=0,prevTarget=-1,lastTime=0;
+ let bytes=null,offsets=[],fetchStarted=false,dirSign=0;
+ const store=new Map(),pending=new Set(),frozen=!!navigator.connection?.saveData;
+ const scratch=document.createElement('canvas');scratch.width=700;scratch.height=600;
+ const quick=scratch.getContext('2d'),calc=view3D(geo,700,600);
+ function selectChapter(n){
+  if(n===index)return;index=n;
+  chapters.forEach((c,i)=>{c.classList.toggle('active',i===n);c.setAttribute('aria-hidden',String(i!==n))});
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
+  frame.setAttribute('aria-label',alt[n])
+ }
+ function position(val){
+  p=limit(val);
+  selectChapter(p<.132?0:p<.325?1:p<.525?2:p<.808?3:4);
+  indicator.style.transform='scaleX('+(.02+p*.98)+')';
+  desired=Math.round(95*(p<.755?limit((p-.026)/.686):1-ramp(p,.755,.968)));
+  const hint=tracked?(p<.1?'Scroll to open':p<.735?'Scroll to explore':p<.93?'Scroll to close':'Continue to the 3D viewer'):'Choose a view';
+  if(inf.textContent!==hint)inf.textContent=hint;
+  if(near)plan()
+ }
+ function paint(img,i){
+  g.clearRect(0,0,1120,960);g.drawImage(img,0,0,1120,960);frame.classList.add('ready');activeFrame=i
+ }
+ function meshFrame(i){
+  const t=i/95,open=ramp(t,.05,.5);
+  const rgba=calc({clear:true,az:(-42+63*ramp(t,0,.79))*degrees,el:(-21+40*ramp(t,0,.38)+13*ramp(t,.45,.89))*degrees,tint:0x464c51,mode:'cue',phase:.79,explode:open,zoom:1.03});
+  quick.putImageData(new ImageData(rgba,700,600),0,0);
+  g.clearRect(0,0,1120,960);g.drawImage(scratch,0,0,1120,960);frame.classList.add('draft','ready');activeFrame=i
+ }
+ function dispose(o){if(o&&o.close)o.close()}
+ function requestPic(i){
+  if(!bytes||i<0||i>95||pending.has(i)||store.has(i)||pending.size>=4)return;
+  const source=new Blob([bytes.subarray(offsets[i],offsets[i+1])],{type:'image/webp'});
+  pending.add(i);
+  const decode=async()=>{
+   if(typeof createImageBitmap==='function'){try{return await createImageBitmap(source)}catch{}}
+   let im=new Image(),u=URL.createObjectURL(source);
+   try{im.src=u;await im.decode();return im}finally{URL.revokeObjectURL(u)}
+  };
+  decode().then(im=>{
+   pending.delete(i);if(!near){dispose(im);return}store.set(i,im);
+   if(store.size>10){
+    const far=[...store.keys()].sort((a,b)=>Math.abs(b-desired)-Math.abs(a-desired))[0];
+    dispose(store.get(far));store.delete(far)
+   }
+   if(near)plan()
+  }).catch(()=>{pending.delete(i);bytes=null;activeFrame=-1;if(near)plan()})
+ }
+ function plan(){if(!raf)raf=requestAnimationFrame(draw)}
+ function draw(now){
+  raf=0;if(!near)return;
+  const step=desired>=prevTarget?1:-1;
+  if(prevTarget!==desired){dirSign=step;prevTarget=desired}
+  if(!bytes){
+   if(activeFrame!==desired){
+    if(lastTime&&now-lastTime<44){plan();return}
+    lastTime=now;meshFrame(desired)
+   }
+   return
+  }
+  requestPic(desired);
+  for(const x of [1,2,-1,3,-2,4])requestPic(desired+x*(dirSign||1));
+  if(store.has(desired)){
+   if(activeFrame!==desired||frame.classList.contains('draft')){
+    frame.classList.remove('draft');paint(store.get(desired),desired)
+   }
+  }else if(store.size){
+   const i=[...store.keys()].sort((a,b)=>Math.abs(a-desired)-Math.abs(b-desired))[0];
+   if(activeFrame<0||Math.abs(i-desired)<Math.abs(activeFrame-desired)){
+    frame.classList.remove('draft');paint(store.get(i),i)
+   }
+  }else if(activeFrame<0)meshFrame(desired)
+ }
+ async function start(){
+  if(fetchStarted||frozen)return;
+  fetchStarted=true;
+  try{
+   const resp=await fetch('smoke-layers.bin');
+   if(!resp.ok)throw Error('Sequence unavailable');
+   const a=await resp.arrayBuffer(),head=new DataView(a);
+   const ix=Array.from({length:97},(_,i)=>head.getUint32(i*4,true));
+   if(ix[0]!==388||ix[96]!==a.byteLength||ix.some((v,i)=>i&&v<=ix[i-1]))throw Error('Invalid index');
+   offsets=ix;bytes=new Uint8Array(a);
+   if(near)plan()
+  }catch{bytes=null}
+ }
+ let readRaf=0;
+ function update(){
+  readRaf=0;
+  const r=panel.getBoundingClientRect();
+  const visible=r.top<innerHeight*2.25 && r.bottom>-innerHeight;
+  if(!visible){
+   if(near){
+    near=false;
+    for(const pic of store.values())dispose(pic);
+    store.clear();activeFrame=-1
+   }
+   return
+  }
+  if(!near){near=true;start()}
+  if(tracked)position(-r.top/Math.max(1,r.height-panel.querySelector('.pin').offsetHeight));
+  else position(p)
+ }
+ function scrolling(){if(!readRaf)readRaf=requestAnimationFrame(update)}
+ function layout(){
+  tracked=available();panel.classList.toggle('driven',tracked);
+  update()
+ }
+ buttons.forEach(b=>b.addEventListener('click',()=>{
+  const value=Number(b.dataset.point);
+  update();if(!tracked){position(value);return}
+  const r=panel.getBoundingClientRect(),h=panel.querySelector('.pin').offsetHeight;
+  window.scrollTo({top:window.scrollY+r.top+value*(r.height-h),behavior:'smooth'})
+ }));
+ addEventListener('load',layout);
+ addEventListener('hashchange',scrolling);
+ addEventListener('scrollend',scrolling);
+ document.addEventListener('visibilitychange',scrolling);
+ new ResizeObserver(scrolling).observe(panel);
+ addEventListener('scroll',scrolling,{passive:true});addEventListener('resize',layout,{passive:true});
+ addEventListener('pageshow',layout);reduced.addEventListener('change',layout);
+ layout()
+})();
