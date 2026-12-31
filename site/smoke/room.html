@@ -103,12 +103,12 @@ html.embedded{overflow:hidden}</style>
 <label class="toggle" for="blocked">Block this door<input type="checkbox" id="blocked" role="switch"></label>
 <div class="optics">
 <div class="group"><div class="line">Active end<span class="faint">One at a time</span></div><div class="pair" id="end" role="group" aria-label="Active end"><button data-n="0" aria-pressed="true">A</button><button data-n="1" aria-pressed="false">B</button></div></div>
-<div class="group range"><label class="line" for="rotation">Mount rotation <output id="rotationOut" for="rotation"></output></label><input type="range" id="rotation" min="0" max="359" value="0"></div>
-<div class="group range"><label class="line" for="pitch">Cradle pitch <output id="pitchOut" for="pitch"></output></label><input type="range" id="pitch" min="0" max="20" value="18"></div>
-<div class="group range"><label class="line" for="level">Intensity study <output id="levelOut" for="level"></output></label><input type="range" id="level" min="0" max="100" step="5" value="90"></div>
-<button id="aim"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/></svg>Align model to door</button>
+<div class="group"><div class="line">End lights</div><div class="pair" id="mode" role="group" aria-label="End lights"><button data-mode="pulse" aria-pressed="true">Pulse</button><button data-mode="steady" aria-pressed="false">Steady</button></div></div>
+<div class="group range"><label class="line" for="rotation">Swivel trim <output id="rotationOut" for="rotation"></output></label><input type="range" id="rotation" min="-30" max="30" step="10" value="0"><div class="line"><span class="faint">−30°</span><span class="faint" id="baseAngle"></span><span class="faint">+30°</span></div></div>
+<div class="group range"><label class="line" for="level">Light level <output id="levelOut" for="level"></output></label><input type="range" id="level" min="0" max="100" step="5" value="90"></div>
+<button id="aim"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/></svg>Point base at door</button>
 </div></div></div>
-<small>Illustration only. The unit is enlarged and the light is exaggerated to show direction. The moving highlight traces the beam in this model. Actual brightness, spread and visibility are untested. Bench adjustments require turning the base and removing the cradle to set pitch. SMOKE cannot assess a route. Smoke can hide the light. Rely on required alarms and your practiced escape plan.</small>
+<small>Set the base direction first, then fine-tune the swivel in 10° steps. The model enlarges SMOKE and exaggerates the reflected light on the cutaway ceiling. Brightness, spread and visibility in smoke are untested. The cue cannot judge the route. Keep working alarms and a practiced escape plan.</small>
 </main>
 <script>if(parent!==window)document.documentElement.classList.add("embedded");
 (function(){
@@ -122,23 +122,24 @@ const rooms=[
  {title:'Apartment',w:6.45,d:4.85,left:1.26,right:5.4,mx:3.53,my:2.45,door:1},
  {title:'Open-plan living',w:7.7,d:6.1,left:4.72,right:2.46,mx:3.83,my:3.04,door:0}
 ];
-const ceiling=2.66,unitZ=2.51,halfBar=.44,doorZ=2.15,doorW=.97;
-const s={room:0,haze:20,door:0,blocked:false,rotation:0,end:0,pitch:[16,12],level:[95,70],power:true,night:true,compare:false,split:50};
+const ceiling=2.66,halfBar=.53,doorZ=2.15,doorW=.97;
+const s={room:0,haze:20,door:0,blocked:false,rotation:0,base:0,end:0,mode:'pulse',level:[95,95],power:true,night:true,compare:false,split:50};
 const room=()=>rooms[s.room],wrap=n=>(n+360)%360;
+// Only explicit reorientation or setting up a different room changes this bearing.
 function align(){
  const r=room(),dx=r.mx-(s.door?r.right:0),dy=r.my-(s.door?0:r.left);
- s.rotation=wrap(Math.round(Math.atan2(dy,dx)/rad)-180*s.end);
- s.pitch[s.end]=Math.min(20,Math.round(Math.atan2(unitZ-1.72,Math.hypot(dx,dy)-halfBar)/rad));
+ s.base=wrap(Math.round(Math.atan2(dy,dx)/rad)-180*s.end);
+ s.rotation=0;
 }
-// Central ray against four room planes. The cutaway hides the two foreground walls.
-function ray(){
- const r=room(),a=(s.rotation+180*s.end)*rad,ux=-Math.cos(a),uy=-Math.sin(a);
+// Plan direction at the ceiling. The preset is independent of any obstruction.
+function trace(){
+ const r=room(),a=(s.base+s.rotation+180*s.end)*rad,ux=-Math.cos(a),uy=-Math.sin(a);
  const tx=Math.abs(ux)<1e-9?Infinity:(ux>0?r.w-r.mx:-r.mx)/ux;
  const ty=Math.abs(uy)<1e-9?Infinity:(uy>0?r.d-r.my:-r.my)/uy;
  const dist=Math.min(tx,ty),wall=tx<ty?(ux<0?0:2):(uy<0?1:3);
- const z=unitZ-(dist-halfBar)*Math.tan(s.pitch[s.end]*rad),x=r.mx+ux*dist,y=r.my+uy*dist;
- const onDoor=wall===s.door&&z<=doorZ&&z>=0&&Math.abs(s.door?x-r.right:y-r.left)<doorW*.5;
- return {a,ux,uy,wall,dist,z,x,y,onDoor};
+ const x=r.mx+ux*dist,y=r.my+uy*dist;
+ const onDoor=wall===s.door&&Math.abs(s.door?x-r.right:y-r.left)<doorW*.5;
+ return {a,ux,uy,wall,dist,x,y,onDoor};
 }
 const newLayer=(w=CW,h=CH)=>{let c=document.createElement('canvas');c.width=w;c.height=h;return c};
 const shell=newLayer(), furnishings=newLayer(), mist=newLayer(670,500), base=newLayer(), cue=newLayer(), screen=$('model');
@@ -517,20 +518,6 @@ function barrier(){
  const r=room();
  return s.door?{x:r.right-.643,y:.05,w:1.286,d:.436,h:2.356}:{x:.05,y:r.left-.643,w:.436,d:1.286,h:2.356};
 }
-// Slab test against the user-staged obstruction. Leave the preset unchanged.
-function trace(){
- let hit=ray();hit.block=false;
- if(!s.blocked)return hit;
- const r=room(),b=barrier(),axis=(x,v,min,max)=>Math.abs(v)<1e-10?(x<min||x>max?[Infinity,-Infinity]:[-Infinity,Infinity]):[Math.min((min-x)/v,(max-x)/v),Math.max((min-x)/v,(max-x)/v)];
- const tx=axis(r.mx,hit.ux,b.x,b.x+b.w),ty=axis(r.my,hit.uy,b.y,b.y+b.d),slope=Math.tan(s.pitch[s.end]*rad);
- const tz=axis(unitZ+slope*halfBar,-slope,0,b.h);
- const at=Math.max(tx[0],ty[0],tz[0]),end=Math.min(tx[1],ty[1],tz[1],hit.dist);
- if(at<=end&&at>halfBar){
-  hit.block=true;hit.dist=at;hit.wall=at===tz[0]?4:at===tx[0]?0:1;
-  hit.x=r.mx+hit.ux*at;hit.y=r.my+hit.uy*at;hit.z=unitZ-(at-halfBar)*slope;
- }
- return hit
-}
 function noise(){
  seed=5042;
  const c=mist.getContext('2d'),w=mist.width,h=mist.height,im=c.createImageData(w,h),buffer=new Float32Array(w*h);
@@ -561,96 +548,95 @@ function ambient(layer){
 }
 function setScene(){projection();makeShell();ambient(shell);setObjects()}
 function setObjects(){furnish();ambient(furnishings)}
+// A moving ceiling reflection with a stationary warm spill on the wall.
+// The cutaway keeps the ceiling transparent. Its glow is shown at the actual
+// ceiling plane, not as a beam travelling through the room.
 function lightPool(hit){
- const k=strength();if(!k||hit.wall>1)return;
- const r=room(),b=barrier(),f=hit.wall,u=f?hit.x:hit.y,z=hit.z;
- const d=hit.block?(f?hit.y:hit.x):0;
- const h=hit.block?b.h:ceiling,w=hit.block?(f?b.w:b.d):(f?r.w:r.d);
- const origin=hit.block?(f?b.x:b.y):0;
- wall(f,d,origin,h,()=>{
-  ctx.beginPath();ctx.rect(0,0,w,h);ctx.clip();ctx.translate(u-origin,h-z);
-  let rx=.205+hit.dist*.066,ry=rx*1.31;
-  ctx.scale(1/Math.max(.49,Math.abs(f?hit.uy:hit.ux)),ry/rx);
-  ctx.globalCompositeOperation='lighter';ctx.globalAlpha=k;
-  glow(0,0,rx*4.2,['#ff9733b4','#fb791c65','#fc701426','#ff771700']);
-  glow(0,0,rx*1.48,['#fff8d5ec','#ffe7aaf0','#ffbf68b8','#ff922f4d','#ff922f00']);
-  glow(0,0,rx*.82,['#fff9f3c5','#fff1bd62','#ffbb5200'])
+ if(hit.wall>1)return;
+ const r=room(),side=hit.wall,span=side?r.w:r.d,u=side?hit.x:hit.y;
+ wall(side,0,0,ceiling,()=>{
+  ctx.beginPath();ctx.rect(0,0,span,ceiling);ctx.clip();
+  ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.84*strength();
+  ctx.translate(u,0);ctx.scale(1,1.36);
+  glow(0,0,1.13,['#ffe3acdf','#ffbe6bb0','#ff9f4456','#ff88271f','#ff842000']);
+  glow(0,0,.32,['#fff5dfa8','#ffcc7958','#ff922600']);
  });
- if(hit.onDoor&&!hit.block){
-  // Local reflected light on the leaf and threshold. Keep the surrounding
-  // frame dark enough that the shape of the door is still recognizable.
-  const center=f?r.right:r.left;
-  wall(f,.003,center-doorW/2,doorZ,()=>{
-   ctx.beginPath();ctx.rect(0,0,doorW,doorZ);ctx.clip();
-   ctx.globalCompositeOperation='lighter';ctx.globalAlpha=k;
-   ctx.translate(u-center+doorW/2,doorZ-z);ctx.scale(1,1.95);
-   glow(0,0,1.28,['#ffca8088','#ff954145','#ff8a2823','#ff902400']);
-  });
-  top(hit.x,hit.y,.025,()=>{
-   ctx.save();ctx.beginPath();ctx.rect(-hit.x,-hit.y,r.w,r.d);ctx.clip();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=k*.85;
-   glow(0,0,1.59,['#ffad53a8','#ff992a41','#ff9d4d00']);ctx.restore()
-  })
- }
 }
-let path;
-function beam(hit,smoke){
- const k=strength();if(k<=0)return;
- const r=room(),o=point(r.mx+hit.ux*halfBar,r.my+hit.uy*halfBar,unitZ),t=point(hit.x,hit.y,hit.z);
- const l=Math.hypot(t[0]-o[0],t[1]-o[1]),w=scale*(.225+hit.dist*.076);
- path=[o,t,l];
- ctx.save();ctx.translate(...o);ctx.rotate(Math.atan2(t[1]-o[1],t[0]-o[0]));
- ctx.globalCompositeOperation='lighter';
- const power=.72+smoke*.54;
- const g=grad(0,0,l,0,'#ffe9ad','#ffbd5e','#ff9932c8','#ffa43088');
- for(let i=22;i>0;i--){
-  let v=i/22;
-  ctx.globalAlpha=k*power*(1-v*.81)*.069;
-  polygon([[0,-scale*.071*v],[l,-w*v],[l,w*v],[0,scale*.071*v]],g);
- }
- ctx.globalAlpha=k*.51;
- polygon([[0,-scale*.025],[l,-w*.24],[l,w*.24],[0,scale*.025]],grad(0,0,l,0,'#fff4c5','#ffb1407c','#ffbf5500'));
- ctx.restore();
- if(hit.wall>=2&&!hit.block){
-  ctx.save();ctx.setLineDash([6,7]);line(o,t,'#ffce8f8a',1.9);
-  ctx.globalCompositeOperation='lighter';glow(...t,16,['#ffb16caa','#ffb16c00']);ctx.restore();
- }
+function reflected(hit,phase=null){
+ const r=room(),l=hit.dist;
+ top(0,0,ceiling,()=>{
+  ctx.beginPath();ctx.rect(0,0,r.w,r.d);ctx.clip();
+  ctx.translate(r.mx,r.my);ctx.rotate(Math.atan2(hit.uy,hit.ux));
+  ctx.globalCompositeOperation='lighter';
+  function patch(x,y,w,h,colors){
+   ctx.save();ctx.translate(x,y);ctx.scale(w,h);glow(0,0,1,colors);ctx.restore()
+  }
+  if(phase===null){
+   ctx.globalAlpha=.85*strength();
+   for(const side of [-1,1]){
+    patch(.11,side*.32,1.02,.39,['#ffe7b3cd','#ffb05794','#ff90293b','#ff791100']);
+    patch(l*.51,side*.24,l*.62,.42,['#ffc27955','#ffb35d3a','#ffa33e19','#ff842100']);
+   }
+   patch(l,0,1.03,.93,['#ffefd5a6','#ffb95745','#ffa94100']);
+  }else{
+   for(const side of [-1,1]){
+    patch(mix(-.45,.45,phase),side*.32,.5,.33,['#fff1cebd','#ffbc6b66','#ff8b1800']);
+   }
+   patch(mix(halfBar+.20,l,phase),0,.86,.49,['#ffebb092','#ffbd5d56','#ff9c3c1a','#ff822200']);
+  }
+ });
 }
 function unit(hit,k=strength()){
- const r=room(),a=hit.ux,b=hit.uy,L=halfBar,W=.136,H=.075;
- const p=(u,v,z)=>point(r.mx+u*a-v*b,r.my+u*b+v*a,unitZ+z);
- const side=(a-b<0?-1:1)*W,front=a+b>0?1:-1;
- function box(l,w,bot,cap,tone){
-  const v=Math.sign(side)*w,u=front*l;
-  polygon([p(-l,v,bot),p(l,v,bot),p(l,v,cap),p(-l,v,cap)],grad(...p(0,v,bot),...p(0,v,cap),'#17191b','#282c2f'), '#181b1d',1.3);
-  polygon([p(u,-w,bot),p(u,w,bot),p(u,w,cap),p(u,-w,cap)],'#25292b','#131619',1.3);
-  polygon([p(-l,-w,cap),p(-l,w,cap),p(l,w,cap),p(l,-w,cap)],tone,'#a8b1b054',1.3)
+ const r=room(),a=hit.ux,b=hit.uy,L=halfBar,f=L/120,W=39*f;
+ const p=(u,v,h)=>point(r.mx+u*a-v*b,r.my+u*b+v*a,ceiling+(h-51.25)*f);
+ const side=(a-b<0?-1:1)*W,front=a+b>0?1:-1,u=front*L;
+ const caseFace=(h1,h2,lighter,darker)=>{
+  polygon([p(-L,side,h1),p(L,side,h1),p(L,side,h2),p(-L,side,h2)],grad(...p(0,side,h1),...p(0,side,h2),lighter,darker),'#141517',.8);
+  polygon([p(u,-W,h1),p(u,W,h1),p(u,W,h2),p(u,-W,h2)],'#272829','#161719',.8);
+ };
+ caseFace(0,26,'#212222','#3a3938');
+ caseFace(26.45,50.45,'#393938','#333334');
+ line(p(-L,side,26.2),p(L,side,26.2),'#0c0d0f',1);
+ line(p(u,-W,26.2),p(u,W,26.2),'#0c0d0f',1);
+ // The circular plate nests inside the core. Show one uninterrupted top outline.
+ polygon([p(-L,-W,50.45),p(-L,W,50.45),p(L,W,50.45),p(L,-W,50.45)],grad(...p(-L,0,50.45),...p(L,0,50.45),'#555655','#383939','#454546'),'#c6c6bd6b',1.05);
+ const towardsA=s.end?-1:1;
+ for(let j=0;j<14;j++){
+  const x=(77-j*2.5)*f*towardsA;
+  line(p(x,side,38.9),p(x,side,44.9),'#171819',.6);
  }
- box(L,W,-H,H,'#909899');box(L-.031,W-.025,H,H+.017,grad(...p(-L,0,H),...p(L,0,H),'#525b60','#34393b','#5c5f60'));
- line(p(-L+.036,side,.005),p(L-.036,side,.005),'#101214',6.5);
- if(k)line(p(-L+.036,side,.005),p(L-.036,side,.005),'rgba(255,164,58,'+(.81*k)+')',4.5);
- const active=p(L,0,0);
- for(let v of [-.064,.064]){
-  let cp=p(front*L,v,0);
-  let ang=Math.atan2(.396*(a-b),-.866*(a+b));
-  oval(...cp,.04*scale,.041*scale*Math.max(.17,Math.abs(a+b)*.695),'#0e1212',ang+Math.PI/2);
-  if(front>0&&k>0)oval(...cp,.032*scale,.03*scale*Math.max(.17,Math.abs(a+b)*.695),'rgba(255,239,202,'+k+')',ang+Math.PI/2)
+ // End A lies at the negative X end in the master assembly.
+ const pad=30*f*towardsA;
+ polygon([p(pad-7.5*f,side,27.85),p(pad+7.5*f,side,27.85),p(pad+7.5*f,side,33.35),p(pad-7.5*f,side,33.35)],'#393938','#18191a',.5);
+ if(side*towardsA>0){
+  const cp=p(-12*f*towardsA,side,39.5);
+  ctx.save();ctx.transform(.866*scale*(a-b),.396*scale*(a+b),0,-.918*scale,...cp);
+  oval(0,0,4.6*f,4.6*f,'#191a1b');oval(0,0,4.15*f,4.15*f,'#505352');ctx.restore()
  }
- if(k){
-  ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=k;
-  glow(...active,.446*scale,['#ffdc91ca','#ff982858','#ff802a1f','#ff994d00']);
-  glow(...active,.144*scale,['#fffaeedf','#ffdb85bb','#ffbc5900']);ctx.restore()
+ const stripA=p(-102*f,side,18.8),stripB=p(102*f,side,18.8);
+ line(stripA,stripB,'#151517',3.1);
+ if(k)line(stripA,stripB,'rgba(255,171,76,'+(.91*k)+')',2.25);
+ const lenses=[];
+ for(const shift of [-16,16]){
+  const cp=p(u,shift*f,13);
+  ctx.save();ctx.transform(-.866*scale*(a+b),.396*scale*(a-b),0,-.918*scale,...cp);
+  for(const [radius,color] of [[10.1,'#191a1b'],[9.1,'#977758'],[8.1,'#171819'],[5.4,'#a07c57'],[4.3,'#242321']]){
+   oval(0,0,radius*f,radius*f,color);
+  }
+  ctx.restore();
+  if(front>0)lenses.push(cp);
  }
- return [p(-L+.047,side,.005),p(L-.047,side,.005)]
+ const silhouette=[p(-u,-side,50.45),p(u,-side,50.45),p(u,-side,0),p(u,side,0),p(-u,side,0),p(-u,side,50.45)];
+ return {stripA,stripB,lenses,active:p(L,0,13),hit,silhouette}
 }
 let endpoints;
 const mistOpacity=v=>Math.min(1,.60*v+v*v*.46+Math.max(0,v-.75)*.60);
 function compose(layer,amount){
  const hit=trace(),v=amount/100,k=mistOpacity(v)===1?0:strength();
  ctx=layer.getContext('2d');ctx.clearRect(0,0,CW,CH);ctx.drawImage(shell,0,0);
- if(!hit.block&&k)lightPool(hit);
+ if(k)lightPool(hit);
  ctx.drawImage(furnishings,0,0);
- if(hit.block&&k)lightPool(hit);
- if(k)beam(hit,v);
+ if(k)reflected(hit);
  endpoints=unit(hit,k);
  if(v){
   ctx.save();ctx.globalAlpha=mistOpacity(v);ctx.globalCompositeOperation='source-atop';
@@ -668,23 +654,27 @@ function drawFrame(now=0){
  if(!strength()||(!s.compare&&mistOpacity(s.haze/100)===1))return;
  // Clip the moving highlight to each exposure. The hidden side must never
  // pick up light from the clear side, even during a comparison drag.
- const phase=reduced.matches?2:(now%3500)/1420;
- const [a,b]=endpoints,[o,t,l]=path;
+ const phase=reduced.matches ? .74 : ((now+1140)%3150)/3150;
+ const t=Math.min(1,phase/.78),f=t*t*(3-2*t);
+ const fade=reduced.matches?1:Math.max(0,Math.min(1,phase/.11,(.89-phase)/.11));
+ const {stripA:a,stripB:b,lenses,active,hit}=endpoints;
  const along=(x,y,p)=>[mix(x[0],y[0],p),mix(x[1],y[1],p)];
  function highlight(x,width,amount){
   const k=strength()*(1-mistOpacity(amount/100));if(k<=0||width<=0)return;
-  ctx.save();ctx.beginPath();ctx.rect(x,0,width,CH);ctx.clip();ctx.globalCompositeOperation='lighter';
-  const f=Math.min(1,phase*1.7),head=along(a,b,f);
-  ctx.globalAlpha=k;
-  line(a,head,'#ffdd93',3.7);glow(...head,15,['#ffcf80bf','#ff9f5700']);
-  const travel=(phase-.52)/1.28;
-  if(travel>0&&travel<1&&l>20){
-   const p=along(o,t,travel),tail=along(o,t,Math.max(0,travel-.26));
-   ctx.globalAlpha=k*Math.min(1,6*travel,5*(1-travel));
-   line(tail,p,grad(...tail,...p,'#ffac3600','#ffeeacb9'),4.5);
-   glow(...p,24,['#ffda82c9','#ff940c48','#ff9f5700']);
-  }
-  ctx.restore()
+  ctx.save();ctx.beginPath();ctx.rect(x,0,width,CH);ctx.clip();
+  ctx.globalCompositeOperation='lighter';
+  ctx.globalAlpha=k*fade;
+  // The reflection belongs behind the product, even when it travels.
+  ctx.save();ctx.beginPath();ctx.rect(0,0,CW,CH);
+  endpoints.silhouette.forEach((pt,i)=>i?ctx.lineTo(...pt):ctx.moveTo(...pt));
+  ctx.closePath();ctx.clip('evenodd');reflected(hit,f);ctx.restore();
+  const head=along(a,b,f);
+  line(along(a,b,Math.max(0,f-.18)),head,'#fff2d0',2.7);
+  glow(...head,13,['#ffdf9bd1','#ff995000']);
+  ctx.globalAlpha=k*((s.mode==='steady'||reduced.matches)?1:.12+.88*Math.exp(-Math.pow((phase-.765)/.142,2)));
+  for(const lens of lenses)glow(...lens,.068*scale,['#fffbed','#ffdfaaaf','#ff9d3300']);
+  glow(...active,.30*scale,['#ffdd9faa','#ffab585a','#ff882216','#ff953800']);
+  ctx.restore();
  }
  const cut=s.compare?CW*s.split/100:0;
  if(cut)highlight(0,cut,0);
@@ -700,19 +690,23 @@ function update(){
  $('condition').textContent=s.haze<5?'Clear air':smoke+' smoke';
  $('blocked').checked=s.blocked;
  const range=(id,value,text)=>{
-  const input=$(id);input.value=value;input.style.setProperty('--fill',value/+input.max*100+'%');
+  const input=$(id);input.value=value;input.style.setProperty('--fill',(value-Number(input.min))/(Number(input.max)-Number(input.min))*100+'%');
   input.setAttribute('aria-valuetext',text);$(id+'Out').textContent=text;
  };
- range('haze',s.haze,smoke);range('rotation',s.rotation,s.rotation+'°');range('pitch',s.pitch[s.end],s.pitch[s.end]+'°');range('level',s.level[s.end],s.level[s.end]+'%');
+ range('haze',s.haze,smoke);
+ range('rotation',s.rotation,(s.rotation>0?'+':'')+s.rotation+'°');
+ $('baseAngle').textContent='Base '+s.base+'°';
+ range('level',s.level[s.end],s.level[s.end]+'%');
+ $('mode').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===s.mode)));
  const name=room().title+(s.door?' with the door on the right wall. ':' with the door on the left wall. ');
  let msg;
- if(s.blocked)msg=['Blocked door',hit.block&&strength()?'The cue still points toward the obstruction. The device cannot reroute.':'You blocked this door. The preset stays unchanged and cannot assess the route.'];
- else if(!s.power)msg=['Cue off','Switch the locating light on to see where the preset points.'];
- else if(!strength())msg=['Light at zero','Raise this end’s intensity to see the illustrative projection.'];
- else if(s.haze>=90)msg=['Obscured','Dense smoke hides the light in this illustration. Actual visibility is unknown.'];
- else if(!hit.onDoor)msg=['No alignment',hit.wall>=2?'The beam points toward a cutaway wall. Rotate the mount or align the model.':hit.wall===s.door?'The central ray misses the door. Adjust rotation and pitch or align the model.':'The preset points to the other wall. Realign the model after changing the door.'];
- else msg=['Preset door','The locating light marks the door you chose. It cannot tell if the route is safe.'];
- if(s.haze>=90&&s.blocked)msg=['Blocked and obscured','The preset has not changed. Dense smoke can conceal both the door and the obstruction.'];
+ if(s.blocked)msg=['Blocked door',hit.onDoor&&strength()?'The light still points above the blocked door. It cannot detect a blockage or choose a new route.':'The obstruction has no effect on the preset direction. SMOKE cannot assess this route.'];
+ else if(!s.power)msg=['Cue off','Switch the light on to preview the ceiling reflection.'];
+ else if(!strength())msg=['Light at zero','Raise the light level to see the illustrated reflection.'];
+ else if(s.haze>=90)msg=['Obscured','Dense smoke hides the cue in this illustration. Actual visibility is unknown.'];
+ else if(!hit.onDoor)msg=['Off target',hit.wall>=2?'The cue faces a cutaway wall. Try the other end or turn the base.':hit.wall===s.door?'The sweep misses the doorway. Adjust the swivel or reorient the base.':'The preset points toward another wall. Reorient the base to change the direction.'];
+ else msg=['Preset door','Light sweeps across the ceiling toward the chosen door. The cue cannot tell if the way is clear.'];
+ if(s.haze>=90&&s.blocked)msg=['Blocked and obscured','The preset has not changed. Dense smoke can conceal the cue and the obstruction.'];
  if($('status').textContent!==msg[0])$('status').textContent=msg[0];
  if($('message').textContent!==msg[1])$('message').textContent=msg[1];
  screen.setAttribute('aria-label',name+(s.night?'Night lighting. ':'Room lighting. ')+(s.compare?'Clear air on the left. '+smoke+' smoke setting on the right. ':'')+msg.join('. '));
@@ -734,7 +728,7 @@ function refresh(rebuild=false){
  update();dirty=true;if(!scheduled)scheduled=requestAnimationFrame(animate);
 }
 function layout(i,clear=false){
- if(clear){s.haze=20;s.power=true;s.night=true;s.compare=false;s.split=50;$('split').value=50;$('wipe').style.setProperty('--split','50%');s.pitch=[16,12];s.level=[95,70];s.end=0}
+ if(clear){s.haze=20;s.power=true;s.night=true;s.compare=false;s.split=50;$('split').value=50;$('wipe').style.setProperty('--split','50%');s.level=[95,95];s.end=0}
  s.room=i;s.door=room().door;s.blocked=false;align();refresh(true)
 }
 rooms.forEach((r,n)=>{
@@ -756,7 +750,16 @@ $('door').querySelectorAll('button').forEach(b=>b.onclick=()=>{s.door=+b.dataset
 $('blocked').onchange=e=>{s.blocked=e.target.checked;setObjects();refresh()};
 $('end').querySelectorAll('button').forEach(b=>b.onclick=()=>{s.end=+b.dataset.n;refresh()});
 for(let name of ['rotation','haze'])$(name).oninput=e=>{s[name]=+e.target.value;refresh()};
-for(let name of ['pitch','level'])$(name).oninput=e=>{s[name][s.end]=+e.target.value;refresh()};
+$('level').oninput=e=>{s.level[s.end]=Number(e.target.value);refresh()};
+$('mode').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ s.mode=b.dataset.mode;refresh();
+ if(window!==parent)parent.postMessage({smokeEnds:s.mode},'*')
+});
+window.addEventListener('message',event=>{
+ if(event.source===parent&&['steady','pulse'].includes(event.data?.smokeEnds)){
+  s.mode=event.data.smokeEnds;refresh()
+ }
+});
 $('aim').onclick=()=>{align();refresh()};
 if('IntersectionObserver' in window)new IntersectionObserver(entries=>{
  visible=entries[0].isIntersecting;if(visible)refresh()
@@ -766,5 +769,6 @@ reduced.addEventListener?.('change',()=>refresh());
 function size(){if(parent!==window)parent.postMessage({smokeHeight:Math.ceil($('study').getBoundingClientRect().height)+2},'*')}
 if('ResizeObserver' in window)new ResizeObserver(size).observe($('study'));
 window.addEventListener('load',size);window.addEventListener('resize',size);
+if(reduced.matches)s.mode='steady';
 noise();layout(0,true);size();
 })();</script></body></html>
