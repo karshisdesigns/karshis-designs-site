@@ -2,23 +2,28 @@
 const $=id=>document.getElementById(id),q=(s)=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),reduced=matchMedia('(prefers-reduced-motion:reduce)');
 function select(n,v){all('#'+n+' button').forEach(b=>b.setAttribute('aria-pressed',b===v?'true':'false'))}
 function group(n,fn){all('#'+n+' button').forEach(b=>b.onclick=()=>{select(n,b);fn(b)})}
-function motion(pause){q('.heroArt').classList.toggle('still',pause);$('motion').setAttribute('aria-label',pause?'Play light animation':'Pause light animation');q('#motion use').setAttribute('href',pause?'#play':'#pause')}
+function motion(pause){document.documentElement.classList.toggle('holdCue',pause);q('.heroArt').classList.toggle('still',pause);$('motion').setAttribute('aria-label',pause?'Play light animation':'Pause light animation');q('#motion use').setAttribute('href',pause?'#play':'#pause')}
 motion(reduced.matches);reduced.addEventListener('change',e=>motion(e.matches));$('motion').onclick=()=>motion(!q('.heroArt').classList.contains('still'));
 addEventListener('message',e=>{if(e.source===$('rooms').contentWindow&&Number.isFinite(e.data?.smokeHeight))$('rooms').height=Math.max(300,Math.min(2700,e.data.smokeHeight))});
 $('rooms').addEventListener('load',()=>{try{let h=$('rooms').contentDocument.getElementById('study').getBoundingClientRect().height;if(h>0)$('rooms').height=Math.ceil(h)+2}catch{}});
 all('dialog').forEach(d=>{d.querySelector('button').onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()}});
 for(const [file,label] of [['hero','Ceiling view'],['lenses','Twin optics'],['underside','Underside'],['seated','Ceiling side']]){
- const b=document.createElement('button'),im=document.createElement('img'); im.src='fd-'+file+'.webp';im.alt='';im.loading='lazy';b.append(im,label);b.onclick=()=>{q('#photo img').src=im.src;q('#photo img').alt=label;q('#photo p').textContent=label+'  /  CAD render';$('photo').showModal()};$('gallery').append(b)
+ const b=document.createElement('button'),im=document.createElement('img'); im.src='sg-'+file+'.webp';im.alt='';im.loading='lazy';b.append(im,label);b.onclick=()=>{q('#photo img').src=im.src;q('#photo img').alt=label;q('#photo p').textContent=label+'  /  CAD render';$('photo').showModal()};$('gallery').append(b)
 }
-const states=[['OK','Normal supply','The core would monitor its own supply and 9V backup. The blade would report its charge separately.'],['9V','Primary supply lost','The core would switch to its 9V backup for sensing and sound and signal the outage locally. The side lights use the blade’s own pack.'],['!','Cue battery fault','A local fault indicator would identify the lighting pack. The line would stay dark. The alarm would have its own fault signal.'],['S','Blade removed','The fixed core would indicate that lighting is unavailable. Detection and sound must remain independent. Reconfirm aim when the blade returns.']];
+$('macro').onclick=()=>{
+ const img=q('#photo img');img.src='sg-lenses.webp';img.alt='Detail of the concentric lens rings and high amber line';
+ q('#photo p').textContent='Twin 21 mm windows  /  Graphite  /  Concept render';$('photo').showModal()
+};
+const states=[['OK','Normal supply','The core would monitor its own supply and 9V backup. The light shell would report its charge separately.'],['9V','Primary supply lost','The core would switch to its 9V backup for sensing and sound and signal the outage locally. The side lights use the shell’s own pack.'],['!','Cue battery fault','A local fault indicator would identify the lighting pack. The line would stay dark. The alarm would have its own fault signal.'],['S','Shell removed','The fixed core would indicate that lighting is unavailable. Detection and sound must remain independent. Reconfirm aim when the shell returns.']];
 function showState(i){let a=states[i];$('signal').textContent=a[0];$('state').textContent=a[1];$('explain').textContent=a[2]}
 group('states',b=>showState(+b.dataset.s));showState(0);
 const canvas=$('canvas'),ctx=canvas.getContext('2d',{alpha:true}),geo=prepareMesh(parts);
-const pose={az:-.72,el:-.39,tint:0x383532,explode:0,cut:0,mode:'cue',side:-1,phase:.75,zoom:1};
+const pose={az:-.72,el:-.39,tint:0x353536,explode:0,cut:0,mode:'cue',side:-1,phase:.75,zoom:1};
 let frame=null,render,w=0,h=0,interactive=false,vis=false,finished=0,start=0,frameDue=0,play=false,down=null;
 let steadyEnds=reduced.matches||new URLSearchParams(location.search).get('ends')==='steady';
 function showEndMode(steady,replay=false){
  steadyEnds=steady;
+ document.documentElement.dataset.ends=steady?'steady':'pulse';
  for(const el of [$('rooms'),$('mountDemo')])el.contentWindow.postMessage({smokeEnds:steady?'steady':'pulse'},'*');
  q('.heroArt').dataset.ends=steady?'steady':'pulse';
  for(const b of all('[data-endmode]'))b.setAttribute('aria-pressed',String(b.dataset.endmode===(steady?'steady':'pulse')));
@@ -44,9 +49,9 @@ function paint(low=false){
   if(!steadyEnds&&!reduced.matches)ctx.globalAlpha=.16+.84*Math.exp(-Math.pow((pose.phase-.765)/.158,2));
   for(const y of [-16,16]){
    const {u,v}=fdLensPosition(w,h,pose,y);
-   const g=ctx.createRadialGradient(u,v,0,u,v,24*s);
-   g.addColorStop(0,'#fffadc');g.addColorStop(.19,'#ffd281d8');g.addColorStop(.49,'#ff892947');g.addColorStop(1,'#ff780000');
-   ctx.fillStyle=g;ctx.fillRect(u-24*s,v-24*s,48*s,48*s)
+   const g=ctx.createRadialGradient(u,v,0,u,v,21*s);
+   g.addColorStop(0,'#fffadc');g.addColorStop(.19,'#ffd28199');g.addColorStop(.49,'#ff892947');g.addColorStop(1,'#ff780000');
+   ctx.fillStyle=g;ctx.fillRect(u-21*s,v-21*s,42*s,42*s)
   }
   ctx.restore()
  }
@@ -65,7 +70,7 @@ function tick(t){
 }
 function sample(){start=performance.now();finished=pose.mode==='boot'?1850:4200;play=pose.mode!=='idle'&&!reduced.matches;pose.phase=pose.mode==='boot'?.58:.79;request()}
 function explain(){
- $('modelText').textContent=pose.cut?'A cut through the housing reveals the swivel. Orange marks the proposed 9V backup and blue marks the lighting pack. Electronics are illustrative.':pose.explode>.03?'The clearances are exaggerated to show the parts. This view does not show assembly order.':pose.mode==='boot'?'Both halves fill outward together during a brief start-up check.':pose.mode==='idle'?'Standby keeps the side bars and end lights dark.':'The bar sweeps toward end '+(pose.side<0?'A':'B')+(steadyEnds?'. Both lights stay on.':'. Both lights pulse as the sweep arrives.')+' Select Cue to replay.'
+ $('modelText').textContent=pose.cut?'A cut through the housing reveals the swivel. Orange marks the proposed 9V backup and blue marks the lighting pack. Electronics are illustrative.':pose.explode>.03?'The clearances are exaggerated to show the parts. This view does not show assembly order.':pose.mode==='boot'?'The line fills outward from the center during a brief start-up check.':pose.mode==='idle'?'Standby keeps the side bars and end lights dark.':'The bar sweeps toward end '+(pose.side<0?'A':'B')+(steadyEnds?'. Both lights stay on.':'. Both lights pulse as the sweep arrives.')+' Select Cue to replay.'
 }
 function view(name){pose.cut=name==='section'?1:0;pose.explode=name==='open'?1:0;pose.az=pose.cut?-.19:pose.explode?-.53:pose.side*.72;pose.el=pose.cut?.37:pose.explode?.43:-.39;pose.zoom=1;$('spread').value=pose.explode*100;$('pct').textContent=$('spread').value+'%';select('views',q('[data-view="'+name+'"]'));explain();request()}
 group('views',b=>view(b.dataset.view));group('coats',b=>{pose.tint=parseInt(b.style.getPropertyValue('--c').slice(1),16);$('finish').textContent=b.getAttribute('aria-label');request()});
@@ -83,7 +88,7 @@ let first=true;new IntersectionObserver(v=>{vis=v[0].isIntersecting;if(vis){if(f
 explain()
 const formInfo={
  All:['Concept collection','One line, four profiles.','OG keeps the linear silhouette. Compare each new profile with the same twin lenses and amber line.'],
- OG:['240 × 78 mm · 51.25 mm installed','OG','The original rectangular profile now conceals the swivel. One fine seam separates the alarm core from the rechargeable blade.'],
+ OG:['210 × 66 mm · 38.8 mm installed','OG','The twin circular lenses and single amber line return to the original slim profile. One shell covers the swivel and alarm core.'],
  Delta:['206 × 86 × 50 mm','Delta','A triangle runs the full length of the housing. Two lenses sit just below the ceiling, and two sloped faces meet in a soft ridge underneath.'],
  Orbit:['128 mm diameter · 38 mm deep','Orbit','A circular footprint gives Orbit the proportions of a familiar ceiling fixture. A short arc of amber light traces the rim toward the two lenses.'],
  Capsule:['194 × 76 × 58 mm','Capsule','A continuous curve sweeps under the housing and rounds both ends. A straight amber line follows the narrow shoulder above the curve.']
@@ -99,7 +104,7 @@ const angles=all('#angle button');
 async function setAngle(n){
  activeAngle=n;
  const name=form,token=++renderToken;
- const file=name==='All'?'fd-family':name==='OG'?'fd-hero':name;
+ const file=name==='All'?'sg-family':name==='OG'?'sg-hero':name;
  $('portrait').src=''+file+'.webp?v=2';
  $('portrait').alt=name==='All'?'OG and triangular Delta above round Orbit and curved Capsule':name+' finish study';
  $('portrait').dataset.cover=name;
@@ -112,7 +117,7 @@ async function setAngle(n){
  }
  const end=n===1,below=n===2,orbit=name==='Orbit';
  shapeSettings={
-  tint:({Delta:0xe5dfd3,Capsule:0x79938c,Orbit:0xd2d0c6,OG:0x383532})[name],
+  tint:({Delta:0xe5dfd3,Capsule:0x79938c,Orbit:0xd2d0c6,OG:0x353536})[name],
   az:end?(orbit?-70*Math.PI/180:-Math.PI/2):below?0:name==='Delta'?-.91:-.72,
   el:end?0:below?-Math.PI/2:name==='Delta'?-.25:orbit?-.57:-.38,
   zoom:end?({Delta:2.23,Capsule:2.14,OG:2.56,Orbit:1.55})[name]:orbit?1.14:1.05
@@ -198,7 +203,7 @@ const pinArt=q('#inside .dockLayers'),pinPose=mountArt(pinArt);
  function set(v){
   pose(v);slide.value=v;$('dockRead').textContent=v+'%';
   for(const b of opts)b.setAttribute('aria-pressed',String(v===+b.dataset.placement));
-  const [title,desc]=v===0?['Locked','The plate sits inside the housing. The final 4.5 mm press seats the pins and brings the two graphite edges flush.']:v<=40?['First click','The blade catches while the housing can still turn. Aim the lit end at the door before pressing again.']:v<90?['Light released','Squeezing the side releases would free the blade for USB-C charging. The alarm and proposed 9V backup stay on the ceiling.']:['Exploded view','The swivel nests in the alarm core. Four hooks catch the light blade. A final press engages both pins.'];
+  const [title,desc]=v===0?['Locked','The final 4.5 mm press seats both pins. The shell hides the core and the joint along the ceiling.']:v<=40?['First click','The shell catches while the housing can still turn. Aim the lit end at the door before pressing again.']:v<90?['Light released','Sliding both underside pads inward would release the shell for USB-C charging. The alarm and proposed 9V backup stay on the ceiling.']:['Exploded view','The swivel nests in the alarm core. Four hooks catch the shell from inside. A final press engages both pins.'];
   $('partTitle').textContent=title;$('partCopy').textContent=desc;
   preview.setAttribute('aria-label',title+'. '+desc);
  }
@@ -223,12 +228,12 @@ const pinArt=q('#inside .dockLayers'),pinPose=mountArt(pinArt);
  const available=()=>!reduced.matches&&!minimal.matches&&innerHeight>=550;
  const limit=n=>Math.max(0,Math.min(n,1));
  const ramp=(v,a,b)=>{const z=limit((v-a)/(b-a));return z*z*(3-2*z)};
- const alt=['A stationary plate and swivel nest in the top of SMOKE.','The fixed core houses a proposed 9V backup. A blue lighting pack travels with the blade.'];
- let index=-1,p=0,tracked=false,angle=null,chosen=null,near=false;
+ const alt=['A stationary plate and swivel nest in the top of SMOKE.','The fixed core houses a proposed 9V backup. A blue lighting pack travels with the shell.'];
+ let index=-2,p=0,tracked=false,angle=null,chosen=null,near=false;
  const holder=panel.querySelector('.aimHolder'),credit=$('insideCredit'),dial=$('yaw'),reading=$('jointRead');
  const faces=new Map();
- const frames=[20,10,0,-10,-20,30,-30].map(n=>[n,'fd-swivel-'+n+'.webp']);
- const swAnchors={"-30": [354.09, 136.99], "-20": [348.48, 141.1], "-10": [345.05, 145.48], "0": [343.89, 150.0], "10": [345.05, 154.52], "20": [348.48, 158.9], "30": [354.09, 163.01]};
+ const frames=[20,10,0,-10,-20,30,-30].map(n=>[n,'sg-swivel-'+n+'.webp']);
+ const swAnchors={"-30": [360.24, 120.2], "-20": [355.16, 123.93], "-10": [352.05, 127.9], "0": [351.0, 132.0], "10": [352.05, 136.1], "20": [355.16, 140.07], "30": [360.24, 143.8]};
  function prime(){
    if(faces.size)return;
    for(const [deg,src] of frames){
@@ -256,33 +261,35 @@ const pinArt=q('#inside .dockLayers'),pinPose=mountArt(pinArt);
  holder.addEventListener('aimset',ev=>{chosen=ev.detail});
  function selectChapter(n){
   if(n===index)return;index=n;
-  chapters.forEach((c,i)=>{c.classList.toggle('active',i===n);c.setAttribute('aria-hidden',String(i!==n));c.inert=i!==n});
-  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
-  if(n<2)frame.setAttribute('aria-label',alt[n]);
+  chapters.forEach((c,i)=>{c.classList.toggle('active',i===n+1);c.setAttribute('aria-hidden',String(i!==n+1));c.inert=i!==n+1});
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n+1)));
+  if(n>=0&&n<2)frame.setAttribute('aria-label',alt[n]);
  }
  function position(val){
   p=limit(val);
-  selectChapter(p<.16?0:p<.305?1:p<.486?2:p<.648?3:p<.84?4:5);
+  selectChapter(p<.094?-1:p<.202?0:p<.305?1:p<.486?2:p<.648?3:p<.84?4:5);
   panel.classList.toggle('show-power',index===1);
   indicator.style.transform='scaleX('+(.02+p*.98)+')';
   if(window.setAimProgress)window.setAimProgress(limit((p-.671)/.188));
   const locked=q('.aimStudy').dataset.locked==='true',press=locked?ramp(p,.845,.925):0;
   const toDock=ramp(p,.28,.331),toPlan=ramp(p,.624,.675)*(1-press);
   if(toDock<1){
-    const auto=reduced.matches?20:10*Math.round(2-4*ramp(p,.018,.085)+4*ramp(p,.093,.158));
+    const auto=reduced.matches?20:10*Math.round(2-4*ramp(p,.109,.154)+4*ramp(p,.155,.2));
     showAngle(index===1?20:chosen??auto);
   }
-  frame.style.opacity=1-toDock;
-  frame.setAttribute('aria-hidden',String(index>1));
-  pinArt.style.opacity=toDock*(1-toPlan);
-  pinArt.setAttribute('aria-hidden',String(index<2||toPlan>.5));
-  pinPose(100-60*ramp(p,.446,.577)-40*press);
+  const intro=1-ramp(p,.065,.109);
+  frame.style.opacity=(1-intro)*(1-toDock);
+  frame.setAttribute('aria-hidden',String(index>1||index<0));
+  pinArt.style.opacity=intro+toDock*(1-toPlan);
+  pinArt.setAttribute('aria-hidden',String((index>=0&&index<2)||toPlan>.5));
+  pinPose(100*ramp(p,.012,.094)-60*ramp(p,.446,.577)-40*press);
+  pinArt.setAttribute('aria-label',index<0?'Single graphite shell with twin circular end lights and amber line.':index===2?'Exploded ceiling plate, swivel, alarm core and rechargeable shell.':index===3?'Outer shell clipped around the core.':'Shell pressed into the locked position.');
   holder.style.opacity=toPlan;
   holder.classList.toggle('livePlan',toPlan>.2);
   holder.setAttribute('aria-hidden',String(toPlan<=.2));
-  const label=index<2?'Recessed swivel  /  CAD study':index===4?'Illustrative room plan':'Mounting concept  /  CAD study';
+  const label=index<0?'210 × 66 × 38 mm  /  CAD study':index<2?'Recessed swivel  /  CAD study':index===4?'Illustrative room plan':'Mounting concept  /  CAD study';
   if(credit.textContent!==label)credit.textContent=label;
-  const hint=tracked?['Slide or scroll to turn','Scroll to mount','Scroll to clip in','Scroll to aim','Turn toward the door','Next · Room study'][index]:'Choose a view';
+  const hint=tracked?index<0?'Scroll to open':['Slide or scroll to turn','Scroll to mount','Scroll to clip in','Scroll to aim','Turn toward the door','Next · Room study'][index]:'Choose a view';
   if(inf.textContent!==hint)inf.textContent=hint;
  }
  let readRaf=0;

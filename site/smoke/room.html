@@ -587,47 +587,32 @@ function reflected(hit,phase=null){
  });
 }
 function unit(hit,k=strength()){
- const r=room(),a=hit.ux,b=hit.uy,L=halfBar,f=L/120,W=39*f;
- const p=(u,v,h)=>point(r.mx+u*a-v*b,r.my+u*b+v*a,ceiling+(h-51.25)*f);
+ const r=room(),a=hit.ux,b=hit.uy,L=halfBar,f=L/105,W=33*f;
+ const p=(u,v,h)=>point(r.mx+u*a-v*b,r.my+u*b+v*a,ceiling+(h-38.8)*f);
  const side=(a-b<0?-1:1)*W,front=a+b>0?1:-1,u=front*L;
  const caseFace=(h1,h2,lighter,darker)=>{
   polygon([p(-L,side,h1),p(L,side,h1),p(L,side,h2),p(-L,side,h2)],grad(...p(0,side,h1),...p(0,side,h2),lighter,darker),'#141517',.8);
   polygon([p(u,-W,h1),p(u,W,h1),p(u,W,h2),p(u,-W,h2)],'#272829','#161719',.8);
  };
- caseFace(0,26,'#212222','#3a3938');
- caseFace(26.45,50.45,'#393938','#333334');
- line(p(-L,side,26.2),p(L,side,26.2),'#0c0d0f',1);
- line(p(u,-W,26.2),p(u,W,26.2),'#0c0d0f',1);
- // The circular plate nests inside the core. Show one uninterrupted top outline.
- polygon([p(-L,-W,50.45),p(-L,W,50.45),p(L,W,50.45),p(L,-W,50.45)],grad(...p(-L,0,50.45),...p(L,0,50.45),'#555655','#383939','#454546'),'#c6c6bd6b',1.05);
- const towardsA=s.end?-1:1;
- for(let j=0;j<14;j++){
-  const x=(77-j*2.5)*f*towardsA;
-  line(p(x,side,38.9),p(x,side,44.9),'#171819',.6);
- }
- // End A lies at the negative X end in the master assembly.
- const pad=30*f*towardsA;
- polygon([p(pad-7.5*f,side,27.85),p(pad+7.5*f,side,27.85),p(pad+7.5*f,side,33.35),p(pad-7.5*f,side,33.35)],'#393938','#18191a',.5);
- if(side*towardsA>0){
-  const cp=p(-12*f*towardsA,side,39.5);
-  ctx.save();ctx.transform(.866*scale*(a-b),.396*scale*(a+b),0,-.918*scale,...cp);
-  oval(0,0,4.6*f,4.6*f,'#191a1b');oval(0,0,4.15*f,4.15*f,'#505352');ctx.restore()
- }
- const stripA=p(-102*f,side,18.8),stripB=p(102*f,side,18.8);
+ caseFace(0,38,'#252527','#39393b');
+ // One deep sleeve. The joint and catches face the ceiling.
+ polygon([p(-L,-W,38),p(-L,W,38),p(L,W,38),p(L,-W,38)],grad(...p(-L,0,38),...p(L,0,38),'#4f5051','#343535','#454546'),'#c6c6bd62',.85);
+ line(p(-L,side,1.1),p(L,side,1.1),'#686869',.64);
+ const stripA=p(-92*f,side,26),stripB=p(92*f,side,26);
  line(stripA,stripB,'#151517',3.1);
  if(k)line(stripA,stripB,'rgba(255,171,76,'+(.91*k)+')',2.25);
  const lenses=[];
  for(const shift of [-16,16]){
-  const cp=p(u,shift*f,13);
+  const cp=p(u,shift*f,20);
   ctx.save();ctx.transform(-.866*scale*(a+b),.396*scale*(a-b),0,-.918*scale,...cp);
-  for(const [radius,color] of [[10.1,'#191a1b'],[9.1,'#977758'],[8.1,'#171819'],[5.4,'#a07c57'],[4.3,'#242321']]){
+  for(const [radius,color] of [[11.5,'#0f1011'],[10.45,'#987959'],[9.3,'#161513'],[8.1,'#ae8f6f'],[7.15,'#221e1b'],[5.6,'#b8916c'],[4.3,'#25211f'],[2.7,'#bd9469'],[1.9,'#2b2725']]){
    oval(0,0,radius*f,radius*f,color);
   }
   ctx.restore();
   if(front>0)lenses.push(cp);
  }
- const silhouette=[p(-u,-side,50.45),p(u,-side,50.45),p(u,-side,0),p(u,side,0),p(-u,side,0),p(-u,side,50.45)];
- return {stripA,stripB,lenses,active:p(L,0,13),hit,silhouette}
+ const silhouette=[p(-u,-side,38),p(u,-side,38),p(u,-side,0),p(u,side,0),p(-u,side,0),p(-u,side,38)];
+ return {stripA,stripB,lenses,active:p(L,0,20),hit,silhouette}
 }
 let endpoints;
 const mistOpacity=v=>Math.min(1,.60*v+v*v*.46+Math.max(0,v-.75)*.60);

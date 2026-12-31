@@ -31,17 +31,25 @@ header,footer{justify-content:space-between;padding:18px 3.5%;flex-wrap:wrap}hea
 .syncedGlow .endCatch{animation-name:endCatch}
 .heroArt.still .syncedGlow :is(.lightTravel,.endCatch){animation-play-state:paused}
 @keyframes lightTravel{
- 0%{transform:translate(1426px,593px);opacity:0}
+ 0%{transform:translate(1464px,550px);opacity:0}
  11%{opacity:1}
  71%{opacity:1}
- 78%{transform:translate(634px,395px)}
- 89%,100%{transform:translate(634px,395px);opacity:0}
+ 78%{transform:translate(647px,333px)}
+ 89%,100%{transform:translate(647px,333px);opacity:0}
 }
-@keyframes endCatch{0%,50%,100%{opacity:.14}73%,80%{opacity:.72}}
+@keyframes endCatch{0%,50%,100%{opacity:.095}73%,80%{opacity:.79}}
 
 @media(max-width:740px){.info{display:block;padding:5px 6% 20px}.info p{max-width:none;margin-top:12px;min-height:4.5em}header,footer{padding:14px 4%}.space{height:64vw}.small{display:none}.pair{gap:0}.controls{gap:5px}.controls button,button{padding:7px 10px;font-size:13px;min-height:39px}footer{gap:12px}#steps{flex:1;justify-content:space-around}#steps button{padding-inline:2.3vw}#lightCtrl{width:100%;justify-content:space-between}.space .dockLayers{transform:scale(1.23)}}
 @media(max-width:380px){#steps button{font-size:12px;padding-inline:1.96vw}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.signalGroup .tip{animation:tiplight 3.15s cubic-bezier(.4,0,.52,1) -1.14s infinite both}
+.signalGroup .travel{animation:rail 3.15s cubic-bezier(.4,0,.52,1) -1.14s infinite both}
+@keyframes rail{0%{transform:translateX(409px);opacity:0}11%,71%{opacity:1}78%{transform:translateX(-67px)}89%,100%{opacity:0;transform:translateX(-67px)}}
+@keyframes tiplight{0%,50%,100%{opacity:.1}73%,80%{opacity:.89}}
+html[data-ends=steady] .signalGroup .tip{animation:none;opacity:.85}
+html.holdCue .signalGroup *{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.signalGroup .tip,.signalGroup .travel{animation:none}.signalGroup .travel{opacity:0}}
 </style></head>
 <body><main>
 <header><div class="pair"><button id="showMount" aria-pressed="true">Mount</button><button id="showLight" aria-pressed="false">Ceiling light</button></div><span class="small">SMOKE &nbsp; / &nbsp; Concept study</span>
@@ -54,24 +62,23 @@ header,footer{justify-content:space-between;padding:18px 3.5%;flex-wrap:wrap}hea
 <defs><linearGradient id="ray"><stop stop-color="#ffbb65" stop-opacity=".12"/><stop offset="1" stop-color="#ffc789" stop-opacity=".84"/></linearGradient></defs>
 <g fill="none" stroke="#aaa9a6" stroke-width="6"><path d="M149 124V56H793V512H149V240"/><path d="M149 239H37" stroke="#ffc489"/><path d="M149 127A112 112 0 0 0 37 239" stroke="#ffbc75" stroke-dasharray="6 5" stroke-width="2"/></g>
 <path d="M149 182L505 312" stroke="#ffc482" stroke-dasharray="9 8" stroke-width="2"/>
-<g transform="translate(0 -31)"><g id="turn"><path d="M128 283L348 300V386L128 403Z" fill="url(#ray)"/><image href="fd-bottom.webp" x="340" y="289.375" width="330" height="107.25" style="filter:brightness(1.4)"/><path d="M355 289H655M355 397H655M340 316V330M340 356V370" stroke="#ffdb96" stroke-width="4" stroke-linecap="round"/></g></g></svg>
-<img id="seat" data-hide src="fd-seated.webp" alt="Ceiling side of SMOKE with the plate nested inside the recess">
-<svg id="section" class="section" viewBox="0 0 1560 780" style="overflow:hidden" data-hide role="img" aria-label="Section through the central pivot. Two amber pins rise into the plate and stay there as the light blade comes away.">
-<defs><clipPath id="pinCut"><rect width="1560" height="380.1"/></clipPath><clipPath id="bladeCut"><rect y="380" width="1560" height="400"/></clipPath></defs>
-<image href="fd-section-fixed.webp" width="1560" height="780"/>
-<g id="pins"><image href="fd-section-moving.webp" clip-path="url(#pinCut)" width="1560" height="780"/></g>
-<g id="bladeCutView"><image href="fd-section-moving.webp" clip-path="url(#bladeCut)" width="1560" height="780"/></g>
+<g transform="translate(0 -31)"><g id="turn"><path d="M128 283L348 300V386L128 403Z" fill="url(#ray)"/><image href="sg-bottom.webp" x="340" y="291.143" width="330" height="103.714" style="filter:brightness(1.4)"/><path d="M361 292H649M361 394H649M340 304V332M340 354V382" stroke="#ffdb96" stroke-width="4" stroke-linecap="round"/></g></g></svg>
+<img id="seat" data-hide src="sg-seated.webp" alt="Ceiling side of SMOKE with the plate nested inside the recess">
+<svg id="section" class="section" viewBox="0 0 1560 780" style="overflow:hidden" data-hide role="img" aria-label="Section through the central pivot. Two amber pins rise into the plate and stay there as the shell comes away.">
+<image href="sg-section-fixed.webp" width="1560" height="780"/>
+<g id="pins"><image href="sg-section-pins.webp" width="1560" height="780"/></g>
+<g id="bladeCutView"><image href="sg-section-shell.webp" width="1560" height="780"/></g>
 </svg>
 </div>
 <div class="info" aria-live="polite"><h3 id="heading"></h3><p id="caption"></p></div>
-<footer><div class="pair" id="steps"><button>Mount</button><button>Clip</button><button>Aim</button><button>Lock</button><button>Release</button></div><div class="controls"><button id="play">Play all</button><button class="primary" id="next">Next ↗</button></div></footer>
+<footer><div class="pair" id="steps"><button>Mount</button><button>Clip</button><button>Aim</button><button>Lock</button><button>Release</button></div><div class="controls"><button id="play">Play all</button><button class="primary" id="next">Next</button></div></footer>
 </div>
-<div id="lit" hidden><div class="heroArt"><img fetchpriority="high" width="1672" height="941" src="fd-hero.webp" alt="SMOKE in graphite. Light sweeps along the side and across the ceiling toward the chosen end.">
+<div id="lit" hidden><div class="heroArt"><img fetchpriority="high" width="1672" height="941" src="sg-hero.webp" alt="Original SMOKE concept render. Two concentric lenses in graphite and a fine amber line that sweeps toward the chosen end.">
 <svg class="syncedGlow" viewBox="0 0 1672 941" aria-hidden="true">
 <defs>
- <clipPath id="plaster"><path d="M0 0H1672V444L1496 446 564 213 272 291 0 296Z"/></clipPath>
- <clipPath id="bloomCut"><rect x="618" y="235" width="840" height="440" rx="16"/></clipPath>
- <clipPath id="stripCut"><path d="M634 391L1427 589V598L634 400Z"/></clipPath>
+ <clipPath id="plaster"><path d="M0 0H1672V495L1497 499 595 244 270 344 0 350Z"/></clipPath>
+ <clipPath id="bloomCut"><rect x="636" y="235" width="840" height="440" rx="16"/></clipPath>
+ <clipPath id="stripCut"><path d="M646 328L1465 546V554L646 336Z"/></clipPath>
  <radialGradient id="softAmber">
   <stop stop-color="#ffb246" stop-opacity=".88"/><stop offset=".31" stop-color="#ff8722" stop-opacity=".65"/>
   <stop offset=".69" stop-color="#fc7414" stop-opacity=".23"/><stop offset="1" stop-color="#ff7015" stop-opacity="0"/>
@@ -87,14 +94,14 @@ header,footer{justify-content:space-between;padding:18px 3.5%;flex-wrap:wrap}hea
  <linearGradient id="outward"><stop stop-color="#ffb058" stop-opacity="0"/><stop offset="1" stop-color="#ffdb95" stop-opacity=".72"/></linearGradient>
  <filter id="ogDiffusion" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="18"/></filter>
  <g id="endRay">
-  <path d="M-415 12L0 -19V22L-415 191Z" fill="url(#outward)" filter="url(#ogDiffusion)"/>
-  <ellipse rx="102" ry="119" fill="url(#hotAmber)"/><ellipse rx="11" ry="18" fill="#fffce6" transform="rotate(12)"/>
+  <path d="M-415 12L0 -14V17L-415 191Z" fill="url(#outward)" filter="url(#ogDiffusion)"/>
+  <ellipse rx="116" ry="133" fill="url(#hotAmber)" opacity=".78"/><ellipse rx="8.5" ry="13.5" fill="#fffce6" transform="rotate(12)"/>
  </g>
 </defs>
 <g clip-path="url(#plaster)">
- <ellipse cx="0" cy="0" rx="758" ry="160" transform="translate(1030 306) rotate(14)" fill="url(#softAmber)" opacity=".44"/>
+ <ellipse cx="0" cy="0" rx="758" ry="160" transform="translate(1030 317) rotate(16)" fill="url(#softAmber)" opacity=".44"/>
  <g class="lightTravel">
-  <g transform="translate(0 -186) rotate(14)">
+  <g transform="translate(0 -125) rotate(16)">
    <ellipse rx="403" ry="215" cy="-13" fill="url(#softAmber)" opacity=".81"/>
    <ellipse rx="235" ry="141" cy="16" fill="url(#hotAmber)" opacity=".9"/>
    <ellipse rx="152" ry="60" cy="37" fill="url(#hotAmber)" opacity=".85"/>
@@ -102,26 +109,26 @@ header,footer{justify-content:space-between;padding:18px 3.5%;flex-wrap:wrap}hea
  </g>
 </g>
 <g clip-path="url(#bloomCut)"><g class="lightTravel">
- <ellipse rx="242" ry="43" transform="rotate(14.03)" fill="url(#softAmber)" opacity=".71"/>
- <ellipse rx="146" ry="13" transform="rotate(14.03)" fill="url(#hotAmber)" opacity=".96"/>
+ <ellipse rx="242" ry="43" transform="rotate(14.88)" fill="url(#softAmber)" opacity=".71"/>
+ <ellipse rx="146" ry="13" transform="rotate(14.88)" fill="url(#hotAmber)" opacity=".96"/>
 </g>
-</g><g clip-path="url(#stripCut)"><g class="lightTravel"><rect x="-148" y="-11" width="296" height="22" transform="rotate(14.03)" fill="url(#hotLine)"/></g></g>
-<g class="endCatch"><use href="#endRay" x="478" y="431"/><use href="#endRay" x="358" y="463"/></g>
+</g><g clip-path="url(#stripCut)"><g class="lightTravel"><rect x="-148" y="-11" width="296" height="22" transform="rotate(14.88)" fill="url(#hotLine)"/></g></g>
+<g class="endCatch"><use href="#endRay" x="536" y="392"/><use href="#endRay" x="364" y="437"/></g>
 </svg>
 </div>
 <div class="info"><h3>One moving cue.</h3><p>Pulse lights both lenses at the chosen end as the sweep arrives. Steady keeps the pair lit. This illustration cannot predict visibility in smoke.</p></div>
 </div>
 </main>
-<script src="fd-view.js"></script>
+<script src="sg-view.js"></script>
 <script>
 const $=id=>document.getElementById(id),q=s=>document.querySelector(s),send=obj=>{if(parent!==window)parent.postMessage(obj,'*')};
 const reduce=matchMedia('(prefers-reduced-motion:reduce)'),pose=mountArt($('case')),steps=Array.from($('steps').children);
 const copy=[
-['The ceiling side.','The round plate screws to the ceiling. A 6.2 mm recess hides the swivel, leaving 0.8 mm above the case for rotation.'],
-['The first click.','Four hooks hold the light blade. An overlapping lip covers the joint while the pins are still below the plate.'],
-['Face the chosen door.','The body turns on the hidden swivel. Seven positions, 10° apart, let you adjust the angle before locking it.'],
-['One last press.','The blade rises 4.5 mm. Two pins enter the plate and the outer edges meet along a 0.45 mm seam.'],
-['Release to charge.','The two side pads would release the blade for USB-C charging. The alarm core and its proposed 9V backup stay on the ceiling.']];
+['The ceiling side.','The plate screws to the ceiling. The swivel sits inside a 5.7 mm recess in the alarm core, hidden from the room below.'],
+['The first click.','The shell slips over the core and catches on four internal hooks. The whole body can still turn.'],
+['Face the chosen door.','The hidden swivel lets you aim the twin lenses at the chosen door. The model has seven positions, 10° apart.'],
+['One last press.','A 4.5 mm push seats both pins. The graphite shell reaches up to the ceiling with no joint across the sides.'],
+['Release to charge.','Slide the two underside pads inward to release the shell for USB-C charging. The alarm core and proposed 9V backup stay in place.']];
 let current=0,timer,showSection=false,active=0,dist=0,pinTravel=0,bladeTravel=0;
 function halt(){clearInterval(timer);timer=0;$('play').textContent='Play all'}
 function choose(i,animate=true){
@@ -137,11 +144,11 @@ function choose(i,animate=true){
  'At the first catch the two amber pins sit below the plate. The housing can still turn.',
  'The pins stay clear as the housing turns around the center pivot. Choose Exterior to see the door.',
  'The amber pins rise 4.5 mm and engage the fixed plate. Physical retention still needs testing.',
- 'The blade drops out of the section. The two pins stay seated, keeping the alarm core at its chosen angle.'][i]:copy[i][1];
- $('next').textContent=i===4?'Start over':'Next ↗';
+ 'The shell lowers for charging. The pins stay seated in the plate, holding the core at the chosen angle.'][i]:copy[i][1];
+ $('next').textContent=i===4?'Start over':'Next';
  $('turn').style.transform='rotate('+(i===2?20:-10)+'deg)';
  const target=[0,40,40,0,94][i],from=old===0&&i===1&&!showSection?96:dist,t=performance.now();
- const pinStart=pinTravel,bladeStart=bladeTravel,pinEnd=(i===1||i===2)?58.5:0,bladeEnd=i===4?238:pinEnd;
+ const pinStart=pinTravel,bladeStart=bladeTravel,pinEnd=(i===1||i===2)?67.5:0,bladeEnd=i===4?182:pinEnd;
  function glide(now){
  let k=!animate||reduce.matches?1:Math.min(1,Math.max(0,(now-t)/820));
  dist=from+(target-from)*k*k*(3-2*k);pose(dist,true);
@@ -157,9 +164,9 @@ function mode(light){
  $('mount').hidden=$('joinCtrl').hidden=light;$('lit').hidden=$('lightCtrl').hidden=!light;
  send({mountView:light?'light':'mount'});resize()
 }
-function ends(s){q('.heroArt').dataset.ends=s;for(const id of ['steady','pulse'])$(id).setAttribute('aria-pressed',s===id)}
+function ends(s){document.documentElement.dataset.ends=s;q('.heroArt').dataset.ends=s;for(const id of ['steady','pulse'])$(id).setAttribute('aria-pressed',s===id)}
 function resize(){send({mountHeight:Math.ceil(q('main').getBoundingClientRect().height)})}
-function pause(stop){q('.heroArt').classList.toggle('still',stop);$('pause').textContent=stop?'Play':'Pause'}
+function pause(stop){document.documentElement.classList.toggle('holdCue',stop);q('.heroArt').classList.toggle('still',stop);$('pause').textContent=stop?'Play':'Pause'}
 $('pause').onclick=()=>pause(!q('.heroArt').classList.contains('still'));pause(reduce.matches);
 for(const id of ['steady','pulse'])$(id).onclick=()=>{ends(id);send({smokeEnds:id})};
 $('cut').onclick=()=>{halt();showSection=!showSection;choose(current,false)};
