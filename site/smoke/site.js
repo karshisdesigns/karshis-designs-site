@@ -82,7 +82,7 @@ new ResizeObserver(request).observe(canvas);
 let first=true;new IntersectionObserver(v=>{vis=v[0].isIntersecting;if(vis){if(first){first=false;sample()}else request()}},{rootMargin:'100px'}).observe(canvas);
 explain()
 const formInfo={
- All:['Concept collection','One line, four profiles.','The original OG sets the proportions. Compare each new profile with the same twin lenses and amber line.'],
+ All:['Concept collection','One line, four profiles.','OG keeps the linear silhouette. Compare each new profile with the same twin lenses and amber line.'],
  OG:['240 × 78 mm · 51.25 mm installed','OG','The original rectangular profile now conceals the swivel. One fine seam separates the alarm core from the rechargeable blade.'],
  Delta:['206 × 86 × 50 mm','Delta','A triangle runs the full length of the housing. Two lenses sit just below the ceiling, and two sloped faces meet in a soft ridge underneath.'],
  Orbit:['128 mm diameter · 38 mm deep','Orbit','A circular footprint gives Orbit the proportions of a familiar ceiling fixture. A short arc of amber light traces the rim toward the two lenses.'],
@@ -99,7 +99,7 @@ const angles=all('#angle button');
 async function setAngle(n){
  activeAngle=n;
  const name=form,token=++renderToken;
- const file=name==='All'?'family':name==='OG'?'fd-hero':name;
+ const file=name==='All'?'fd-family':name==='OG'?'fd-hero':name;
  $('portrait').src=''+file+'.webp?v=2';
  $('portrait').alt=name==='All'?'OG and triangular Delta above round Orbit and curved Capsule':name+' finish study';
  $('portrait').dataset.cover=name;
