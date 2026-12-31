@@ -1,0 +1,24 @@
+:root{--id-ink:#0b1033;--id-blue:#0115a8;--id-paper:#f6f5f0;--id-muted:#545b77;--id-line:#ddddd6;--id-yellow:#fbfd54}
+.id-section{padding-block:76px!important}
+.id-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:28px}
+.id-head h2{font:600 clamp(34px,4.5vw,52px)/1.04 var(--disp,Inter,sans-serif);letter-spacing:-.035em;margin:0}
+.id-head p{font-size:17px;color:var(--id-muted);margin:10px 0 0;max-width:520px}
+.id-head .id-all{flex:none;white-space:nowrap}
+.id-all,.id-action{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;background:transparent;border:1px solid currentColor;text-decoration:none;font-size:15px;font-weight:600;border-radius:2px;transition:background .2s,color .2s}
+.id-all{color:var(--id-blue)}
+.id-all:hover,.id-action:hover{background:var(--id-blue);color:#fff}
+.id-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.id-card{display:flex;flex-direction:column;overflow:hidden;text-decoration:none;background:white;border:1px solid var(--id-line);border-radius:3px;color:var(--id-ink);min-width:0}
+.id-card .id-img{aspect-ratio:16/10;position:relative;overflow:hidden;background:#e6e7e5}
+.id-card img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.id-card:hover img,.id-card:focus-visible img{transform:scale(1.035)}
+.id-card .id-caption{display:flex;flex-direction:column;flex:1;padding:19px 19px 20px}
+.id-card .id-type{font:500 12px/1.3 var(--mono,monospace);letter-spacing:.065em;color:var(--id-blue);text-transform:uppercase;margin-bottom:11px}
+.id-card h3{font:600 clamp(24px,2.7vw,33px)/1 var(--disp,Inter,sans-serif);letter-spacing:-.025em;margin:0 0 10px}
+.id-card p{color:var(--id-muted);font-size:15px;line-height:1.5;margin:0 0 20px;max-width:32em}
+.id-card .id-link{font-size:14px;font-weight:600;margin-top:auto;color:var(--id-blue)}
+.id-card.pocket .id-img img{object-fit:contain;background:#ffb9c0}
+.id-card.smoke .id-img img{object-position:center}
+.id-section .id-more{margin-top:20px}
+@media(max-width:760px){.id-section{padding-block:44px!important}.id-head{align-items:flex-start;flex-direction:column;gap:14px}.id-grid{grid-template-columns:1fr}.id-card .id-img{aspect-ratio:16/10}.id-card .id-caption{padding:20px}.id-card .id-img img{object-fit:cover}.id-card.pocket .id-img img{object-fit:contain}.id-card h3{font-size:29px}}
+@media(max-width:600px){body:has(.id-section) header .wrap{gap:8px;padding-inline:12px}body:has(.id-section) header .mark{font-size:18px}body:has(.id-section) header nav a{padding:8px 6px;font-size:13px}}
