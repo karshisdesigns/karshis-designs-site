@@ -125,10 +125,10 @@ const $=id=>document.getElementById(id),q=s=>document.querySelector(s),send=obj=
 const reduce=matchMedia('(prefers-reduced-motion:reduce)'),pose=mountArt($('case')),steps=Array.from($('steps').children);
 const copy=[
 ['The ceiling side.','The plate screws to the ceiling. The swivel sits inside a 5.7 mm recess in the alarm core, hidden from the room below.'],
-['The first click.','The shell slips over the core and catches on four internal hooks. The whole body can still turn.'],
+['The first click.','Four magnetic guides help align the shell. Four mechanical hooks catch it at the first click, leaving the body free to turn.'],
 ['Face the chosen door.','The hidden swivel lets you aim the twin lenses at the chosen door. The model has seven positions, 10° apart.'],
-['One last press.','A 4.5 mm push seats both pins. The graphite shell reaches up to the ceiling with no joint across the sides.'],
-['Release to charge.','Slide the two underside pads inward to release the shell for USB-C charging. The alarm core and proposed 9V backup stay in place.']];
+['One last press.','A final 4.5 mm press seats both pins. The shell hides the joint, leaving just 0.8 mm of clearance at the ceiling.'],
+['Release to charge.','Slide both underside pads inward. The shell, lights and rechargeable pack come down together. The alarm core stays on the ceiling.']];
 let current=0,timer,showSection=false,active=0,dist=0,pinTravel=0,bladeTravel=0;
 function halt(){clearInterval(timer);timer=0;$('play').textContent='Play all'}
 function choose(i,animate=true){
@@ -141,10 +141,10 @@ function choose(i,animate=true){
  $('heading').textContent=copy[i][0];
  $('caption').textContent=showSection?[
  'The silver center pivot sits inside the housing. The upper edge of the case clears the ceiling by 0.8 mm in this model.',
- 'At the first catch the two amber pins sit below the plate. The housing can still turn.',
+ 'The hooks retain the shell after alignment. Both amber pins sit below the plate so the housing can still turn.',
  'The pins stay clear as the housing turns around the center pivot. Choose Exterior to see the door.',
  'The amber pins rise 4.5 mm and engage the fixed plate. Physical retention still needs testing.',
- 'The shell lowers for charging. The pins stay seated in the plate, holding the core at the chosen angle.'][i]:copy[i][1];
+ 'The pins stay locked as the light shell lowers for USB-C charging. The 9V backup stays with the alarm core.'][i]:copy[i][1];
  $('next').textContent=i===4?'Start over':'Next';
  $('turn').style.transform='rotate('+(i===2?20:-10)+'deg)';
  const target=[0,40,40,0,94][i],from=old===0&&i===1&&!showSection?96:dist,t=performance.now();
