@@ -3,7 +3,7 @@ const $=id=>document.getElementById(id),q=(s)=>document.querySelector(s),all=s=>
 function select(n,v){all('#'+n+' button').forEach(b=>b.setAttribute('aria-pressed',b===v?'true':'false'))}
 function group(n,fn){all('#'+n+' button').forEach(b=>b.onclick=()=>{select(n,b);fn(b)})}
 function motion(pause){q('.heroArt').classList.toggle('still',pause);$('motion').setAttribute('aria-label',pause?'Play light animation':'Pause light animation');q('#motion use').setAttribute('href',pause?'#play':'#pause')}
-motion(reduced.matches);$('motion').onclick=()=>motion(!q('.heroArt').classList.contains('still'));
+motion(reduced.matches);reduced.addEventListener('change',e=>motion(e.matches));$('motion').onclick=()=>motion(!q('.heroArt').classList.contains('still'));
 addEventListener('message',e=>{if(e.source===$('rooms').contentWindow&&Number.isFinite(e.data?.smokeHeight))$('rooms').height=Math.max(300,Math.min(2700,e.data.smokeHeight))});
 $('rooms').addEventListener('load',()=>{try{let h=$('rooms').contentDocument.getElementById('study').getBoundingClientRect().height;if(h>0)$('rooms').height=Math.ceil(h)+2}catch{}});
 const video=q('#player video');
@@ -66,7 +66,7 @@ new ResizeObserver(request).observe(canvas);
 let first=true;new IntersectionObserver(v=>{vis=v[0].isIntersecting;if(vis){if(first){first=false;sample()}else request()}},{rootMargin:'100px'}).observe(canvas);
 explain()
 const formInfo={
- All:['Form studies','One line, four profiles.','The upper row pairs the original OG with Delta. Below them, Orbit curves the light around a disc, and Capsule wraps a soft arc under a straight line.'],
+ All:['Concept collection','One line, four profiles.','The original OG sets the proportions. Compare each new profile with the same twin lenses and amber line.'],
  OG:['210 × 66 × 38 mm','OG','The original rectangle carries a line of light along each side. At either end, two flush windows sit over adjustable optics.'],
  Delta:['206 × 86 × 50 mm','Delta','A triangle runs the full length of the housing. Two lenses sit just below the ceiling, and two sloped faces meet in a soft ridge underneath.'],
  Orbit:['128 mm diameter · 38 mm deep','Orbit','A circular footprint gives Orbit the proportions of a familiar ceiling fixture. A short arc of amber light traces the rim toward the two lenses.'],
@@ -131,10 +131,10 @@ addEventListener('message',e=>{
  const view=e.data?.mountView;
  if(e.source!==mountDemo.contentWindow||!['light','mount'].includes(view)||lastDockView===view)return;
  lastDockView=view;
- const lit=view==='light';
+ const lit=view==='light';$('aimLinks').hidden=lit;
  $('ceiling').textContent=lit?'Dock  /  Lighting study':'Dock  /  Mount study';
  dockTitle.textContent=lit?'Look up.':mountTitle;
- dockLead.textContent=lit?'Watch the ceiling above the two long edges. The amber light travels toward the end you choose when you mount SMOKE.':mountLead;
+ dockLead.textContent=lit?'Both long sides cast light up. The two reflections travel together toward the door you chose at installation.':mountLead;
 });
 addEventListener('message',ev=>{
  if(ev.source===mountDemo.contentWindow&&Number.isFinite(ev.data?.mountHeight))
@@ -160,6 +160,63 @@ $('copy').onclick=async()=>{
 $('shareAddress').onclick=()=>{$('shareAddress').select()};
 
 ;
+/* Dock 02 orthographic CAD passes. Each offset is measured in an 840 x 720 image.
+   The hook pass moves with the blade but is occluded by the alarm core. */
+function mountArt(node){
+ const pieces=Array.from(node.querySelectorAll('[data-piece]')),labels=node.querySelectorAll('.dockLabels'),lift=node.querySelector('.dockLift');
+ const toSeat={plate:215.76765,yoke:133.29741,core:4.56721,hooks:-173.94127,blade:-173.94127};
+ const sat=t=>Math.max(0,Math.min(1,t));
+ let old;
+ return function(separation){
+  if(old===separation)return;old=separation;
+  const close=1-sat((separation-40)/60),seat=1-sat(separation/40);
+  const swivel=sat(close*1.65),blade=sat((close-.28)/.72);
+  for(const el of pieces){
+   const id=el.dataset.piece;
+   const y=id==='hooks'||id==='blade'?-161.47182*blade-12.46945*seat:swivel*toSeat[id];
+   el.setAttribute('transform','translate(0 '+y.toFixed(3)+')')
+  }
+  for(const el of labels)el.style.opacity=sat((separation-91)/9);
+  lift.style.opacity=sat(1-Math.abs(separation-40)/7);
+ }
+}
+const pinArt=q('#inside .dockLayers'),pinPose=mountArt(pinArt);
+;(()=>{
+ const pane=$('mountViewer'),previous=$('oldViewer'),preview=pinArt.cloneNode(true);
+ q('.dockScreen').appendChild(preview);
+ const slide=$('dockSpread'),pose=mountArt(preview),opts=all('#poseGroup button');
+ function pick(isDock){
+  pane.hidden=!isDock;previous.hidden=isDock;
+  $('modelTitle').textContent=isDock?'The rotary mount.':'Explore the OG.';
+  $('dock-model').setAttribute('aria-pressed',String(isDock));
+  $('og-model').setAttribute('aria-pressed',String(!isDock));
+ }
+ function swap(next){
+  pick(next);history.replaceState(null,'',next?'#dock-model':'#og-model')
+ }
+ $('dock-model').onclick=()=>swap(true);
+ $('og-model').onclick=()=>swap(false);
+ $('openOG').addEventListener('click',()=>pick(false));
+ window.pickAssembly=pick;
+ function set(v){
+  pose(v);slide.value=v;$('dockRead').textContent=v+'%';
+  for(const b of opts)b.setAttribute('aria-pressed',String(v===+b.dataset.placement));
+  const [title,desc]=v===0?['Locked','The last 4.5 mm of travel would seat the pins. Pressing between stops can cause them to bind.']:v<=40?['First click','The blade catches while the housing can still turn. Aim the lit end at the door before pressing again.']:v<90?['Light released','Squeezing the side releases would free the blade for USB-C charging. The alarm and proposed 9V backup stay on the ceiling.']:['Exploded view','Two pins connect the swivel to the round plate. Four hooks on the blade engage the alarm core.'];
+  $('partTitle').textContent=title;$('partCopy').textContent=desc;
+  preview.setAttribute('aria-label',title+'. '+desc);
+ }
+ let raf=0;
+ slide.oninput=()=>{cancelAnimationFrame(raf);set(+slide.value)};
+ for(const b of opts)b.onclick=()=>{
+  cancelAnimationFrame(raf);
+  const from=+slide.value,to=+b.dataset.placement,t0=performance.now();
+  if(reduced.matches||from===to){set(to);return}
+  function glide(now){let t=Math.min(1,Math.max(0,(now-t0)/760));set(Math.round(from+(to-from)*t*t*(3-2*t)));if(t<1)raf=requestAnimationFrame(glide)}
+  raf=requestAnimationFrame(glide)
+ };
+ set(100)
+})();
+
 /* The interactive study uses the OG geometry. While the ray-traced sequence loads
    or when data saving is on, draw the equivalent CAD pose with the existing viewer. */
 (()=>{
@@ -169,7 +226,7 @@ $('shareAddress').onclick=()=>{$('shareAddress').select()};
  const available=()=>!reduced.matches&&!minimal.matches&&innerHeight>=550;
  const ramp=(v,a,b)=>{const z=Math.max(0,Math.min(1,(v-a)/(b-a)));return z*z*(3-2*z)};
  const limit=n=>Math.max(0,Math.min(n,1)),degrees=Math.PI/180;
- const alt=['The closed graphite housing and two flush optical windows.','The back plate lifts above the open enclosure.','Twin lenses and adjustable cradles separate from both ends of the housing.','Blue lighting pack on the left, amber alarm cell on the right. Both represent proposed components.','The parts return to the long rectangular housing.'];
+ const alt=['Original graphite OG with a light strip and two flush lenses.','Original OG internals, including the blue lighting pack and the amber alarm cell.','Dock rotary ceiling plate with locking pins, alarm core and detachable blade.','Dock on the first catch, with the housing free to turn.','Turn the light to point at the chosen door.','Press once more to retain the selected angle.'];
  let index=-1,p=0,tracked=false,near=false,raf=0,activeFrame=-1,desired=0,prevTarget=-1,lastTime=0;
  let bytes=null,offsets=[],fetchStarted=false,dirSign=0;
  const store=new Map(),pending=new Set(),frozen=!!navigator.connection?.saveData;
@@ -181,15 +238,28 @@ $('shareAddress').onclick=()=>{$('shareAddress').select()};
   buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
   frame.setAttribute('aria-label',alt[n])
  }
+ const holder=panel.querySelector('.aimHolder'),credit=$('insideCredit');
  function position(val){
   p=limit(val);
-  selectChapter(p<.132?0:p<.325?1:p<.545?2:p<.765?3:4);
-  panel.classList.toggle('show-power',index===3);
+  selectChapter(p<.147?0:p<.305?1:p<.486?2:p<.648?3:p<.84?4:5);
+  panel.classList.toggle('show-power',index===1&&p>.202&&p<.286);
   indicator.style.transform='scaleX('+(.02+p*.98)+')';
-  desired=Math.round(95*(p<.765?limit((p-.026)/.513):1-ramp(p,.765,.968)));
-  const hint=tracked?(p<.1?'Scroll to open':p<.545?'Scroll to explore':p<.765?'Power · Fully open':p<.93?'Scroll to close':'Next · Room study'):'Choose a view';
+  desired=Math.round(95*limit((p-.018)/.179));
+  const toDock=ramp(p,.276,.334),toPlan=ramp(p,.624,.675);
+  frame.style.opacity=1-toDock;
+  frame.setAttribute('aria-hidden',String(index>1));
+  pinArt.style.opacity=toDock*(1-toPlan);
+  pinArt.setAttribute('aria-hidden',String(index<2||index>3));
+  pinPose(100-60*ramp(p,.453,.579));
+  holder.style.opacity=toPlan;
+  holder.classList.toggle('livePlan',toPlan>.2);
+  holder.setAttribute('aria-hidden',String(toPlan<=.2));
+  if(window.setAimProgress)window.setAimProgress(limit((p-.671)/.188));
+  const label=index<2?'OG  /  Original CAD':index<4?'Dock  /  Proposed mount':'Dock  /  Illustrated setup';
+  if(credit.textContent!==label)credit.textContent=label;
+  const hint=tracked?['Scroll to open','Scroll to the mount','Scroll to clip in','Scroll to aim','Turn toward the door','Next · Room study'][index]:'Choose a view';
   if(inf.textContent!==hint)inf.textContent=hint;
-  if(near)plan()
+  if(near&&toDock<1)plan()
  }
  function paint(img,i){
   g.clearRect(0,0,1470,1260);g.drawImage(img,0,0,1470,1260);frame.classList.toggle('endpose',i===95);frame.classList.add('ready');activeFrame=i
@@ -286,14 +356,45 @@ $('shareAddress').onclick=()=>{$('shareAddress').select()};
   const r=panel.getBoundingClientRect(),h=panel.querySelector('.pin').offsetHeight;
   window.scrollTo({top:window.scrollY+r.top+value*(r.height-h),behavior:'smooth'})
  }));
+ function anchor(){
+   const key=location.hash;
+   if(key!=='#aim'&&key!=='#exploded')return;
+   const value=key==='#aim' ? .808 : .393;
+   if(!tracked)position(value);
+   const r=panel.getBoundingClientRect(),h=panel.querySelector('.pin').offsetHeight;
+   const y=window.scrollY+r.top+(tracked?value*(r.height-h):0);
+   if(Math.abs(window.scrollY-y)>1)window.scrollTo({top:y,behavior:'instant'});
+   update()
+ }
+ addEventListener('hashchange',anchor);
+ holder.addEventListener('aimlock',e=>{
+   const value=e.detail ? .956 : .808;
+   if(!tracked){position(value);return}
+   const r=panel.getBoundingClientRect(),h=panel.querySelector('.pin').offsetHeight;
+   window.scrollTo({top:window.scrollY+r.top+value*(r.height-h),behavior:'smooth'})
+ });
+ document.addEventListener('click',e=>{
+   const a=e.target.closest('a[href="#aim"],a[href="#exploded"]');
+   if(!a||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+   e.preventDefault();
+   if(location.hash!==a.hash)history.pushState(null,'',a.hash);
+   anchor()
+ });
  addEventListener('load',layout);
+ if(['#aim','#exploded'].includes(location.hash)){
+   let moved=false;const stop=()=>{moved=true};
+   for(const ev of ['pointerdown','touchstart','wheel','keydown','hashchange'])addEventListener(ev,stop,{once:true,passive:true});
+   const alignOnce=()=>{if(!moved)anchor()};
+   document.fonts.ready.then(alignOnce);
+   addEventListener('load',()=>{requestAnimationFrame(alignOnce);setTimeout(alignOnce,350)},{once:true})
+ }
  addEventListener('hashchange',scrolling);
  addEventListener('scrollend',scrolling);
  document.addEventListener('visibilitychange',scrolling);
  new ResizeObserver(scrolling).observe(panel);
  addEventListener('scroll',scrolling,{passive:true});addEventListener('resize',layout,{passive:true});
  addEventListener('pageshow',layout);reduced.addEventListener('change',layout);
- layout()
+ layout();anchor()
 })();
 
 ;(()=>{
@@ -328,6 +429,7 @@ $('shareAddress').onclick=()=>{$('shareAddress').select()};
   const target=$(hash.slice(1));
   if(!target||!root.contains(target))return false;
   const panel=target.closest('.workpane')||$('mounting');
+  if(panel.id==='product')window.pickAssembly(hash!=='#og-model');
   for(const el of panes)el.hidden=el!==panel;
   for(const a of links){
    if(a.dataset.pane===panel.id)a.setAttribute('aria-current','location');
