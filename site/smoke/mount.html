@@ -14,14 +14,7 @@ header,footer{justify-content:space-between;padding:18px 3.5%;flex-wrap:wrap}hea
 .info{max-width:100%;margin:0 auto;gap:4%;padding:0 3.5% 26px;justify-content:space-between}
 .info h3{letter-spacing:-.045em;font-weight:400;font-size:clamp(26px,3vw,45px);line-height:1.07}
 .info p{font-size:clamp(15px,1.35vw,19px);color:#d8d7d5;line-height:1.5;max-width:58%}
-.small{font-size:13px;letter-spacing:.02em;color:#bbb}.space{position:relative;height:clamp(260px,43vw,540px);background:radial-gradient(ellipse at 51% 51%,#424446,transparent 76%);isolation:isolate}
-.space>svg,.space>img,.space>div{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .32s}
-.space img{pointer-events:none}.space [data-hide]{opacity:0}
-.space .section{inset:3% 3.5% 8%;width:93%;height:89%}.section img{height:100%;width:100%;object-fit:contain;position:absolute}
-.space .dockLayers{transform:scale(1.24)}.space{overflow:hidden}
-.space[data-step="4"] .dockLayers{transform:scale(1.16) translateY(-7%)}
-#turn{transition:transform .7s;transform-origin:505px 343px;}
-.eyebrow{color:#ffc284;font-size:13px;letter-spacing:.07em;font-weight:bold}
+.small{font-size:13px;letter-spacing:.02em;color:#bbb}.eyebrow{color:#ffc284;font-size:13px;letter-spacing:.07em;font-weight:bold}
 [hidden]{display:none!important}
 .heroArt{position:relative;max-width:1050px;margin:auto;overflow:hidden}.heroArt img,.heroArt svg{display:block;width:100%;height:auto}.heroArt svg{position:absolute;inset:0}.heroArt[data-ends=steady] .endCatch{opacity:.72!important}
 #lit{background:#101111}#lit .info{padding-top:12px}
@@ -39,8 +32,8 @@ header,footer{justify-content:space-between;padding:18px 3.5%;flex-wrap:wrap}hea
 }
 @keyframes endCatch{0%,50%,100%{opacity:.095}73%,80%{opacity:.79}}
 
-@media(max-width:740px){.info{display:block;padding:5px 6% 20px}.info p{max-width:none;margin-top:12px;min-height:4.5em}header,footer{padding:14px 4%}.space{height:64vw}.small{display:none}.pair{gap:0}.controls{gap:5px}.controls button,button{padding:7px 10px;font-size:13px;min-height:39px}footer{gap:12px}#steps{flex:1;justify-content:space-around}#steps button{padding-inline:2.3vw}#lightCtrl{width:100%;justify-content:space-between}.space .dockLayers{transform:scale(1.23)}}
-@media(max-width:380px){#steps button{font-size:12px;padding-inline:1.96vw}}
+@media(max-width:740px){.info{display:block;padding:5px 6% 20px}.info p{max-width:none;margin-top:12px;min-height:4.5em}header,footer{padding:14px 4%}.small{display:none}.pair{gap:0}.controls{gap:5px}.controls button,button{padding:7px 10px;font-size:13px;min-height:39px}footer{gap:12px}#steps{flex:1;justify-content:space-around}#steps button{padding-inline:2.3vw}#lightCtrl{width:100%;justify-content:space-between}}
+
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 .signalGroup .tip{animation:tiplight 3.15s cubic-bezier(.4,0,.52,1) -1.14s infinite both}
@@ -50,28 +43,71 @@ header,footer{justify-content:space-between;padding:18px 3.5%;flex-wrap:wrap}hea
 html[data-ends=steady] .signalGroup .tip{animation:none;opacity:.85}
 html.holdCue .signalGroup *{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.signalGroup .tip,.signalGroup .travel{animation:none}.signalGroup .travel{opacity:0}}
+
+.space{position:relative;overflow:hidden;background:radial-gradient(ellipse closest-side,#3d4245 0%,#292d30 70%,transparent 132%);isolation:isolate}
+#mountScene{position:relative;width:min(100%,674px);aspect-ratio:7/6;margin:0 auto}
+#mountScene canvas,#mountScene svg{display:block}
+#mount .info{padding-bottom:18px;min-height:105px}
+#mount .info h3{max-width:39%;text-wrap:balance}
+#mount .info p{max-width:none;flex:0 0 57%;text-wrap:pretty}
+#angleRow{display:flex;align-items:center;gap:18px;padding:8px 3.5% 20px;color:#e6e3df;font-size:14px}
+#angle{min-width:40px;flex:1;margin:0;accent-color:#ffbd7d;cursor:ew-resize}
+#aimDoor{border:1px solid #ffffff40;padding:4px 12px;font-size:13px;min-height:34px}
+#angle:focus-visible{outline:2px solid #ffbc7d;outline-offset:4px}
+#angleValue{color:#ffc387;min-width:4em;text-align:right;font-variant-numeric:tabular-nums}
+#mount footer{display:flex;justify-content:space-between;gap:12px}
+#steps{display:grid;flex:1;grid-template-columns:repeat(8,1fr);gap:2px;padding:4px;border-radius:26px}
+#steps button{font-size:clamp(13px,1.2vw,16px);padding:7px 5px}
+#mount #next{min-width:112px}
+#joinCtrl button{min-width:93px}
+@media(max-width:920px){
+  #steps{grid-template-columns:repeat(4,1fr);border-radius:22px}
+  #mount .info h3{max-width:none}
+}
+@media(max-width:740px){
+  #mount .info{min-height:0;padding:2px 5% 8px}
+  #mount .info p{font-size:14px;min-height:6em;margin-top:8px}
+  #angleRow{padding:8px 5% 16px;gap:10px;font-size:13px}
+  #steps button{font-size:13px;padding:6px 2px;min-width:0}
+  #mount footer{padding:12px 4% 14px}
+  #joinCtrl button{min-width:74px}
+}
+@media(max-width:500px){
+  #steps{flex-basis:100%}
+  #mount #next{flex:1}
+}
+@media(max-width:400px){#angleRow label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+@media(max-width:340px){
+  #steps button{font-size:12px}
+  #joinCtrl button{min-width:60px;padding-inline:7px}
+}
 </style></head>
 <body><main>
 <header><div class="pair"><button id="showMount" aria-pressed="true">Mount</button><button id="showLight" aria-pressed="false">Ceiling light</button></div><span class="small">SMOKE &nbsp; / &nbsp; Concept study</span>
-<div id="joinCtrl" class="controls"><button id="cut" aria-pressed="false">Section</button></div><div id="lightCtrl" class="controls" hidden><div class="pair"><button id="pulse">Pulse</button><button id="steady">Steady</button></div><button id="pause">Pause</button></div>
+<div id="joinCtrl" class="controls"><button id="play">Play all</button></div><div id="lightCtrl" class="controls" hidden><div class="pair"><button id="pulse">Pulse</button><button id="steady">Steady</button></div><button id="pause">Pause</button></div>
 </header>
+
 <div id="mount">
-<div class="space" data-step="0">
-<svg id="case" class="dockLayers" viewBox="0 0 840 720" role="img" aria-label="Graphite SMOKE housing, twin flush lenses, and a recessed joint"></svg>
-<svg id="aimView" viewBox="0 0 840 560" data-hide role="img" aria-label="Plan view with the light turning toward the chosen opening">
-<defs><linearGradient id="ray"><stop stop-color="#ffbb65" stop-opacity=".12"/><stop offset="1" stop-color="#ffc789" stop-opacity=".84"/></linearGradient></defs>
-<g fill="none" stroke="#aaa9a6" stroke-width="6"><path d="M149 124V56H793V512H149V240"/><path d="M149 239H37" stroke="#ffc489"/><path d="M149 127A112 112 0 0 0 37 239" stroke="#ffbc75" stroke-dasharray="6 5" stroke-width="2"/></g>
-<path d="M149 182L505 312" stroke="#ffc482" stroke-dasharray="9 8" stroke-width="2"/>
-<g transform="translate(0 -31)"><g id="turn"><path d="M128 283L348 300V386L128 403Z" fill="url(#ray)"/><image href="sg-bottom.webp" x="340" y="291.143" width="330" height="103.714" style="filter:brightness(1.4)"/><path d="M361 292H649M361 394H649M340 304V332M340 354V382" stroke="#ffdb96" stroke-width="4" stroke-linecap="round"/></g></g></svg>
-<img id="seat" data-hide src="sg-seated.webp" alt="Ceiling side of SMOKE with the plate nested inside the recess">
-<svg id="section" class="section" viewBox="0 0 1560 780" style="overflow:hidden" data-hide role="img" aria-label="Section through the central pivot. Two amber pins rise into the plate and stay there as the shell comes away.">
-<image href="sg-section-fixed.webp" width="1560" height="780"/>
-<g id="pins"><image href="sg-section-pins.webp" width="1560" height="780"/></g>
-<g id="bladeCutView"><image href="sg-section-shell.webp" width="1560" height="780"/></g>
-</svg>
-</div>
-<div class="info" aria-live="polite"><h3 id="heading"></h3><p id="caption"></p></div>
-<footer><div class="pair" id="steps"><button>Mount</button><button>Clip</button><button>Aim</button><button>Lock</button><button>Release</button></div><div class="controls"><button id="play">Play all</button><button class="primary" id="next">Next</button></div></footer>
+  <div class="space">
+    <div id="mountScene" role="group" aria-label="Interactive SMOKE mount. Use the steps below or adjust the swivel angle."></div>
+  </div>
+  <div class="info" aria-live="polite" aria-atomic="true">
+    <h3 id="heading">The recessed swivel.</h3>
+    <p id="caption">The round plate screws to the ceiling. The swivel nests inside the alarm core so the housing sits close to the ceiling.</p>
+  </div>
+  <div id="angleRow">
+    <label for="angle">Swivel angle</label>
+    <input id="angle" type="range" min="0" max="360" step="0.1" value="53">
+    <output for="angle" id="angleValue">53°</output>
+    <button id="aimDoor">Aim at door</button>
+  </div>
+  <footer>
+    <div id="steps" class="pair" role="group" aria-label="Installation and charging sequence">
+      <button>Mount</button><button>Guide</button><button>Clip</button><button>Aim</button>
+      <button>Lock</button><button>Unclip</button><button>Release</button><button>Charge</button>
+    </div>
+    <button id="next" class="primary">Next</button>
+  </footer>
 </div>
 <div id="lit" hidden><div class="heroArt"><img fetchpriority="high" width="1672" height="941" src="sg-hero.webp" alt="Original SMOKE concept render. Two concentric lenses in graphite and a fine amber line that sweeps toward the chosen end.">
 <svg class="syncedGlow" viewBox="0 0 1672 941" aria-hidden="true">
@@ -119,63 +155,105 @@ html.holdCue .signalGroup *{animation-play-state:paused}
 <div class="info"><h3>One moving cue.</h3><p>Pulse lights both lenses at the chosen end as the sweep arrives. Steady keeps the pair lit. This illustration cannot predict visibility in smoke.</p></div>
 </div>
 </main>
-<script src="sg-view.js"></script>
+
+<script src="turn-mesh.js?v=14"></script>
+<script src="sc-raster.js?v=14"></script>
+<script src="turn.js?v=14"></script>
 <script>
 const $=id=>document.getElementById(id),q=s=>document.querySelector(s),send=obj=>{if(parent!==window)parent.postMessage(obj,'*')};
-const reduce=matchMedia('(prefers-reduced-motion:reduce)'),pose=mountArt($('case')),steps=Array.from($('steps').children);
-const copy=[
-['The ceiling side.','The plate screws to the ceiling. The swivel sits inside a 5.7 mm recess in the alarm core, hidden from the room below.'],
-['The first click.','Four magnetic guides help align the shell. Four mechanical hooks catch it at the first click, leaving the body free to turn.'],
-['Face the chosen door.','The hidden swivel lets you aim the twin lenses at the chosen door. The model has seven positions, 10° apart.'],
-['One last press.','A final 4.5 mm press seats both pins. The shell hides the joint, leaving just 0.8 mm of clearance at the ceiling.'],
-['Release to charge.','Slide both underside pads inward. The shell, lights and rechargeable pack come down together. The alarm core stays on the ceiling.']];
-let current=0,timer,showSection=false,active=0,dist=0,pinTravel=0,bladeTravel=0;
-function halt(){clearInterval(timer);timer=0;$('play').textContent='Play all'}
+const reduce=matchMedia('(prefers-reduced-motion:reduce)'),steps=Array.from($('steps').children);
+const stages=[
+  [.138,'The recessed swivel.','The round plate screws to the ceiling. The swivel nests inside the alarm core so the housing sits close to the ceiling.'],
+  [.231,'Line up the shell.','Four magnetic guides align the light shell with the alarm core. Hooks are designed to hold the shell in place.'],
+  [.338,'The first click.','Lift the shell until the hooks catch. The light and core can now turn together on the swivel.'],
+  [.525,'Aim at the door.','Drag the model or use the slider to aim at the door marked at 53°. The swivel turns through 360°. SMOKE cannot assess the route.'],
+  [.682,'Press to lock.','A final 4.5 mm press seats the shell flush and brings two brake shoes against a continuous friction ring. Holding strength still needs testing.'],
+  [.754,'Squeeze to release.','Support the shell and slide both underside pads inward to disengage the hooks. The swivel stays set to your chosen angle.'],
+  [.844,'The core stays up.','Lower the light shell. The alarm core, sounder and proposed 9V backup stay on the ceiling.'],
+  [.986,'Charge the lights.','The rechargeable pack powers the bright end lights and the amber strip. Connect USB-C to the detached shell to recharge it.']
+];
+let heading=413,shown=413,p=stages[0][0],current=-1,raf=0,timer=0,playing=false,resume=-1;
+const host=$('mountScene');
+function angleText(n){return Number(n.toFixed(1))+'°'}
+function updateAngle(exact){
+  const degrees=exact??Turn360.mod(heading);
+  $('angle').value=degrees;
+  $('angleValue').textContent=angleText(degrees);
+  $('angle').setAttribute('aria-valuetext',angleText(degrees));
+}
+const scene=Turn360.create(host,prepareMesh(parts),{onTurn:head=>{
+  halt();heading+=Turn360.delta(heading,head);shown=heading;updateAngle();choose(3);
+}});
+function paint(){if(!$('mount').hidden)scene.draw(p,shown)}
+function describe(i){
+  if(i===current)return;
+  current=i;
+  steps.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)));
+  $('heading').textContent=stages[i][1];
+  $('caption').textContent=stages[i][2];
+  $('next').textContent=i===stages.length-1?'Start over':'Next';
+}
+function halt(){
+  resume=-1;playing=false;clearTimeout(timer);timer=0;
+  $('play').textContent='Play all';
+}
 function choose(i,animate=true){
- const old=current;current=i;
- cancelAnimationFrame(active);$('cut').setAttribute('aria-pressed',showSection);$('cut').textContent=showSection?'Exterior':'Section';
- steps.forEach((b,n)=>b.setAttribute('aria-pressed',n===i));q('.space').dataset.step=i;
- for(const id of ['case','seat','section','aimView']){
- const visible=id===(showSection?'section':i===0?'seat':i===2?'aimView':'case');
- $(id).toggleAttribute('data-hide',!visible);$(id).setAttribute('aria-hidden',!visible)}
- $('heading').textContent=copy[i][0];
- $('caption').textContent=showSection?[
- 'The silver center pivot sits inside the housing. The upper edge of the case clears the ceiling by 0.8 mm in this model.',
- 'The hooks retain the shell after alignment. Both amber pins sit below the plate so the housing can still turn.',
- 'The pins stay clear as the housing turns around the center pivot. Choose Exterior to see the door.',
- 'The amber pins rise 4.5 mm and engage the fixed plate. Physical retention still needs testing.',
- 'The pins stay locked as the light shell lowers for USB-C charging. The 9V backup stays with the alarm core.'][i]:copy[i][1];
- $('next').textContent=i===4?'Start over':'Next';
- $('turn').style.transform='rotate('+(i===2?20:-10)+'deg)';
- const target=[0,40,40,0,94][i],from=old===0&&i===1&&!showSection?96:dist,t=performance.now();
- const pinStart=pinTravel,bladeStart=bladeTravel,pinEnd=(i===1||i===2)?67.5:0,bladeEnd=i===4?182:pinEnd;
- function glide(now){
- let k=!animate||reduce.matches?1:Math.min(1,Math.max(0,(now-t)/820));
- dist=from+(target-from)*k*k*(3-2*k);pose(dist,true);
- const ease=k*k*(3-2*k);
- pinTravel=pinStart+(pinEnd-pinStart)*ease;bladeTravel=bladeStart+(bladeEnd-bladeStart)*ease;
- $('pins').setAttribute('transform','translate(0 '+pinTravel+')');
- $('bladeCutView').setAttribute('transform','translate(0 '+bladeTravel+')');
- if(k<1)active=requestAnimationFrame(glide)}
- glide(t);
+  cancelAnimationFrame(raf);clearTimeout(timer);
+  const to=stages[i][0],from=p,fromAngle=shown,start=performance.now();
+  const duration=animate&&!reduce.matches&&(Math.abs(to-from)>.00001||Math.abs(fromAngle-heading)>.01)?Math.max(570,Math.min(2700,Math.abs(to-from)*7950)):0;
+  describe(i);
+  function tick(now){
+    const t=duration?Math.min(1,Math.max(0,(now-start)/duration)):1;
+    const k=t*t*(3-2*t);
+    p=from+(to-from)*k;
+    shown=fromAngle+(heading-fromAngle)*k;
+    paint();
+    if(t<1)raf=requestAnimationFrame(tick);
+    else if(playing){
+      if(i===stages.length-1)halt();
+      else timer=setTimeout(()=>choose(i+1),2150);
+    }
+  }
+  tick(start);
 }
 function mode(light){
- halt();$('showMount').setAttribute('aria-pressed',!light);$('showLight').setAttribute('aria-pressed',light);
- $('mount').hidden=$('joinCtrl').hidden=light;$('lit').hidden=$('lightCtrl').hidden=!light;
- send({mountView:light?'light':'mount'});resize()
+  halt();$('showMount').setAttribute('aria-pressed',!light);$('showLight').setAttribute('aria-pressed',light);
+  $('mount').hidden=$('joinCtrl').hidden=light;$('lit').hidden=$('lightCtrl').hidden=!light;
+  if(!light)paint();
+  send({mountView:light?'light':'mount'});resize()
 }
 function ends(s){document.documentElement.dataset.ends=s;q('.heroArt').dataset.ends=s;for(const id of ['steady','pulse'])$(id).setAttribute('aria-pressed',s===id)}
 function resize(){send({mountHeight:Math.ceil(q('main').getBoundingClientRect().height)})}
 function pause(stop){document.documentElement.classList.toggle('holdCue',stop);q('.heroArt').classList.toggle('still',stop);$('pause').textContent=stop?'Play':'Pause'}
 $('pause').onclick=()=>pause(!q('.heroArt').classList.contains('still'));pause(reduce.matches);
 for(const id of ['steady','pulse'])$(id).onclick=()=>{ends(id);send({smokeEnds:id})};
-$('cut').onclick=()=>{halt();showSection=!showSection;choose(current,false)};
+
 $('showMount').onclick=()=>mode(false);$('showLight').onclick=()=>mode(true);
 steps.forEach((b,n)=>b.onclick=()=>{halt();choose(n)});
-$('next').onclick=()=>{halt();choose((current+1)%5)};
-$('play').onclick=()=>{if(timer){halt();return}choose(0,false);$('play').textContent='Pause';timer=setInterval(()=>{choose(current+1);if(current===4)halt()},3150)};
-addEventListener('message',e=>{if(e.source!==parent)return;const d=e.data||{};
- if(d.dockMode){mode(d.dockMode==='light');if(d.restart){showSection=false;choose(0,false)}}
- if(['pulse','steady'].includes(d.smokeEnds))ends(d.smokeEnds)});
-new ResizeObserver(resize).observe(q('main'));ends(reduce.matches?'steady':'pulse');choose(0,false);mode(location.hash==='#light')
+$('next').onclick=()=>{halt();choose((current+1)%stages.length)};
+$('play').onclick=()=>{
+  if(playing){
+    halt();cancelAnimationFrame(raf);resume=current;$('play').textContent='Resume';return
+  }
+  playing=true;$('play').textContent='Pause';choose(resume<0?0:resume)
+};
+$('aimDoor').onclick=()=>{
+  halt();heading+=Turn360.delta(heading,53);updateAngle();choose(3);
+};
+$('angle').oninput=()=>{
+  halt();
+  const value=Number($('angle').value);
+  heading+=Turn360.delta(heading,value);
+  updateAngle(value);
+  if(current!==3)choose(3);
+  else if(Math.abs(p-stages[3][0])<.00001){cancelAnimationFrame(raf);shown=heading;paint()}
+};
+addEventListener('message',e=>{
+  if(e.source!==parent)return;const d=e.data||{};
+  if(d.dockMode){mode(d.dockMode==='light');if(d.restart)choose(0)}
+  if(['pulse','steady'].includes(d.smokeEnds))ends(d.smokeEnds)
+});
+new ResizeObserver(resize).observe(q('main'));
+new ResizeObserver(paint).observe(host);
+ends(reduce.matches?'steady':'pulse');updateAngle();describe(0);mode(location.hash==='#light')
 </script></body></html>

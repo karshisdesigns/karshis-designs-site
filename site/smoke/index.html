@@ -5,7 +5,7 @@
 <meta property="og:type" content="website"><meta property="og:description" content="Could a line of light help you recognize a familiar door? Explore the smoke alarm concept by Karshis Designs.">
 <meta property="og:image" content="https://karshisdesigns.com/smoke/sg-cover.jpg"><meta property="og:image:width" content="1672"><meta property="og:image:height" content="941">
 <meta property="og:image:alt" content="SMOKE in graphite, with twin circular lenses and a fine amber line."><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#101111"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="site.css?v=4"><link rel="preload" as="image" href="sg-hero.webp">
-<script src="sc-mesh.js" defer></script><script src="sc-raster.js" defer></script><script src="sg-view.js" defer></script><script src="site.js?v=12" defer></script><style>
+<script src="turn-mesh.js?v=14" defer></script><script src="sc-raster.js" defer></script><script src="turn.js?v=14" defer></script><script src="site.js?v=14" defer></script><style>
 /* The emitter and ceiling bounce share one position in render coordinates. */
 .heroArt .syncedGlow{mix-blend-mode:screen}
 .syncedGlow .lightTravel,.syncedGlow .endCatch{animation:lightTravel 3.15s cubic-bezier(.4,0,.52,1) -1.14s infinite both}
@@ -263,6 +263,40 @@ html.holdCue .signalGroup *{animation-play-state:paused}
 }
 @media(prefers-reduced-motion:reduce){#inside .beat{transition:none}#inside .snapStage *{animation:none!important}}
 
+</style><style>
+#inside.driven{height:650vh;height:650svh}
+#inside .unpack-art{container-type:normal;pointer-events:auto}
+#inside .unpack-art canvas,.dockScreen canvas{inset:0;width:100%;height:100%;max-height:none;overflow:visible}
+#inside .description .beat.active{pointer-events:auto}
+#inside .beat{transform:none;transition:opacity .23s ease,visibility .23s}
+#inside .beat:not(.active){visibility:hidden;opacity:0;transition:opacity .09s ease,visibility .09s}
+#inside .beat.active{transition-delay:.075s}
+#inside .freeTurn{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;margin-top:18px;max-width:26rem}
+#inside .freeTurn label{display:flex;gap:8px;color:#ebebeb;align-items:center;font-size:1rem;line-height:1.32}
+#inside #jointRead{font-variant-numeric:tabular-nums;color:#ffc389;min-width:3.5em}
+#inside #yaw{min-width:62px}
+#inside #yaw::-webkit-slider-runnable-track{background:linear-gradient(to right,#ffbc79 var(--amt),#697074 var(--amt));height:3px}
+#inside .endActs{align-items:center;gap:0 clamp(15px,2.2vw,32px)}
+#inside #centerAim{color:#e6e6e5}
+#inside .beat .jump{line-height:1.4}
+#inside #lockHere:after{content:"↑";margin-left:.4em}
+#inside .unpack-nav button[aria-pressed=true]{color:#ffbc78}
+#inside .progress i{transform-origin:left center}
+#inside .unpack-hint{font-variant-numeric:tabular-nums}
+#inside .unpack-hint #insideCredit{color:#b9bfc1}
+.dockScreen{position:relative;min-height:0;aspect-ratio:7/6;width:100%;align-self:center}
+@media(max-width:820px){#inside .freeTurn{margin-top:6px;gap:10px}#inside .freeTurn label{font-size:.96rem}#inside .unpack-main{min-height:0}#inside .description{padding:0}#inside .unpack-hint{display:flex;flex-wrap:wrap}#inside .endActs{gap:0 1.25rem}#inside .unpack-hint span{font-size:.79rem}}
+@media(max-width:390px){#inside .tools button{font-size:.813rem}#inside .unpack-title .tools{gap:12px}#inside .chassis.wrap{width:91%}#inside .unpack-hint span{font-size:.73rem}}
+@media(max-height:650px){#inside .unpack-hint{display:none}#inside .beat p{font-size:.93rem}#inside .unpack-title{padding-bottom:6px}#inside .freeTurn{margin-top:1px}}
+@media(prefers-reduced-motion:reduce){#inside .beat,#inside .beat:not(.active){transition:none}}
+
+.heroArt.outside,.heroArt.outside *{animation-play-state:paused!important}
+#inside .pin{contain:paint;isolation:isolate}
+#inside .unpack-art{contain:layout paint}
+#inside .unpack-art canvas{will-change:transform}
+#inside #yaw::-webkit-slider-thumb{margin-top:-9px}
+
+.drawer .gallery{grid-template-columns:repeat(3,1fr)}
 </style></head><body>
 <a class="skip" href="#product">Skip to the product</a>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -330,269 +364,38 @@ html.holdCue .signalGroup *{animation-play-state:paused}
 <p class="cap amber">The idea</p><h2>You wake up in a room you barely know. <span>Where’s the door?</span></h2>
 <p>You choose the door before bed. SMOKE explores whether a sweep of light across the ceiling could help you recognize it when you wake up. The light can’t tell if that route is safe. Smoke can hide it completely. Working smoke alarms and a practiced escape plan remain essential.</p>
 </div></section>
-<section class="reveal" id="inside" aria-label="Inside SMOKE">
-<span id="exploded" class="scrollPoint" style="--pos:0.134" aria-hidden="true"></span>
-<span id="guides" class="scrollPoint" style="--pos:0.23" aria-hidden="true"></span>
-<span id="clip" class="scrollPoint" style="--pos:0.351" aria-hidden="true"></span>
-<span id="aim" class="scrollPoint" style="--pos:0.54" aria-hidden="true"></span>
-<span id="lock" class="scrollPoint" style="--pos:0.674" aria-hidden="true"></span>
-<span id="unclip" class="scrollPoint" style="--pos:0.758" aria-hidden="true"></span>
-<span id="release" class="scrollPoint" style="--pos:0.856" aria-hidden="true"></span>
-<span id="charge" class="scrollPoint" style="--pos:0.984" aria-hidden="true"></span>
+<section class="reveal driven" id="inside" aria-label="Inside SMOKE">
+<span id="exploded" class="scrollPoint" style="--pos:0.138" aria-hidden="true"></span>
+<span id="guides" class="scrollPoint" style="--pos:0.231" aria-hidden="true"></span>
+<span id="clip" class="scrollPoint" style="--pos:0.338" aria-hidden="true"></span>
+<span id="aim" class="scrollPoint" style="--pos:0.525" aria-hidden="true"></span>
+<span id="lock" class="scrollPoint" style="--pos:0.682" aria-hidden="true"></span>
+<span id="unclip" class="scrollPoint" style="--pos:0.754" aria-hidden="true"></span>
+<span id="release" class="scrollPoint" style="--pos:0.844" aria-hidden="true"></span>
+<span id="charge" class="scrollPoint" style="--pos:0.986" aria-hidden="true"></span>
 <div class="pin">
  <div class="chassis wrap">
   <div class="unpack-title"><h2 class="cap amber">Inside SMOKE</h2><div class="tools"><button type="button" id="playMount" aria-pressed="false">Play sequence</button><a href="#room" aria-label="Skip to light demo">Skip to light demo</a></div></div>
   <div class="unpack-main">
    <div class="description">
-    <div class="beat active"><h3>One slim shell.</h3><p>One piece comes down to charge. It carries the bright twin lights at each end, both amber strips and their rechargeable battery.</p><button type="button" id="macro" class="jump">See the lenses up close</button></div>
-    <div class="beat"><h3>A hidden swivel.</h3><p>The round plate fixes to the ceiling. The alarm core turns underneath it, with the swivel tucked into a recess.</p>
-     <div class="jointSlide"><label for="yaw">Swivel angle <output id="jointRead" for="yaw">0°</output></label>
-     <input type="range" min="-30" max="30" step="10" value="0" id="yaw" aria-label="Swivel angle in degrees">
-     <a class="jump" href="#guides">See the magnetic guides</a></div></div>
-    <div class="beat"><h3>Click into place.</h3><p>Four small magnets help guide the fit. The first press engages four hooks to hold the shell. The swivel is still free to turn.</p><button class="jump" id="guideToggle" type="button">See the magnetic guides</button></div>
-    <div class="beat"><h3>Aim at the door.</h3><p>Turn the shell and core together. The plate stays still. Choose a door in the plan and drag the light to try another angle.</p><button class="jump" id="centerAim" type="button">Align with the door</button></div>
-    <div class="beat"><h3>Press to lock.</h3><p>A final 4.5 mm push seats the hooks and locks two pins into the plate. Only a fine shadow remains at the ceiling.</p><a class="jump" href="#unclip">See how it releases</a></div>
-    <div class="beat"><h3>The alarm stays up.</h3><p>Support the shell and slide both pads inward to release it. The sensor, sounder and proposed 9V backup stay overhead at the chosen angle.</p><button class="jump" id="uncatch" type="button">Release the shell</button></div>
-    <div class="beat"><h3>Charge the lights.</h3><p>Plug USB-C into the inside of the shell. Its battery powers all four end lights and both amber strips. The room loses its light cue while the shell is off.</p><div class="endActs"><button type="button" class="jump" id="refit">Clip it back in</button><a class="jump" href="#power">Power details</a></div></div>
+    <div class="beat active"><h3>One slim shell.</h3><p>The graphite shell wraps around the alarm. It holds the twin lights at each end, the amber strips and their rechargeable battery.</p><button type="button" id="macro" class="jump">See the lenses up close</button></div>
+    <div class="beat"><h3>A hidden swivel.</h3><p>The round plate screws to the ceiling. Underneath it, a recessed swivel lets the housing turn a full 360°.</p><a class="jump" href="#guides">See how the shell fits</a></div>
+    <div class="beat"><h3>Click into place.</h3><p>Four magnets guide the shell into position. Four hooks catch on the first push, leaving the whole housing free to turn.</p><button class="jump" id="guideToggle" type="button">See the guides</button></div>
+    <div class="beat"><h3>Aim at the door.</h3><p>Drag the light in either direction. Press to lock at any angle through 360°.</p>
+     <div class="freeTurn"><label for="yaw">Swivel <output id="jointRead" for="yaw">53°</output></label>
+     <input type="range" min="0" max="360" step="0.1" value="53" id="yaw" aria-label="Swivel angle in degrees"></div>
+     <div class="endActs"><button class="jump" id="centerAim" type="button">Move door</button><button class="jump" id="lockHere" type="button">Press to lock</button></div>
+    </div>
+    <div class="beat"><h3>Locked flush.</h3><p>A final 4.5 mm push brings two brake shoes against a smooth ring. The shell sits flush at the angle you chose.</p><a class="jump" href="#unclip">See how it releases</a></div>
+    <div class="beat"><h3>The alarm stays up.</h3><p>Support the shell and slide both pads inward. Only the light shell comes down. The alarm core and its proposed 9V backup stay overhead.</p><button class="jump" id="uncatch" type="button">Release the shell</button></div>
+    <div class="beat"><h3>Charge the lights.</h3><p>USB-C charges the blue pack inside the shell. It powers all four bright end lights and both amber strips. The light cue is unavailable while charging.</p><div class="endActs"><button type="button" class="jump" id="refit">Clip it back in</button><a class="jump" href="#power">Power details</a></div></div>
    </div>
- <div class="unpack-art"><svg id="unpack" class="ready" role="img" aria-label="SMOKE swivel and ceiling recess" viewBox="0 0 840 720" preserveAspectRatio="xMidYMid meet">
- <path d="M420 51V253" stroke="#ffc383" stroke-width="2" stroke-dasharray="6 7" opacity=".76"/>
- <g id="jointFrames"></g>
- <g class="jointID">
-  <path class="locator" d="M489 51H564L590 32H614"/><circle cx="489" cy="51" r="5" class="mark"/><text x="626" y="40">Fixed plate</text>
-  <path class="locator" id="swLead" d="M348 159H283L244 120H179"/><circle id="swDot" cx="348" cy="159" r="5" class="mark"/>
-  <text x="163" y="129" text-anchor="end" style="fill:#ffc384">Swivel</text>
-  <path class="locator" d="M420 251L558 146H624"/><circle cx="420" cy="251" r="5" class="mark"/><text x="636" y="156">Recess</text>
- </g>
- <g class="powerID">
-  <path class="ice" d="M423 445L386 477H64"/><circle cx="423" cy="445" r="6" fill="#a7daff" stroke="#0d1522" stroke-width="2"/>
-  <text x="46" y="460" style="fill:#acd9ff">Light pack</text>
-  <path d="M577 370L698 264H803"/><circle cx="577" cy="370" r="6" class="mark"/>
-  <text x="802" y="248" text-anchor="end" style="fill:#ffc384">9V backup</text>
- </g>
- </svg>
- <svg class="dockLayers" viewBox="0 0 840 720" role="img" aria-label="A fixed round plate and two-pin swivel seat inside the graphite housing. Four internal hooks catch the removable light shell."></svg>
-<svg viewBox="0 0 840 720" role="img" aria-label="Rotating and releasing the rechargeable light shell." class="snapStage" id="snapArt">
- <defs>
-   <linearGradient id="cableEnd"><stop stop-color="white" stop-opacity="0"/><stop offset=".13" stop-color="white"/></linearGradient>
-   <mask id="leadFade" maskUnits="userSpaceOnUse" x="0" y="0" width="840" height="720"><rect width="840" height="720" fill="url(#cableEnd)"/></mask>
-   <linearGradient id="hotspot"><stop stop-color="#ffb45c" stop-opacity="0"/><stop offset=".5" stop-color="#ffffe5"/><stop offset="1" stop-color="#ffbd7c" stop-opacity="0"/></linearGradient>
-   <radialGradient id="lensBloom"><stop stop-color="#fffbd9"/><stop offset=".12" stop-color="#ffe3a8" stop-opacity=".96"/><stop offset=".36" stop-color="#ffb557" stop-opacity=".29"/><stop offset="1" stop-color="#ff8020" stop-opacity="0"/></radialGradient>
-   <marker id="chev" orient="auto" markerUnits="userSpaceOnUse" refX="14" refY="11" markerWidth="20" markerHeight="22"><path d="M4 1L15 11L4 21" stroke="#ffc07d" fill="none" stroke-width="3" stroke-linejoin="round"/></marker>
- </defs>
- <g id="guideStrip">
-   <image x="0" y="30" width="840" height="312" href="sc-targets.webp"/><image x="0" y="378" width="840" height="312" href="sc-guides.webp"/>
-   <g id="guidePins"></g>
- </g>
- <g id="mechanism">
-  <g id="swivelArt"></g>
-  <g id="flash" class="signalGroup" style="mix-blend-mode:screen">
-    <g class="tip" fill="url(#lensBloom)"><circle r="49"/><circle r="49"/></g>
-    <g id="amberRace"><svg width="475" height="6" x="0" y="-3" overflow="hidden"><rect class="travel" width="134" height="6" fill="url(#hotspot)"/></svg></g>
-  </g>
-  <g id="swingArrow">
-    <path d="M314 167C310 106 539 105 530 165" class="fine" opacity=".26"/>
-    <path id="rotationArc" d="M314 167C310 106 539 105 530 165" class="fine arrow"/>
-    <text x="420" y="95" text-anchor="middle" id="readTurn">+20°</text>
-  </g>
-  <g id="pinMark">
-   <g class="stroke"><path id="lockLead"/><circle id="lockSpot" r="6"/></g>
-   <text id="lockNote" x="795" text-anchor="end" y="132">Angle locked</text>
-   <g id="lastPress" class="fine"><path d="M352 599V535 M337 550L352 535L367 550 M488 636V572 M473 587L488 572L503 587"/></g>
-  </g>
-  <g id="squeeze">
-   <g id="padA"><circle r="21" class="padRing"/><circle r="5" fill="#ffe1b1"/><path d="M-99 0H-31" class="fine arrow"/></g>
-   <g id="padB"><circle r="21" class="padRing"/><circle r="5" fill="#ffe1b1"/><path d="M-99 0H-31" class="fine arrow"/></g>
-   <text x="420" text-anchor="middle" y="626">Slide both pads inward</text>
-  </g>
-  <g id="separate">
-   <path id="cLead" class="fine"/><circle id="cSpot" r="6" class="point"/>
-   <text x="80" y="100" id="cName">Alarm core · 9V backup</text>
-   <path id="sLead" class="fine blue"/><circle id="sSpot" r="6" class="point blue"/>
-   <text x="50" y="699" class="blue">Rechargeable light shell</text>
-  </g>
- </g>
- <g id="chargeArt">
-  <image x="0" y="65" width="840" height="590" href="sc-bare.webp"/>
-  <image mask="url(#leadFade)" id="cord" x="0" y="65" width="840" height="590" href="sc-cord.webp"/>
-  <g id="powerNotes">
-   <g class="blue"><path class="fine" d="M595 280L493 91H84"/><circle cx="595" cy="280" r="6" class="point"/><text x="84" y="72">Rechargeable pack</text></g>
-   <g id="usbNote"><path class="fine" d="M256 419L356 639H580"/><circle class="point" cx="256" cy="419" r="6"/><text x="596" y="649">USB-C</text></g>
-  </g>
- </g>
-</svg>
-<div class="aimHolder" aria-hidden="true"><style>
-.aimStudy{position:relative;width:100%;aspect-ratio:840/720;color:#fcfbf8;line-height:1.2;container-type:inline-size;isolation:isolate}
-.aimStudy>svg{display:block;width:100%;height:100%;overflow:visible}
-.aimStudy .aimStatus{position:absolute;inset:0 3.5% auto 3.5%;height:12%;display:flex;align-items:center;justify-content:space-between;gap:.4em;font-size:clamp(12px,3.4cqw,19px);color:#d3d9d7}
-.aimStudy .aimStatus span:first-child{display:flex;align-items:center;gap:.55em;color:#ffbf7b}
-.aimStudy .aimStatus span:first-child::before{content:'';width:.56em;height:.56em;border-radius:50%;background:#ffbc70;box-shadow:0 0 .65em #ffa24488}
-.aimStudy [data-aim-state]{text-align:right;font-weight:700}
-.aimStudy .aimActions{position:absolute;inset:auto 2.6% 2.5%;display:grid;grid-template-columns:1fr 1.28fr 1.23fr;align-items:center;gap:1.7%;font-size:clamp(12px,3.54cqw,17px);letter-spacing:-.015em}
-.aimStudy .aimActions button,.aimStudy .turnStops,.aimStudy .aimDoor{display:flex;align-items:center;justify-content:center;min-height:clamp(40px,12cqw,52px);border-radius:50px;font:inherit;line-height:1;white-space:nowrap;box-sizing:border-box;min-width:0}
-.aimStudy .aimDoor,.aimStudy .turnStops{border:1px solid #ffffff49;background:#15191bb0}
-.aimStudy .aimDoor{position:relative;gap:.48em}
-.aimStudy .aimDoor select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
-.aimStudy .aimDoor:focus-within{outline:2px solid #ffc780;outline-offset:3px}
-.aimStudy .aimDoor svg{width:.8em;height:.8em}
-.aimStudy .turnStops{display:grid;grid-template-columns:1fr 1.12fr 1fr}
-.aimStudy .turnStops button{font-size:1.53em;font-weight:400;min-height:calc(clamp(40px,12cqw,52px) - 2px);padding:0}
-.aimStudy output{display:block;text-align:center;font-variant-numeric:tabular-nums;font-weight:700;font-size:1.09em}
-.aimStudy .aimActions button:disabled{opacity:.36;cursor:default}
-.aimStudy .aimActions button:not(:disabled):hover,.aimStudy .aimDoor:hover{background:#45494a}
-.aimStudy .aimActions .aimLatch{font-weight:700;color:#191714;background:#ffb567;padding:0 3px;letter-spacing:-.02em}
-.aimStudy .aimActions .aimLatch:disabled{background:#674f37;color:#ffdcad;opacity:1}
-.aimStudy .aimActions .aimLatch:not(:disabled):hover{background:#ffd09a}
-.aimStudy [data-aim-grip]{cursor:grab;touch-action:none}
-.aimStudy [data-aim-grip]:active{cursor:grabbing}
-.aimStudy[data-locked=true] [data-aim-grip]{cursor:default;touch-action:auto}
-.aimStudy[data-locked=true] .aimLatch{background:#f0f1eb;color:#23282b}
-@container (width<330px){.aimStudy .aimActions{inset:auto 0 1%;font-size:11.6px}.aimStudy .aimStatus{inset:0 1.5% auto;font-size:11.7px}}
-@media(prefers-reduced-motion:no-preference){
- .aimStudy .aimTravel{stroke-dasharray:80 290;animation:aimRun 2.3s ease-in-out 2 both}
- .aimStudy[data-locked=true] [data-aim-grip]{animation:seatBlade .4s ease-out both}
- @keyframes seatBlade{0%,100%{transform:scale(1)}45%{transform:scale(.954)}}
- @keyframes aimRun{0%{stroke-dashoffset:-210}80%,100%{stroke-dashoffset:0}}
-}
-</style>
-<div class="aimStudy" role="group" aria-label="Point the light at the chosen door">
-  <div class="aimStatus"><span>Chosen door</span><span data-aim-state role="status">Turn 30° clockwise</span></div>
-  <svg viewBox="0 0 840 720" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <defs>
-      <radialGradient id="apFloor" cx=".55" cy=".52" r=".62"><stop stop-color="#42494d"/><stop offset=".64" stop-color="#282f33"/><stop offset="1" stop-color="#191e21"/></radialGradient>
-      <linearGradient id="apBody" x2=".5" y2="1"><stop stop-color="#525759"/><stop offset=".42" stop-color="#303538"/><stop offset=".82" stop-color="#202425"/><stop offset="1" stop-color="#14191b"/></linearGradient>
-      <linearGradient id="apEdge" x2=".6" y2=".95"><stop stop-color="#fff4da"/><stop offset=".26" stop-color="#7c8080"/><stop offset=".7" stop-color="#4c5053"/><stop offset="1" stop-color="#a8a9a2"/></linearGradient>
-      <linearGradient id="apStrip"><stop stop-color="#fffad7"/><stop offset=".3" stop-color="#ffc06a"/><stop offset="1" stop-color="#a86434"/></linearGradient>
-      <linearGradient id="apThreshold"><stop stop-color="#ffb364" stop-opacity="0"/><stop offset="1" stop-color="#ffb364" stop-opacity=".35"/></linearGradient>
-      <radialGradient id="apAura"><stop stop-color="#fff6ce"/><stop offset=".16" stop-color="#ffe0a2" stop-opacity=".9"/><stop offset=".36" stop-color="#ffb25b" stop-opacity=".73"/><stop offset=".65" stop-color="#ff8929" stop-opacity=".34"/><stop offset="1" stop-color="#f79740" stop-opacity="0"/></radialGradient>
-      <radialGradient id="apLight"><stop stop-color="#fff7e6"/><stop offset=".1" stop-color="#ffc283" stop-opacity=".88"/><stop offset=".38" stop-color="#ff8d34" stop-opacity=".43"/><stop offset="1" stop-color="#ff7d23" stop-opacity="0"/></radialGradient>
-      <radialGradient id="apShade"><stop stop-color="#000" stop-opacity=".93"/><stop offset=".75" stop-color="#000" stop-opacity=".43"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
-      <clipPath id="apRoom"><path d="M142 96H804V574H142Z"/></clipPath>
-      <pattern id="apLath" patternUnits="userSpaceOnUse" width="84" height="84" x="1" y="7"><path d="M0 84V0H84" stroke="#a9c3c5" stroke-opacity=".16" stroke-width="1.5" fill="none"/></pattern>
-      <pattern id="apPerfs" width="7" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r="1.55" fill="#070a0a"/><path d="M.5 3.4Q2 6 3.5 3.4" fill="none" stroke="#838685" stroke-width=".7"/></pattern>
-      <g id="apSpill">
-        <ellipse rx="267" ry="91" fill="url(#apLight)"/>
-        <ellipse cx="24" rx="184" ry="31" fill="url(#apAura)"/>
-      </g>
-    </defs>
-    <path d="M142 96H804V574H142Z" fill="url(#apFloor)"/>
-    <path d="M142 96H804V574H142Z" fill="url(#apLath)"/>
-    <g fill="none" stroke-linejoin="round">
-      <path d="M137 91H809V579H137" stroke="#a0a7a7" stroke-width="11"/>
-      <path d="M142 96H804V574H142" stroke="#ebe7d9" stroke-opacity=".5" stroke-width="1.5"/>
-      <path data-aim-wall d="M137 91V157M137 265V579" stroke="#a0a7a7" stroke-width="11"/>
-      <path data-aim-reference d="M142 211L505 343" stroke="#ffc990" stroke-width="2.4" stroke-dasharray="8 8" opacity=".72"/>
-      <g data-aim-door transform="translate(142 211)">
-        <path d="M0-54V54H-108A108 108 0 0 1 0-54Z" fill="url(#apThreshold)"/>
-        <path d="M0-54A108 108 0 0 0-108 54" stroke="#e3b582" stroke-width="2" stroke-dasharray="6 4"/>
-        <path d="M0-54V54" stroke="#ffa950" stroke-width="4"/>
-        <path d="M-10-54H2M2 54H-108" stroke="#ffca8e" stroke-width="7" stroke-linecap="round"/>
-        <path d="M-12-54H1M0 52H-108" stroke="#fff8df" stroke-width="2.5"/>
-        <ellipse rx="67" ry="93" fill="url(#apLight)" opacity=".7"/>
-        <circle r="14" stroke="#ffd59d" stroke-width="2.5"/><circle r="6" fill="#fff8d4"/>
-      </g>
-      <path d="M696.39 232.5A221 221 0 0 1 696.39 453.5" stroke-width="2" stroke="#b0bdbe" opacity=".74"/>
-      <path data-aim-ticks d="" stroke="#d5dedf" stroke-width="3" stroke-linecap="round"/>
-      <path data-aim-track d="" stroke="#ffb569" stroke-width="4"/>
-    </g>
-    <g clip-path="url(#apRoom)">
-      <g transform="translate(505 343)">
-        <g data-aim-spin transform="rotate(-10)">
-          <ellipse rx="215" ry="78" fill="url(#apShade)"/>
-          <use href="#apSpill" transform="translate(-62 -58) rotate(6)"/>
-          <use href="#apSpill" transform="translate(-62 58) rotate(-6)"/>
-          <path d="M-147 0H-490" stroke="#0b0e0f" stroke-opacity=".45" stroke-width="6"/>
-          <path d="M-147 0H-490" stroke="#ffcf95" stroke-width="2.7"/>
-          <path d="M-232 -11L-249 0L-232 11" fill="none" stroke="#fff2d9" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="221" r="9" fill="#ffb567" stroke="#171a1c" stroke-width="3"/>
-          <g data-aim-grip="">
-            <image href="sg-bottom.webp" x="-165" y="-51.857" width="330" height="103.714" style="filter:brightness(1.45)"/>
-            <path d="M-144-51H144M-144 51H144" stroke="url(#apStrip)" stroke-linecap="round" stroke-width="5"/>
-            <path class="aimTravel" d="M-144 -51H144M-144 51H144" stroke="#ffffed" stroke-width="2.3" stroke-linecap="round"/>
-            <path d="M-165 -39V-11M-165 11V39" fill="none" stroke="#ffdc9f" stroke-linecap="round" stroke-width="3.5"/>
-            <path data-aim-check d="M-7-1L-2 5 8-6" fill="none" stroke="#ffd493" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0"/>
-          </g>
-        </g>
-      </g>
-    </g>
-  </svg>
-  <div class="aimActions">
-    <label class="aimDoor"><span>Door</span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1L6 6 11 1" fill="none" stroke="currentColor" stroke-width="1.75"/></svg>
-      <select aria-label="Choose door position"><option value="20">Upper left</option><option value="0">Center left</option><option value="-20">Lower left</option></select>
-    </label>
-    <div class="turnStops"><button type="button" aria-label="Turn left 10 degrees">−</button><output aria-label="Mount angle">−10°</output><button type="button" aria-label="Turn right 10 degrees">+</button></div>
-    <button type="button" class="aimLatch" disabled>Press to lock</button>
-  </div>
-</div>
-<script>
-(()=>{
- const root=document.currentScript.previousElementSibling;
- const find=sel=>root.querySelector(sel),svg=find('svg'),menu=find('select'),status=find('[data-aim-state]'),lock=find('.aimLatch'),grip=find('[data-aim-grip]'),spin=find('[data-aim-spin]');
- const [minus,plus]=root.querySelectorAll('.turnStops button');
- const rad=Math.PI/180,point=(d,r)=>[505+r*Math.cos(rad*d),343+r*Math.sin(rad*d)];
- let angle=0,target=20,locked=false,manual=false,dragging=false;
- find('[data-aim-ticks]').setAttribute('d',Array.from({length:7},(_,i)=>'M'+point((i-3)*10,214)+'L'+point((i-3)*10,232)).join(' '));
- function draw(){
-  const y=343-363*Math.tan(target*rad),difference=target-angle,aligned=Math.abs(difference)<.01;
-  spin.setAttribute('transform','rotate('+angle+')');
-  find('[data-aim-door]').setAttribute('transform','translate(142 '+y+')');
-  find('[data-aim-wall]').setAttribute('d','M137 91V'+(y-54)+'M137 '+(y+54)+'V579');
-  find('[data-aim-reference]').setAttribute('d',aligned?'':'M142 '+y+'L505 343');
-  find('[data-aim-track]').setAttribute('d',angle===0?'':'M726 343A221 221 0 0 '+(angle>0?1:0)+' '+point(angle,221));
-  find('[data-aim-check]').setAttribute('opacity',locked?'1':'0');
-  root.dataset.locked=String(locked);
-  find('output').textContent=(angle>0?'+':angle<0?'−':'')+Math.abs(Math.round(angle))+'°';
-  minus.disabled=locked||angle<=-30;plus.disabled=locked||angle>=30;
-  lock.disabled=!aligned; lock.textContent=locked?'Unlock':'Press to lock';
-  const label=locked?'Angle locked':aligned?'Aligned with door':manual?'Turn '+Math.abs(difference)+'° '+(difference>0?'clockwise':'counterclockwise'):'Turn toward the door';
-  if(status.textContent!==label)status.textContent=label;
- }
- function move(value){
-  manual=true;locked=false;angle=Math.max(-30,Math.min(30,Math.round(value/10)*10));draw();root.dispatchEvent(new CustomEvent("aimset",{detail:angle,bubbles:true}))
- }
- window.selectSwivel=value=>{move(value)};
- menu.onchange=()=>{target=Number(menu.value);move(angle)};
- minus.onclick=()=>move(angle-10);plus.onclick=()=>move(angle+10);
- lock.onclick=()=>{manual=true;locked=!locked;draw();root.dispatchEvent(new CustomEvent('aimlock',{detail:locked,bubbles:true}))};
- grip.onpointerdown=e=>{
-  if(locked)return;
-  const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;
-  const xy=p.matrixTransform(svg.getScreenCTM().inverse());
-  if(Math.hypot(xy.x-505,xy.y-343)<24)return;
-  dragging=true;grip.setPointerCapture(e.pointerId);
- };
- grip.onpointermove=e=>{
-  if(!dragging)return;
-  const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;
-  const xy=p.matrixTransform(svg.getScreenCTM().inverse());
-  if(Math.abs(xy.x-505)>22)move(Math.atan((xy.y-343)/(xy.x-505))/rad)
- };
- grip.onpointerup=grip.onpointercancel=grip.onlostpointercapture=()=>{dragging=false};
- const lowMotion=matchMedia('(prefers-reduced-motion: reduce)');
- let last=-1;
- window.centerAim=()=>move(target);
- window.resetAim=()=>{manual=false;last=-1;locked=false;target=20;menu.value='20';angle=0;draw()};
- window.setAimProgress=p=>{
-   p=Math.min(1,Math.max(0,p));
-   if(p===last)return target;
-   last=p;
-   if(!manual){
-     const t=lowMotion.matches?1:Math.min(1,Math.max(0,p/.618));
-     angle=target*t*t*(3-2*t);
-   }
-   if(manual&&p>.94&&angle!==target)angle=target;
-   locked=p>.965;draw();return target
- };
- window.setAimProgress(0)
-})();
-</script>
-</div>
-</div>
+   <div class="unpack-art" id="glideArt" role="img" aria-label="SMOKE CAD model with twin end lights and an amber strip"></div>
   </div>
   <div class="unpack-foot">
-   <div class="unpack-hint"><span id="scrollCue">Scroll to reveal the swivel</span><span id="insideCredit">Recessed swivel / CAD study</span></div>
+   <div class="unpack-hint"><span id="scrollCue">Scroll to reveal the swivel</span><span id="insideCredit">CAD concept · Untested</span></div>
    <div class="unpack-nav" role="group" aria-label="Assembly chapters">
-<button aria-pressed="true" data-point="0">Shell</button><button aria-pressed="false" data-point="0.134">Mount</button><button aria-pressed="false" data-point="0.351">Clip</button><button aria-pressed="false" data-point="0.54">Aim</button><button aria-pressed="false" data-point="0.674">Lock</button><button aria-pressed="false" data-point="0.856">Release</button><button aria-pressed="false" data-point="0.984">Charge</button>
+<button aria-pressed="true" data-point="0">Shell</button><button aria-pressed="false" data-point="0.138">Mount</button><button aria-pressed="false" data-point="0.321">Clip</button><button aria-pressed="false" data-point="0.525">Aim</button><button aria-pressed="false" data-point="0.682">Lock</button><button aria-pressed="false" data-point="0.754">Release</button><button aria-pressed="false" data-point="0.986">Charge</button>
    </div>
    <div class="progress" aria-hidden="true"><i></i></div>
   </div>
@@ -600,7 +403,7 @@ html.holdCue .signalGroup *{animation-play-state:paused}
 </div>
 </section>
 <section class="dark" id="room"><div class="wrap pad"><div class="split"><div><p class="cap amber">Room study</p><h2>Where does the light land?</h2></div><p>See how the light changes in five rooms. Move the door or add haze. For the side strips, <a href="#ceiling">see how light travels across the ceiling</a>.</p></div>
- <iframe title="Interactive room and obscuration study" src="room.html?v=11" id="rooms" height="770"></iframe>
+ <iframe title="Interactive room and obscuration study" src="room.html?v=14" id="rooms" height="770"></iframe>
 </div></section>
 <section id="engineering" aria-label="Engineering"><div class="wrap pad">
  <div class="workbar"><h2 class="cap">Engineering</h2><div class="worklinks" role="navigation" aria-label="Engineering views">
@@ -611,16 +414,16 @@ html.holdCue .signalGroup *{animation-play-state:paused}
  <a data-pane="validation" href="#validation">Validation</a>
  </div></div>
  <div class="workpane" id="mounting">
- <div class="split"><div><p class="cap" id="ceiling">Recessed swivel</p><h2>Clip. Aim. Lock.</h2></div><p>Four magnetic guides would align the light shell. Four hooks carry the load in this design. Choose Section to see how two pins lock the angle.</p></div>
+ <div class="split"><div><p class="cap" id="ceiling">Recessed swivel</p><h2>Clip. Aim. Lock.</h2></div><p>Four magnetic guides align the light shell. Hooks hold it as you turn it through 360°. The final push engages a friction ring at your chosen angle.</p></div>
  <div class="aimLinks" id="aimLinks"><a href="#release">Unclip to charge</a><a href="#dock-model">Exploded mount</a><a href="#aim">Try aiming at a door</a></div>
- <iframe title="Interactive SMOKE mounting, angle lock, ceiling lighting and charging study" src="mount.html?v=12" id="mountDemo" height="720"></iframe>
+ <iframe title="Interactive SMOKE mounting, angle lock, ceiling lighting and charging study" src="mount.html?v=14" id="mountDemo" height="720"></iframe>
 </div>
 <div class="workpane" id="service" hidden><div id="power">
  <div class="split"><div><p class="cap">Power concept</p><h2>The alarm stays up.</h2></div><p>The removable shell would carry one USB-C rechargeable pack for all four bright end lights and both amber strips. The ceiling core would have its own supply and a <strong>9V backup for the alarm only</strong>.</p></div>
  <figure class="powershot"><img loading="lazy" src="sc-charging.webp" width="1680" height="1180" alt="The USB-C lead connects to the removable light shell. Its battery is shown in blue beneath a cutaway cover."><figcaption><h3>One pack for the lights.</h3>The design reserves 38 × 38 × 7 mm beneath the cover for a rechargeable pack. The USB-C port faces the ceiling, so there’s no opening in the visible sides.<br><a href="#charge">See the charging sequence</a></figcaption></figure>
  <details class="drawer"><summary>Inside the alarm core</summary>
  <figure class="sg-detail" style="margin:0 0 22px"><img loading="lazy" src="sc-retained.webp" alt="Alarm core cutaway showing illustrative sensor, sounder and separate 9V compartment."><figcaption>Cutaway of the retained core. The alarm would use its own power supply with a separate 9V backup.</figcaption></figure>
- <figure class="sg-detail" style="margin:0 0 36px"><img loading="lazy" src="sg-section-full.webp" alt="Long section through the upper housing. Two index pins flank the recessed center pivot. The amber volume on the right marks the 9V battery space."><figcaption>Section through the core &nbsp; / &nbsp; Silver pivot, paired index pins and the proposed 9V backup at right</figcaption></figure></details>
+</details>
  <div class="power" style="border:0;margin:0 0 32px;padding:0">
  <div><h3>Two separate circuits.</h3><p>The sensor and sounder must work independently of the shell, app and network. Select a power state to see the proposed response.</p></div>
  <div class="states"><div class="seg" id="states"><button data-s="0" aria-pressed="true">Standby</button><button data-s="1">Outage</button><button data-s="2">Fault</button><button data-s="3">Service</button></div><div class="sample" aria-live="polite"><span id="signal"></span><div><strong id="state"></strong><p id="explain"></p></div></div><small>Illustrative states. Brightness, runtime, backup switching and alarm operation with the shell removed remain untested.</small></div></div>
@@ -640,7 +443,7 @@ html.holdCue .signalGroup *{animation-play-state:paused}
    <aside class="panel">
     <p class="cap">Recessed swivel</p>
     <h3 id="partTitle">Exploded view</h3>
-    <p id="partCopy" aria-live="polite">The swivel nests in the alarm core. Four hooks catch the shell. A final press engages both pins.</p>
+    <p id="partCopy" aria-live="polite">The swivel nests in the alarm core. Four hooks catch the shell. A final press brings two brake shoes against the friction ring.</p>
     <div class="field"><div id="poseGroup" class="seg" role="group" aria-label="Assembly position"><button data-placement="0">Locked</button><button data-placement="40">Clipped</button><button data-placement="100" aria-pressed="true">Exploded</button></div></div>
     <div class="field"><label for="dockSpread">Separation <output id="dockRead">100%</output></label><input id="dockSpread" type="range" min="0" max="100" value="100"></div>
     <a href="#aim" class="plain">Point it at the door</a>
@@ -671,14 +474,14 @@ html.holdCue .signalGroup *{animation-play-state:paused}
  <div class="setup"><figure><img loading="lazy" src="sg-lenses.webp" width="1152" height="720" alt="Twin circular lenses with concentric rings beside a thin amber light guide"><figcaption>Twin 21 mm windows &nbsp; / &nbsp; Single graphite shell</figcaption></figure>
 <div class="accord" id="steps">
 <details open><summary>Check the location</summary><p>A qualified installer would establish the required alarm location first. Check the property's escape plan from the sleeping area. If the beam cannot mark one unambiguous doorway, leave the light unconfigured.</p></details>
-<details><summary>Aim the housing</summary><p>Four magnetic guides help align the shell. Once the hooks catch, <a href="#aim">turn the housing toward the chosen door</a>. Press again to lock it flush. Seven positions span 30° either side of center. If the door is out of range, review the plate orientation.</p></details>
+<details><summary>Aim the housing</summary><p>Four magnetic guides help align the shell. Once the hooks catch, <a href="#aim">turn the housing toward the chosen door</a>. Press again to lock it flush. The recessed swivel allows a full turn in either direction. The lock is designed to engage anywhere around the ring.</p></details>
 <details><summary>Review from bed level</summary><p>Preview the beam at low intensity from both sides of the bed. Check mirrors, cabinets, a closed door and competing light. Confirm the target locally. If the target is unclear, disable the cue.</p></details>
-<details><summary>Retest after a change</summary><p>The pins are designed to hold the angle while the shell charges. Recheck the cue after clipping it back in, or if furniture, doors or escape plans change. Follow approved instructions for required alarm testing separately.</p></details></div></div>
+<details><summary>Retest after a change</summary><p>The proposed friction lock stays with the ceiling core while the shell charges. Recheck the cue after clipping it back in, or if furniture, doors or escape plans change. Follow approved instructions for required alarm testing separately.</p></details></div></div>
 </div>
 <div class="workpane" id="validation" hidden><div id="development">
  <div class="split"><div><p class="cap">Validation roadmap</p><h2>What has to be proven.</h2></div><p>So far, we’ve checked geometry in software. Nothing has been physically tested. The first question is whether a light could lead someone toward a blocked door.</p></div>
  <div class="timeline">
-<details id="print-study"><summary><span>Recessed mount</span><small>Modeled</small></summary><p>Five STEP positions were checked for solid overlap, including first click, rotation, lock and release. The outer shell clears a flat ceiling by a nominal 0.8 mm. The service joint lies inside the case. No overlaps above 0.00001 mm³ were found in those positions. Physical tolerances, fasteners, latch force and wear remain untested.</p></details>
+<details id="print-study"><summary><span>Recessed mount</span><small>Modeled</small></summary><p>We checked five STEP assemblies for overlap, including the first click, rotation, lock and release. At 366 sampled angles, both brake shoes had 4.5 mm of clearance before the final press and touched the ring afterward. This measures contact only. Holding torque and wear still need physical tests. The outer shell clears a flat ceiling by a nominal 0.8 mm. The service joint lies inside the case. No overlaps above 0.00001 mm³ were found in those positions. The fit, fasteners and latch force also need physical tests.</p></details>
 <details><summary><span>Retention and release</span><small>Proposed</small></summary><p>The magnetic guides sit opposite four steel targets. Their alignment force is unknown. Test magnetic alignment separately from retention. The hooks must hold the shell even without magnetic assistance. Test air entry and sound transmission with the shell fitted and removed. Check partial engagement, off-angle presses and both underside release pads before load tests. The proposed USB light demonstrator would use 5 V without mains or lithium cells in the model. Verify fit, repeated release, accidental loads and heat on a bench fixture. The design estimates do not establish safe retention.</p></details>
 <details><summary><span>Visibility and human factors</span><small>Planned</small></summary><p>Compare the glowing line, the projected spot, both cues together and no cue. Record recognition time and wrong-door choices in controlled simulations, including a blocked exit. A qualified lab would separately measure glare, aim and visibility as obscuration changes. A light can disappear in smoke.</p></details>
 <details><summary><span>Alarm and power isolation</span><small>Planned</small></summary><p>Have qualified engineers check detection, sound and fault reporting with the light shell removed, charging, depleted or damaged. Repeat during the switch to 9V backup and with the network down. Independent alarm operation must be demonstrated.</p></details>
