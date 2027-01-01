@@ -521,16 +521,19 @@ const Turn360=(()=>{
     return loop(16,b=>[x+1.77*Math.cos(b)*dz/l,1.77*Math.sin(b),z-1.77*Math.cos(b)*dx/l])}));a.end();
   return extras
  }
- function state(p,heading=413,assembly=null){
+ function state(p,heading=53,assembly=null){
   const r=(a,b)=>ease(p,a,b),expl=r(.014,.118)*(1-r(.152,.222));
   const opening=r(.012,.114)*(1-r(.255,.339)),guide=r(.151,.214)*(1-r(.242,.298));
-  const press=r(.592,.653),release=r(.775,.872),squeeze=r(.731,.769)*(1-r(.815,.862)),plateClose=1-expl;
-  const plan=r(.343,.432)*(1-r(.558,.656)),showCable=r(.922,.98),tilt=r(.838,.936);
-  let turn=r(.386,.489),a=42+turn*(heading-312);
+  const press=r(.615,.662),release=r(.775,.872),squeeze=r(.731,.769)*(1-r(.815,.862)),plateClose=1-expl;
+  const plan=r(.335,.424)*(1-r(.558,.638)),showCable=r(.922,.98),tilt=r(.838,.936);
+  // The CAD ceiling surface is +Z. Looking down from above reverses the
+  // projected Y axis, so the illuminated -X end starts at a bearing of 228°.
+  // Compute drag, camera and dial in the same clockwise bearing convention.
+  let turn=r(.386,.489),a=42-turn*(heading-228);
   // Preserve the selected heading through lock and removal, including multiple revolutions.
 
-  let pitch=14.6+75.4*plan+expl*3+release*4;
-  let size=3.36-.58*expl-.54*opening*(1-expl)-.97*plan-.66*r(.668,.766);
+  let pitch=14.6-104.6*plan+expl*3+release*4;
+  let size=3.36-.58*expl-.54*opening*(1-expl)-.91*plan-.66*r(.668,.766);
   let center=360-66*expl-163*opening*(1-expl)-178*r(.668,.766);
   let seat=(1-r(.013,.052))+press,drop=opening*(82-7*guide+28*(1-expl))+(1-seat)*4.5+release*115;
   if(assembly!==null){
@@ -549,7 +552,7 @@ const Turn360=(()=>{
   const plug=matrix(shellAz,shellEl,size,420,shellY,67*(1-showCable));
   const openingRatio=sat(opening+release),light=(1-.83*opening)*(1-r(.761,.826));
   let depth=size*Math.sin(pitch*R)*drop;skin[11]+=depth;plug[11]+=depth;
-  return {flipped,depth,p,a,pitch,seat,turn,guide,shellEl,shellAz,shellY,center,skin,common,plate,rods,yoke,opening:openingRatio,press,showCable,plug,plan,tilt,drop,release,squeeze,size,light,expl,heading:mod(a-90)}
+  return {flipped,depth,p,a,pitch,seat,turn,guide,shellEl,shellAz,shellY,center,skin,common,plate,rods,yoke,opening:openingRatio,press,showCable,plug,plan,tilt,drop,release,squeeze,size,light,expl,heading:mod(270-a)}
  }
  function placeAll(mesh,d){
   return mesh.map(o=>{
@@ -569,6 +572,9 @@ const Turn360=(()=>{
       if(g==='magnet')m=matrix(d.shellAz,d.shellEl,d.size,420,d.shellY,.55*(d.tilt+d.guide));
     }
     if((g==='magnet'||n.startsWith('08_')))m[11]+=d.depth;
+    // A translucent outer plate exposes the annular track and central swivel.
+    // Its two fasteners and pivot stay absolutely fixed as the housing turns.
+    if(n==='01_Ceiling_plate')alpha=1-.85*ease(d.plan,.36,.96);
     if(g==='strike')m=matrix(d.a,d.pitch,d.size,420,d.center,-.55*d.guide);
     if(g==='tray')alpha=1-1*ease(d.opening,.42,.96);
     if(alpha<=.025)return null;
@@ -626,8 +632,34 @@ const Turn360=(()=>{
    }
    label('First click',420,619,'center',gold)
   });
-  layer(band(.374,.427,.56,.611),()=>{
+  layer(band(.389,.427,.561,.590),()=>{
    const rad=(a,l)=>radial(a,l,420,d.center);
+   // Technical highlights project onto the CAD track at its actual radius.
+   // The two registration marks follow the shoe axes inside the rotating yoke.
+   layer(ease(d.plan,.91,1),()=>{
+    let center=[420,d.center],k=d.size;
+    const finish=c.createLinearGradient(420-25*k,d.center-25*k,420+25*k,d.center+25*k);
+    for(const [t,color] of [[0,'#edc187'],[.16,'#fff3d6'],[.36,'#b57744'],[.64,'#ffd094'],[.87,'#a76939'],[1,'#ffe5b4']])finish.addColorStop(t,color);
+    circle(center,28.25*k,'#16191c',1.9);
+    circle(center,26.6*k,'#e6e6dfaa',1.25);
+    circle(center,22*k,'#241b11b3',6*k);
+    circle(center,22*k,finish,4.7*k);
+    circle(center,22*k,'#fff5dc55',1.05);
+    circle(center,5.1*k,'#232628',2.0);
+    circle(center,4.2*k,'#e5e5dfad',1.35);
+    for(const sign of [-1,1]){
+      const fixed=point(d.plate,0,14.5*sign,38.4);
+      circle(fixed,4.06*k,'#232428b0',1.5);
+      circle(fixed,2.13*k,'#e8e7dda6',1.1);
+      const shoe=point(d.rods,sign*22,0,35.3);
+      circle(shoe,3.2*k,'#272421');circle(shoe,2.3*k,'#ffda9d');circle(shoe,1.38*k,'#865631');
+    }
+    const bearing=308,clear=Math.abs(Math.sin((d.heading-bearing)*R));
+    layer(ease(clear,.34,.62)*ease(Math.abs(delta(door,bearing)),9,23),()=>{
+      const t=rad(bearing,24.5*k);
+      leader('Swivel',43,115,t)
+    });
+   });
    circle([420,d.center],305,'rgba(226,231,232,.29)',1.5);
    for(let i=0;i<360;i+=5)line([rad(i,305),rad(i,i%45===0?286:298)],i%45===0?'#adb7b9':'#717b80',i%45===0?2.5:1.3);
    const a=d.heading,to=rad(a,309);
@@ -643,11 +675,11 @@ const Turn360=(()=>{
    label('Door',Math.min(787,Math.max(54,pt[0]+(pt[0]>420?27:-27))),Math.max(20,Math.min(698,pt[1]+(pt[1]<360?-9:9))),'center',aligned?gold:white,27);
    label(mod(Math.round(a*10)/10).toFixed(1).replace(/\.0$/,'')+'°',43,59,'left',gold,40)
   });
-  layer(band(.591,.62,.65,.675),()=>{
+  layer(band(.606,.631,.652,.673),()=>{
    const b=point(d.skin,0,0,.25);arrow([b[0],b[1]+127],[b[0],b[1]+44]);
    label('Press 4.5 mm',420,b[1]+167,'center',gold)
   });
-  layer(band(.644,.658,.714,.739),()=>{label('Locked at '+mod(Math.round(d.heading*10)/10).toFixed(1).replace(/\.0$/,'')+'°',420,d.center+215,'center',gold,30)});
+  layer(band(.660,.674,.714,.739),()=>{label('Locked at '+mod(Math.round(d.heading*10)/10).toFixed(1).replace(/\.0$/,'')+'°',420,d.center+215,'center',gold,30)});
   layer(band(.711,.74,.78,.813),()=>{
    for(const s of [-1,1]){
     const t=point(d.skin,0,s*(21.8-2.65*d.squeeze),.08);
@@ -708,9 +740,9 @@ const Turn360=(()=>{
   }
   const observer=new ResizeObserver(resize);observer.observe(host);resize();
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible&&(dirty||!renderer)){resize();paint(true)}},{rootMargin:'440px 0px'}).observe(host);
-  function draw(p,heading=413,assembly=null){
+  function draw(p,heading=53,assembly=null){
    last=state(p,heading,assembly);dirty=true;
-   const on=options.onTurn&&p>=.488&&p<=.563;
+   const on=options.onTurn&&p>=.489&&p<=.558;
    if(!!on!==active){
     active=!!on;frame.style.touchAction=active?'none':'pan-y';frame.style.pointerEvents=active?'auto':'none';frame.style.cursor=active?'grab':'';
    }
@@ -724,7 +756,7 @@ const Turn360=(()=>{
    if(!active||e.button!==0)return;
    const t=pos(e);if(t.r<22||t.r>352)return;
    e.preventDefault();frame.setPointerCapture(e.pointerId);frame.style.cursor='grabbing';
-   let actual=last.a-90;
+   let actual=270-last.a;
    if(t.r>270)actual+=delta(actual,t.ang);
    hold={id:e.pointerId,ang:t.ang,head:actual};options.onTurn(actual)
   };

@@ -5,7 +5,7 @@
 <meta property="og:type" content="website"><meta property="og:description" content="Could a line of light help you recognize a familiar door? Explore the smoke alarm concept by Karshis Designs.">
 <meta property="og:image" content="https://karshisdesigns.com/smoke/sg-cover.jpg"><meta property="og:image:width" content="1672"><meta property="og:image:height" content="941">
 <meta property="og:image:alt" content="SMOKE in graphite, with twin circular lenses and a fine amber line."><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#101111"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="site.css?v=4"><link rel="preload" as="image" href="sg-hero.webp">
-<script src="turn-mesh.js?v=14" defer></script><script src="sc-raster.js" defer></script><script src="turn.js?v=14" defer></script><script src="site.js?v=14" defer></script><style>
+<script src="turn-mesh.js?v=14" defer></script><script src="sc-raster.js" defer></script><script src="turn.js?v=15" defer></script><script src="site.js?v=15" defer></script><style>
 /* The emitter and ceiling bounce share one position in render coordinates. */
 .heroArt .syncedGlow{mix-blend-mode:screen}
 .syncedGlow .lightTravel,.syncedGlow .endCatch{animation:lightTravel 3.15s cubic-bezier(.4,0,.52,1) -1.14s infinite both}
@@ -279,7 +279,7 @@ html.holdCue .signalGroup *{animation-play-state:paused}
 #inside .endActs{align-items:center;gap:0 clamp(15px,2.2vw,32px)}
 #inside #centerAim{color:#e6e6e5}
 #inside .beat .jump{line-height:1.4}
-#inside #lockHere:after{content:"↑";margin-left:.4em}
+
 #inside .unpack-nav button[aria-pressed=true]{color:#ffbc78}
 #inside .progress i{transform-origin:left center}
 #inside .unpack-hint{font-variant-numeric:tabular-nums}
@@ -381,7 +381,7 @@ html.holdCue .signalGroup *{animation-play-state:paused}
     <div class="beat active"><h3>One slim shell.</h3><p>The graphite shell wraps around the alarm. It holds the twin lights at each end, the amber strips and their rechargeable battery.</p><button type="button" id="macro" class="jump">See the lenses up close</button></div>
     <div class="beat"><h3>A hidden swivel.</h3><p>The round plate screws to the ceiling. Underneath it, a recessed swivel lets the housing turn a full 360°.</p><a class="jump" href="#guides">See how the shell fits</a></div>
     <div class="beat"><h3>Click into place.</h3><p>Four magnets guide the shell into position. Four hooks catch on the first push, leaving the whole housing free to turn.</p><button class="jump" id="guideToggle" type="button">See the guides</button></div>
-    <div class="beat"><h3>Aim at the door.</h3><p>Drag the light in either direction. Press to lock at any angle through 360°.</p>
+    <div class="beat"><h3>Aim at the door.</h3><p>The ceiling plate stays fixed. Drag the housing around the swivel, then press to lock at any angle through 360°.</p>
      <div class="freeTurn"><label for="yaw">Swivel <output id="jointRead" for="yaw">53°</output></label>
      <input type="range" min="0" max="360" step="0.1" value="53" id="yaw" aria-label="Swivel angle in degrees"></div>
      <div class="endActs"><button class="jump" id="centerAim" type="button">Move door</button><button class="jump" id="lockHere" type="button">Press to lock</button></div>
@@ -416,7 +416,7 @@ html.holdCue .signalGroup *{animation-play-state:paused}
  <div class="workpane" id="mounting">
  <div class="split"><div><p class="cap" id="ceiling">Recessed swivel</p><h2>Clip. Aim. Lock.</h2></div><p>Four magnetic guides align the light shell. Hooks hold it as you turn it through 360°. The final push engages a friction ring at your chosen angle.</p></div>
  <div class="aimLinks" id="aimLinks"><a href="#release">Unclip to charge</a><a href="#dock-model">Exploded mount</a><a href="#aim">Try aiming at a door</a></div>
- <iframe title="Interactive SMOKE mounting, angle lock, ceiling lighting and charging study" src="mount.html?v=14" id="mountDemo" height="720"></iframe>
+ <iframe title="Interactive SMOKE mounting, angle lock, ceiling lighting and charging study" src="mount.html?v=15" id="mountDemo" height="720"></iframe>
 </div>
 <div class="workpane" id="service" hidden><div id="power">
  <div class="split"><div><p class="cap">Power concept</p><h2>The alarm stays up.</h2></div><p>The removable shell would carry one USB-C rechargeable pack for all four bright end lights and both amber strips. The ceiling core would have its own supply and a <strong>9V backup for the alarm only</strong>.</p></div>

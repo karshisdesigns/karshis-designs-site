@@ -198,7 +198,7 @@ const preview=q('.dockScreen');
  const pane=$('mountViewer'),previous=$('oldViewer');
  const slide=$('dockSpread'),assemblyScene=Turn360.create(preview,geo,{assembly:true}),opts=all('#poseGroup button');
  preview.setAttribute('role','img');
- function pose(v){assemblyScene.draw(Math.max(0,(v-40)/60)*.138,413,v)}
+ function pose(v){assemblyScene.draw(Math.max(0,(v-40)/60)*.138,53,v)}
  function pick(isDock){
   pane.hidden=!isDock;previous.hidden=isDock;
   $('modelTitle').textContent=isDock?'The hidden mount.':'Rotate SMOKE.';
@@ -242,8 +242,8 @@ const preview=q('.dockScreen');
  const limit=n=>Math.max(0,Math.min(n,1)),deg=v=>(Math.round(v*10)/10).toFixed(1).replace(/\.0$/,'')+'°';
  const nav=['inside','exploded','clip','aim','lock','release','charge'];
  const hints=['Scroll to open','Scroll to fit the shell','Scroll to swivel','Scroll to lock','Scroll to unclip','Scroll to charge','Next · Room study'];
- const desc=['Graphite light shell with twin optics and a single amber strip.','Ceiling plate, brass friction ring and the recessed swivel over the alarm core.','Four magnetic guides align the shell and four hooks catch it.','Underside view. Drag the lit end through a complete circle to aim at a door.','The final press closes the gap at the ceiling.','Two underside pads release only the light shell. The alarm stays up.','A USB-C cable plugs into the shell. Blue marks the lighting battery.'];
- let heading=413,door=53,p=0,tracked=true,playing=0,aligning=0,index=-1,goal=0,ticking=0,lastTime=0,interacted=false,retour=false;
+ const desc=['Graphite light shell with twin optics and a single amber strip.','Ceiling plate, brass friction ring and the recessed swivel over the alarm core.','Four magnetic guides align the shell and four hooks catch it.','Top view. The ceiling plate is shown translucent to reveal the swivel. Drag the housing to aim the lit end at the door.','The final press closes the gap at the ceiling.','Two underside pads release only the light shell. The alarm stays up.','A USB-C cable plugs into the shell. Blue marks the lighting battery.'];
+ let heading=53,door=53,p=0,tracked=true,playing=0,aligning=0,index=-1,goal=0,ticking=0,lastTime=0,interacted=false,retour=false;
  new IntersectionObserver(([entry])=>entry.target.classList.toggle('outside',!entry.isIntersecting)).observe(q('.heroArt'));
  const scene=Turn360.create(art,geo,{door:()=>door,steady:()=>steadyEnds,onTurn:v=>setHeading(v)});
  function put(el,t){if(el.textContent!==t)el.textContent=t}
@@ -268,10 +268,10 @@ const preview=q('.dockScreen');
    }
    status()
   }
-  if(p<.32||p>.6)heading=312+delta(312,heading);
+  if(p<.32||p>.6)heading=228+delta(228,heading);
   put($('uncatch'),p<.802?'Release the shell':'See the charger');
   put($('guideToggle'),p<.265?'Click the shell in':'See the guides');
-  put(credit,n===4&&p>.648?'Locked · '+deg(mod(heading)):n===3?'Door · '+deg(door):'CAD concept · Untested');
+  put(credit,n===4&&p>.648?'Locked · '+deg(mod(heading)):n===3?'Top view · Door '+deg(door):'CAD concept · Untested');
   indicator.style.transform='scaleX('+Math.min(1,.014+p)+')';
   scene.draw(p,heading);if(p>.965||p<.02)status()
  }

@@ -89,7 +89,7 @@ html.holdCue .signalGroup *{animation-play-state:paused}
 
 <div id="mount">
   <div class="space">
-    <div id="mountScene" role="group" aria-label="Interactive SMOKE mount. Use the steps below or adjust the swivel angle."></div>
+    <div id="mountScene" role="group" aria-label="Interactive SMOKE mount. The Aim step shows the top swivel through a translucent ceiling plate."></div>
   </div>
   <div class="info" aria-live="polite" aria-atomic="true">
     <h3 id="heading">The recessed swivel.</h3>
@@ -158,7 +158,7 @@ html.holdCue .signalGroup *{animation-play-state:paused}
 
 <script src="turn-mesh.js?v=14"></script>
 <script src="sc-raster.js?v=14"></script>
-<script src="turn.js?v=14"></script>
+<script src="turn.js?v=15"></script>
 <script>
 const $=id=>document.getElementById(id),q=s=>document.querySelector(s),send=obj=>{if(parent!==window)parent.postMessage(obj,'*')};
 const reduce=matchMedia('(prefers-reduced-motion:reduce)'),steps=Array.from($('steps').children);
@@ -166,13 +166,13 @@ const stages=[
   [.138,'The recessed swivel.','The round plate screws to the ceiling. The swivel nests inside the alarm core so the housing sits close to the ceiling.'],
   [.231,'Line up the shell.','Four magnetic guides align the light shell with the alarm core. Hooks are designed to hold the shell in place.'],
   [.338,'The first click.','Lift the shell until the hooks catch. The light and core can now turn together on the swivel.'],
-  [.525,'Aim at the door.','Drag the model or use the slider to aim at the door marked at 53°. The swivel turns through 360°. SMOKE cannot assess the route.'],
+  [.525,'Aim at the door.','Top view. The ceiling plate stays fixed as the housing turns through 360°. Drag the light toward the door at 53°. SMOKE cannot assess the route.'],
   [.682,'Press to lock.','A final 4.5 mm press seats the shell flush and brings two brake shoes against a continuous friction ring. Holding strength still needs testing.'],
   [.754,'Squeeze to release.','Support the shell and slide both underside pads inward to disengage the hooks. The swivel stays set to your chosen angle.'],
   [.844,'The core stays up.','Lower the light shell. The alarm core, sounder and proposed 9V backup stay on the ceiling.'],
   [.986,'Charge the lights.','The rechargeable pack powers the bright end lights and the amber strip. Connect USB-C to the detached shell to recharge it.']
 ];
-let heading=413,shown=413,p=stages[0][0],current=-1,raf=0,timer=0,playing=false,resume=-1;
+let heading=53,shown=53,p=stages[0][0],current=-1,raf=0,timer=0,playing=false,resume=-1;
 const host=$('mountScene');
 function angleText(n){return Number(n.toFixed(1))+'°'}
 function updateAngle(exact){
